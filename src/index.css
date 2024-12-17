@@ -1,13 +1,62 @@
 body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f4f4;
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  padding: 0;
+}
+.quest-board {
+  font-family: Arial, sans-serif;
+  padding: 20px;
+  text-align: center;
+  background-color: blue;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+.quest-columns {
+  display: flex;
+  justify-content: space-around;
+  gap: 20px;
+}
+
+.quest-column {
+  background-color: #f0f0f0;
+  padding: 16px;
+  width: 30%;
+  min-height: 300px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  border-bottom: 2px;
+  border-color: "red";
+}
+
+h3 {
+  margin-bottom: 16px;
+  font-size: 1.2em;
+}
+
+.quest-item {
+  background-color: #ffffff;
+  padding: 12px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  cursor: grab;
+  border: 100px;
+  display: flex;
+  touch-action: none;
+  justify-content: flex-start;
+}
+.quest-item-new {
+  border-bottom: 2px;
+  border-color: "red";
+}
+.quest-item-progress {
+  border-bottom: 2px;
+  border-color: "green";
+}
+.quest-item-close {
+  border-bottom: 2px;
+  border-color: "grey";
+}
+.quest-item:active {
+  cursor: grabbing;
 }
