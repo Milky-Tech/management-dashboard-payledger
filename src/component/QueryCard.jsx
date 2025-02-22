@@ -5,9 +5,19 @@ import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import Chat from "./Chat";
 
-const QueryCard = ({ id, message, queryCategory, date, columnType }) => {
+const QueryCard = ({ id, queryInfo, columnType }) => {
   const { attributes, listeners, setNodeRef, transform, transition } =
     useSortable({ id });
+
+  //Query data destructure
+  const { username, uid, queryCategory, queryNumber, message, date } =
+    queryInfo;
+  const [messages, setMessages] = useState(message);
+  //message destructure/modifications
+  const msgLnt = messages.length - 1;
+  const lastMsg = messages[msgLnt].text;
+  const shortMsg = lastMsg.split(" ").slice(0, 30).join(" ");
+  const shorterMsg = lastMsg.split(" ").slice(0, 10).join(" ");
 
   // Conditional styles based on the column type
   const getCardStyle = () => {
@@ -19,7 +29,7 @@ const QueryCard = ({ id, message, queryCategory, date, columnType }) => {
           height: "100px",
           overflow: "hidden",
         };
-      case "In Progress":
+      case "InProgress":
         return { backgroundColor: "#fff9c4", borderLeft: "5px solid #388e3c" };
       case "Closed":
         return { backgroundColor: "#e0f2f1", borderLeft: "5px solid #434343" };
@@ -32,8 +42,6 @@ const QueryCard = ({ id, message, queryCategory, date, columnType }) => {
   const toggleChat = () => {
     setIsChatOpen(!isChatOpen);
   };
-
-  const shortened = message.split(" ").slice(0, 4).join(" ");
 
   return (
     <div
@@ -50,38 +58,74 @@ const QueryCard = ({ id, message, queryCategory, date, columnType }) => {
         ...getCardStyle(),
       }}
     >
-      <p>
-        <strong>Category:</strong> {queryCategory}
-      </p>
-      {columnType === "In Progress" ? (
-        <p>{message}</p>
-      ) : (
-        <p> {shortened} ...</p>
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          background: "rgba(0,0,0,.2)",
+          borderRadius: "5px",
+          padding: "2px 8px",
+        }}
+      >
+        <h4>
+          <strong>{queryCategory}</strong>
+        </h4>
+        <p style={{ fontSize: "0.6em" }}>
+          <p style={{ marginBottom: "0px", fontSize: "0.8rem" }}>{username}</p>
+          <>{uid}</>
+        </p>
+      </div>
+
+      <div style={{ padding: "16px" }}>
+        {columnType === "InProgress" ? (
+          <i>{shortMsg}</i>
+        ) : (
+          <i> {shorterMsg}...</i>
+        )}
+
+        <div style={{ display: "flex", justifyContent: "space-between" }}>
+          {columnType === "InProgress" ? (
+            <p style={{ fontSize: "0.6em" }}>
+              <p style={{ marginBottom: "0px", fontSize: "0.8rem" }}>
+                Query: {queryNumber}
+              </p>
+              <>Opened: {date}</>
+            </p>
+          ) : (
+            <p>
+              <>Opened: {date}</>
+            </p>
+          )}
+          {columnType === "InProgress" ? (
+            <button
+              onClick={toggleChat}
+              style={{
+                padding: "12px 24px",
+                fontSize: "16px",
+                cursor: "pointer",
+                backgroundColor: "#007bff",
+                color: "#fff",
+                border: "none",
+                borderRadius: "8px",
+                outline: "none",
+              }}
+            >
+              {isChatOpen ? "Close Chat" : "Open Chat"}
+            </button>
+          ) : (
+            ""
+          )}
+        </div>
+      </div>
+      {isChatOpen && (
+        <Chat
+          onClose={toggleChat}
+          messages={messages}
+          setMessages={setMessages}
+        />
       )}
-      <p style={{ fontSize: "0.8em", color: "#555" }}>{date}</p>
-      {columnType === "In Progress" ? (
-        <button onClick={toggleChat} style={styles.toggleButton}>
-          {isChatOpen ? "Close Chat" : "Open Chat"}{" "}
-        </button>
-      ) : (
-        ""
-      )}
-      {isChatOpen && <Chat onClose={toggleChat} lastMessage={message} />}
     </div>
   );
-};
-
-const styles = {
-  toggleButton: {
-    padding: "12px 24px",
-    fontSize: "16px",
-    cursor: "pointer",
-    backgroundColor: "#007bff",
-    color: "#fff",
-    border: "none",
-    borderRadius: "8px",
-    outline: "none",
-  },
 };
 
 export default QueryCard;

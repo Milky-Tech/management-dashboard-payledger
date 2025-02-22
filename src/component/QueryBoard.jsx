@@ -1,14 +1,12 @@
 // src/components/QueryBoard.jsx
 
-import React, { useState } from "react";
 import { DndContext, closestCenter } from "@dnd-kit/core";
 import { arrayMove } from "@dnd-kit/sortable";
 import { useSensors, useSensor, PointerSensor } from "@dnd-kit/core";
 import QueryColumn from "./Column";
 
-const QueryBoard = ({ data }) => {
-  const [columns, setColumns] = useState(data);
-
+const QueryBoard = ({ columns, setColumns }) => {
+  // const { New, InProgress, Closed } = data;
   // Sensors for pointer events
   const sensors = useSensors(
     useSensor(PointerSensor, {

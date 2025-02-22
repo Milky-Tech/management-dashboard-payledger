@@ -1,10 +1,12 @@
-import React from "react";
+import React, { useState } from "react";
 import QueryBoard from "./component/QueryBoard";
 import queryData from "./data";
 import Navbar from "./component/NavBar";
 import Status from "./component/Status";
+// import Sampling from "./component/Sampling";
 
 const App = () => {
+  const [columns, setColumns] = useState(queryData);
   return (
     <div style={{ background: "#07114F", justifyContent: "center" }}>
       <Navbar></Navbar>
@@ -15,10 +17,11 @@ const App = () => {
           marginLeft: "50px",
         }}
       >
-        Welcome Back! To Payledger Support Dashboard
+        Welcome! To Payledger Support Admin Dashboard
       </h2>
-      <Status Query={queryData} />
-      <QueryBoard data={queryData} />
+      <Status Query={columns} />
+      <QueryBoard columns={columns} setColumns={setColumns} />
+      {/* <Sampling data={queryData} /> */}
     </div>
   );
 };

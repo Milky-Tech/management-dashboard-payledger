@@ -1,41 +1,128 @@
 const queryData = {
   New: [
     {
-      userId: "U12345",
-      message:
-        "I made a withdrawal yesterday, but the funds haven't arrived in my bank account.",
+      username: "Jamiu",
+      uid: "U12345",
+      message: [
+        {
+          sender: "user",
+          text: "Hi, I need help with my account.",
+          timeStamp: "2024-12-23To7:46:00Z",
+        },
+        {
+          sender: "admin",
+          text: "Hello John, how can I assist you today?",
+          timeStamp: "2024-12-23To7:46:00Z",
+        },
+        {
+          sender: "user",
+          text: "I can't log in to my dashboard.",
+          timeStamp: "2024-12-23To7:46:00Z",
+        },
+        {
+          sender: "admin",
+          text: "Can you confirm if you're using the correct email address?",
+        },
+        { sender: "user", text: "Yes, I'm sure it's the right one." },
+      ],
       date: "2024-06-01",
       queryNumber: "Q1001",
       queryCategory: "Withdrawal Issue",
     },
     {
-      userId: "U67890",
-      message:
-        "My deposit was declined, but the amount was deducted from my bank account.",
+      username: "Ope",
+      uid: "U67890",
+      message: [
+        {
+          sender: "user",
+          text: "Hi, I need help with my account.",
+          timeStamp: "2024-12-23To7:46:00Z",
+        },
+        {
+          sender: "admin",
+          text: "Hello John, how can I assist you today?",
+          timeStamp: "2024-12-23To7:50:00Z",
+        },
+        {
+          sender: "user",
+          text: "I can't log in to my dashboard.",
+          timeStamp: "2024-12-23To7:50:00Z",
+        },
+        {
+          sender: "admin",
+          text: "Can you confirm if you're using the correct email address?",
+          timeStamp: "2024-12-23To7:50:00Z",
+        },
+        {
+          sender: "user",
+          text: "Yes, I'm sure it's the right one.",
+          timeStamp: "2024-12-23To7:50:00Z",
+        },
+      ],
       date: "2024-06-02",
       queryNumber: "Q1002",
       queryCategory: "Deposit Issue",
     },
     {
-      userId: "U54321",
-      message:
-        "I'm unable to log into my account despite resetting my password.",
+      username: "Michael",
+      uid: "U54321",
+      message: [
+        {
+          sender: "user",
+          text: "I'm unable to log into my account despite resetting my password.",
+          timeStamp: "2025",
+        },
+      ],
       date: "2024-06-03",
       queryNumber: "Q1003",
       queryCategory: "Account Issue",
     },
   ],
-  "In Progress": [
+  InProgress: [
     {
-      userId: "U442346",
-      message: "My app keeps crashing when I try to initiate a transfer.",
+      username: "Donald",
+      uid: "U442346",
+      message: [
+        {
+          sender: "user",
+          text: "My app keeps crashing when I try to initiate a transfer.",
+          timeStamp: "2025",
+        },
+      ],
       date: "2024-06-10",
       queryNumber: "Q1010",
       queryCategory: "Technical Issue",
     },
     {
-      userId: "PL00001",
-      message: "My withdrawal cessful",
+      username: "Chike",
+      uid: "PL00001",
+      message: [
+        {
+          sender: "user",
+          text: "Hi, I need help with my account.",
+          timeStamp: "2024-12-23To7:46:00Z",
+        },
+        {
+          sender: "admin",
+          text: "Hello John, how can I assist you today?",
+          timeStamp: "2024-12-23To7:50:00Z",
+        },
+        {
+          sender: "user",
+          text: "I can't log in to my dashboard.",
+          timeStamp: "2024-12-23To7:50:00Z",
+        },
+        {
+          sender: "admin",
+          text: "Can you confirm if you're using the correct email address?",
+          timeStamp: "2024-12-23To7:50:00Z",
+        },
+        {
+          sender: "user",
+          text: "Yes, I'm sure it's the right one.",
+          timeStamp: "2024-12-23To7:50:00Z",
+        },
+      ],
       date: "01-12-2023",
       queryNumber: "3481",
       queryCategory: "Deposit",
@@ -43,8 +130,35 @@ const queryData = {
   ],
   Closed: [
     {
-      userId: "PL0000000001",
-      message: "My withdrawal is not successful",
+      username: "Beauty",
+      uid: "PL0000000001",
+      message: [
+        {
+          sender: "user",
+          text: "Hi, I need help with my account.",
+          timeStamp: "2024-12-23To7:46:00Z",
+        },
+        {
+          sender: "admin",
+          text: "Hello John, how can I assist you today?",
+          timeStamp: "2024-12-23To7:50:00Z",
+        },
+        {
+          sender: "user",
+          text: "I can't log in to my dashboard.",
+          timeStamp: "2024-12-23To7:50:00Z",
+        },
+        {
+          sender: "admin",
+          text: "Can you confirm if you're using the correct email address?",
+          timeStamp: "2024-12-23To7:50:00Z",
+        },
+        {
+          sender: "user",
+          text: "Yes, I'm sure it's the right one.",
+          timeStamp: "2024-12-23To7:50:00Z",
+        },
+      ],
       date: "01-12-2024",
       queryNumber: "324981",
       queryCategory: "Deposit",

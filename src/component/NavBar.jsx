@@ -8,7 +8,6 @@ function NavBar() {
         background: "#2B3FB8",
         height: "50px",
         display: "flex",
-        justifyContent: "space-between",
         color: "white",
         paddingBottom: "10px",
       }}
@@ -27,26 +26,14 @@ function NavBar() {
       <h2
         style={{
           fontFamily: "sans-serif",
-
           fontWeight: 600,
+          display: "flex",
+          justifyContent: "center",
+          width: "70%",
         }}
       >
         Support Admin Dashoard
       </h2>
-
-      <button
-        style={{
-          background: "#FC8908",
-          borderRadius: "20px",
-          color: "white",
-          fontWeight: "500",
-          border: "0px",
-          margin: "10px",
-          padding: "5px",
-        }}
-      >
-        Log Out
-      </button>
     </div>
   );
 }
