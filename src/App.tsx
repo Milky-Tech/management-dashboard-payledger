@@ -1,9 +1,8 @@
 import React, { useState } from "react";
-import QueryBoard from "./component/QueryBoard";
 import queryData from "./data";
 import Navbar from "./component/NavBar";
 import Status from "./component/Status";
-// import Sampling from "./component/Sampling";
+import QueryBoard from "./component/QueryBoard";
 
 const App = () => {
   const [columns, setColumns] = useState(queryData);
@@ -20,8 +19,8 @@ const App = () => {
         Welcome! To Payledger Support Admin Dashboard
       </h2>
       <Status Query={columns} />
+
       <QueryBoard columns={columns} setColumns={setColumns} />
-      {/* <Sampling data={queryData} /> */}
     </div>
   );
 };

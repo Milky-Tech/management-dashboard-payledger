@@ -1,13 +1,22 @@
-// src/components/QueryBoard.jsx
+import React, { useState } from "react";
+import { CSS } from "@dnd-kit/utilities";
+import Chat from "./Chat";
 
-import { DndContext, closestCenter } from "@dnd-kit/core";
-import { arrayMove } from "@dnd-kit/sortable";
-import { useSensors, useSensor, PointerSensor } from "@dnd-kit/core";
-import QueryColumn from "./Column";
+import {
+  DndContext,
+  PointerSensor,
+  closestCorners,
+  useDroppable,
+  useSensor,
+  useSensors,
+} from "@dnd-kit/core";
+import {
+  SortableContext,
+  useSortable,
+  verticalListSortingStrategy,
+} from "@dnd-kit/sortable";
 
 const QueryBoard = ({ columns, setColumns }) => {
-  // const { New, InProgress, Closed } = data;
-  // Sensors for pointer events
   const sensors = useSensors(
     useSensor(PointerSensor, {
       activationConstraint: {
@@ -18,13 +27,13 @@ const QueryBoard = ({ columns, setColumns }) => {
 
   const handleDragEnd = (event) => {
     const { active, over } = event;
-
     if (!over) return;
 
     const activeId = active.id;
     const overId = over.id;
 
-    // Find the source and destination categories
+    if (activeId === overId) return;
+
     let sourceCategory, destinationCategory;
 
     for (const [category, queries] of Object.entries(columns)) {
@@ -41,47 +50,26 @@ const QueryBoard = ({ columns, setColumns }) => {
 
     if (!sourceCategory || !destinationCategory) return;
 
-    // If dragging within the same category
-    if (sourceCategory === destinationCategory) {
-      const updatedQueries = arrayMove(
-        columns[sourceCategory],
-        columns[sourceCategory].findIndex(
-          (query) => query.queryNumber === activeId
-        ),
-        columns[sourceCategory].findIndex(
-          (query) => query.queryNumber === overId
-        )
-      );
+    const sourceItems = [...columns[sourceCategory]];
+    const destinationItems = [...columns[destinationCategory]];
 
-      setColumns({
-        ...columns,
-        [sourceCategory]: updatedQueries,
-      });
-    } else {
-      // Moving between different categories
-      const sourceItems = [...columns[sourceCategory]];
-      const destinationItems = [...columns[destinationCategory]];
+    const [movedItem] = sourceItems.splice(
+      sourceItems.findIndex((query) => query.queryNumber === activeId),
+      1
+    );
 
-      // Find the item being moved
-      const [movedItem] = sourceItems.splice(
-        sourceItems.findIndex((query) => query.queryNumber === activeId),
-        1
-      );
+    destinationItems.push(movedItem);
 
-      // Add the moved item to the destination
-      destinationItems.push(movedItem);
-
-      setColumns({
-        ...columns,
-        [sourceCategory]: sourceItems,
-        [destinationCategory]: destinationItems,
-      });
-    }
+    setColumns({
+      ...columns,
+      [sourceCategory]: sourceItems,
+      [destinationCategory]: destinationItems,
+    });
   };
 
   return (
     <DndContext
-      collisionDetection={closestCenter}
+      collisionDetection={closestCorners}
       onDragEnd={handleDragEnd}
       sensors={sensors}
     >
@@ -98,10 +86,169 @@ const QueryBoard = ({ columns, setColumns }) => {
         }}
       >
         {Object.entries(columns).map(([title, queries]) => (
-          <QueryColumn key={title} title={title} queries={queries} />
+          <Column key={title} title={title} queryInfo={queries} />
         ))}
       </div>
     </DndContext>
+  );
+};
+
+const Column = ({ title, queryInfo }) => {
+  const { setNodeRef } = useDroppable({ id: title });
+
+  return (
+    <SortableContext
+      items={queryInfo.map((query) => query.queryNumber)}
+      strategy={verticalListSortingStrategy}
+    >
+      <div
+        ref={setNodeRef}
+        style={{
+          padding: "16px",
+          width: title === "InProgress" ? "45%" : "25%",
+          borderRadius: "8px",
+          background: "#f0f0f0",
+          minHeight: "200px",
+          color: "blue",
+        }}
+      >
+        <h3 style={{ textAlign: "center", color: "black" }}>{title}</h3>
+        <hr />
+        {queryInfo.length > 0 ? (
+          queryInfo.map((query) => (
+            <Query
+              key={query.queryNumber}
+              id={query.queryNumber}
+              queryInfo={query}
+              columnType={title}
+            />
+          ))
+        ) : (
+          <p style={{ textAlign: "center", color: "gray" }}>
+            Drop queries here
+          </p>
+        )}
+      </div>
+    </SortableContext>
+  );
+};
+
+const Query = ({ queryInfo, id, columnType }) => {
+  const { attributes, listeners, setNodeRef, transform, transition } =
+    useSortable({ id });
+  //Query data destructure
+  const { username, uid, queryCategory, queryNumber, message, date } =
+    queryInfo;
+  const [messages, setMessages] = useState(message);
+  //message destructure/modifications
+  const msgLnt = messages.length - 1;
+  const lastMsg = messages[msgLnt].text;
+  const shortMsg = lastMsg.split(" ").slice(0, 30).join(" ");
+  const shorterMsg = lastMsg.split(" ").slice(0, 10).join(" ");
+
+  const getCardStyle = () => {
+    switch (columnType) {
+      case "New":
+        return {
+          backgroundColor: "#ffffff",
+          borderLeft: "5px solid #1976d2",
+        };
+      case "InProgress":
+        return { backgroundColor: "#fff9c4", borderLeft: "5px solid #388e3c" };
+      case "Closed":
+        return { backgroundColor: "#e0f2f1", borderLeft: "5px solid #434343" };
+      default:
+        return { backgroundColor: "#f0f0f0" };
+    }
+  };
+  const [isChatOpen, setIsChatOpen] = useState(false);
+
+  const toggleChat = () => {
+    setIsChatOpen(!isChatOpen);
+  };
+  return (
+    <div
+      ref={setNodeRef}
+      style={{
+        margin: "8px 0",
+        padding: "12px",
+        backgroundColor: "white",
+        borderRadius: "8px",
+        boxShadow: "0px 2px 4px rgba(0, 0, 0, 0.1)",
+        transition,
+        transform: CSS.Transform.toString(transform),
+        ...getCardStyle(),
+      }}
+      {...attributes}
+      {...listeners}
+    >
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          background: "rgba(0,0,0,.2)",
+          borderRadius: "5px",
+          padding: "2px 8px",
+        }}
+      >
+        <h4>
+          <strong>{queryCategory}</strong>
+        </h4>
+        <p style={{ fontSize: "0.6em" }}>
+          <p style={{ marginBottom: "0px", fontSize: "0.8rem" }}>{username}</p>
+          <>{uid}</>
+        </p>
+      </div>
+
+      <div style={{ padding: "16px" }}>
+        {columnType === "InProgress" ? (
+          <i>{shortMsg}</i>
+        ) : (
+          <i> {shorterMsg}...</i>
+        )}
+
+        <div style={{ display: "flex", justifyContent: "space-between" }}>
+          {columnType === "InProgress" ? (
+            <p style={{ fontSize: "0.6em" }}>
+              <p style={{ marginBottom: "0px", fontSize: "0.8rem" }}>
+                Query: {queryNumber}
+              </p>
+              <>Opened: {date}</>
+            </p>
+          ) : (
+            <p>
+              <>Opened: {date}</>
+            </p>
+          )}
+          {columnType === "InProgress" ? (
+            <button
+              onClick={toggleChat}
+              style={{
+                padding: "12px 24px",
+                fontSize: "16px",
+                cursor: "pointer",
+                backgroundColor: "#007bff",
+                color: "#fff",
+                border: "none",
+                borderRadius: "8px",
+                outline: "none",
+              }}
+            >
+              {isChatOpen ? "Close Chat" : "Open Chat"}
+            </button>
+          ) : (
+            ""
+          )}
+        </div>
+      </div>
+      {isChatOpen && (
+        <Chat
+          onClose={toggleChat}
+          messages={messages}
+          setMessages={setMessages}
+        />
+      )}
+    </div>
   );
 };
 
