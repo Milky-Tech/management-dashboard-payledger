@@ -1,40 +1,91 @@
 import React from "react";
+import { NavLink } from "react-router-dom";
 
 function NavBar() {
+  const navItems = [
+    { title: "Dashboard", path: "/" },
+    { title: "Transactions", path: "/transactions" },
+    { title: "Users & Accounts", path: "/users" },
+    { title: "Fraud Prevention", path: "/caution" },
+    { title: "Reports & Analytics", path: "/reports" },
+    { title: "System Alerts", path: "/alerts" },
+  ];
+
   return (
-    <div
+    <aside
       style={{
-        width: "100%",
-        background: "#2B3FB8",
-        height: "50px",
-        display: "flex",
+        width: "250px",
+        backgroundColor: "#07114F",
         color: "white",
-        paddingBottom: "10px",
+        display: "flex",
+        flexDirection: "column",
+        minHeight: "100vh",
+        padding: "20px",
       }}
     >
-      <img
+      {/* Sidebar Header */}
+      <div
         style={{
-          width: "150px",
-          height: "80px",
-          background: "#2B3FB8",
-          borderBottomRightRadius: "40px",
-        }}
-        className="brand-logo"
-        src="https://mypayledger.io/static/media/dark-theme-logo.2f6e41c6269bd804d149.png"
-        alt="payledger-logo"
-      />
-      <h2
-        style={{
-          fontFamily: "sans-serif",
-          fontWeight: 600,
-          display: "flex",
-          justifyContent: "center",
-          width: "70%",
+          fontSize: "20px",
+          fontWeight: "bold",
+          borderBottom: "1px solid #213df1",
+          paddingBottom: "10px",
         }}
       >
-        Support Admin Dashoard
-      </h2>
-    </div>
+        CS Admin
+      </div>
+
+      {/* Navigation Links */}
+      <nav style={{ flex: 1, marginTop: "20px" }}>
+        <ul
+          style={{
+            listStyle: "none",
+            padding: 0,
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "space-around",
+            height: "70%",
+          }}
+        >
+          {navItems.map((item, index) => {
+            console.log(item.path); // Debugging - logs paths to console
+            return (
+              <NavLink
+                key={index} // Move key here
+                to={item.path}
+                style={({ isActive }) => ({
+                  textDecoration: "none",
+                  color: "white",
+                  backgroundColor: isActive ? "#4a5568" : "#1833df",
+                  padding: "10px",
+                  borderRadius: "5px",
+                  display: "block",
+                  fontSize: "1.2rem",
+                })}
+              >
+                {item.title}
+              </NavLink>
+            );
+          })}
+        </ul>
+      </nav>
+
+      {/* Logout Button */}
+      <button
+        style={{
+          padding: "10px",
+          backgroundColor: "#e53e3e",
+          border: "none",
+          color: "white",
+          borderRadius: "5px",
+          cursor: "pointer",
+        }}
+        onMouseOver={(e) => (e.target.style.backgroundColor = "#c53030")}
+        onMouseOut={(e) => (e.target.style.backgroundColor = "#e53e3e")}
+      >
+        Logout
+      </button>
+    </aside>
   );
 }
 

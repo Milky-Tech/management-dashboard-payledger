@@ -76,13 +76,12 @@ const QueryBoard = ({ columns, setColumns }) => {
       <div
         style={{
           display: "flex",
-          gap: "24px",
+          gap: "5px",
           justifyContent: "center",
-          padding: "52px",
-          backgroundColor: "#2B3FB8",
-          width: "90%",
+          padding: "5px",
+          backgroundColor: "#f2f3f9",
+          width: "95%",
           margin: "auto",
-          borderRadius: "50px",
         }}
       >
         {Object.entries(columns).map(([title, queries]) => (
@@ -104,30 +103,31 @@ const Column = ({ title, queryInfo }) => {
       <div
         ref={setNodeRef}
         style={{
-          padding: "16px",
-          width: title === "InProgress" ? "45%" : "25%",
-          borderRadius: "8px",
+          padding: "5px",
+          width: title === "InProgress" ? "40%" : "30%",
           background: "#f0f0f0",
-          minHeight: "200px",
+          minHeight: "120px",
           color: "blue",
         }}
       >
         <h3 style={{ textAlign: "center", color: "black" }}>{title}</h3>
         <hr />
-        {queryInfo.length > 0 ? (
-          queryInfo.map((query) => (
-            <Query
-              key={query.queryNumber}
-              id={query.queryNumber}
-              queryInfo={query}
-              columnType={title}
-            />
-          ))
-        ) : (
-          <p style={{ textAlign: "center", color: "gray" }}>
-            Drop queries here
-          </p>
-        )}
+        <div style={{ overflow: "scroll", maxHeight: "80vh", height: "80vh" }}>
+          {queryInfo.length > 0 ? (
+            queryInfo.map((query) => (
+              <Query
+                key={query.queryNumber}
+                id={query.queryNumber}
+                queryInfo={query}
+                columnType={title}
+              />
+            ))
+          ) : (
+            <p style={{ textAlign: "center", color: "gray" }}>
+              Drop queries here
+            </p>
+          )}
+        </div>
       </div>
     </SortableContext>
   );
@@ -144,7 +144,7 @@ const Query = ({ queryInfo, id, columnType }) => {
   const msgLnt = messages.length - 1;
   const lastMsg = messages[msgLnt].text;
   const shortMsg = lastMsg.split(" ").slice(0, 30).join(" ");
-  const shorterMsg = lastMsg.split(" ").slice(0, 10).join(" ");
+  // const shorterMsg = lastMsg.split(" ").slice(0, 10).join(" ");
 
   const getCardStyle = () => {
     switch (columnType) {
@@ -170,10 +170,10 @@ const Query = ({ queryInfo, id, columnType }) => {
     <div
       ref={setNodeRef}
       style={{
-        margin: "8px 0",
-        padding: "12px",
+        margin: "5px 0",
+        borderRadius: "2px",
+        padding: "5px",
         backgroundColor: "white",
-        borderRadius: "8px",
         boxShadow: "0px 2px 4px rgba(0, 0, 0, 0.1)",
         transition,
         transform: CSS.Transform.toString(transform),
@@ -201,11 +201,7 @@ const Query = ({ queryInfo, id, columnType }) => {
       </div>
 
       <div style={{ padding: "16px" }}>
-        {columnType === "InProgress" ? (
-          <i>{shortMsg}</i>
-        ) : (
-          <i> {shorterMsg}...</i>
-        )}
+        {columnType === "InProgress" ? <i>{shortMsg}</i> : ""}
 
         <div style={{ display: "flex", justifyContent: "space-between" }}>
           {columnType === "InProgress" ? (
@@ -216,7 +212,7 @@ const Query = ({ queryInfo, id, columnType }) => {
               <>Opened: {date}</>
             </p>
           ) : (
-            <p>
+            <p style={{ fontSize: "0.7rem" }}>
               <>Opened: {date}</>
             </p>
           )}
