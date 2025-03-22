@@ -1,5 +1,6 @@
 import React from "react";
 import { NavLink } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 
 function NavBar() {
   const navItems = [
@@ -10,16 +11,16 @@ function NavBar() {
     { title: "Reports & Analytics", path: "/reports" },
     { title: "System Alerts", path: "/alerts" },
   ];
-
+  const { logout } = useAuth();
   return (
     <aside
       style={{
         width: "250px",
-        backgroundColor: "#07114F",
+        backgroundColor: "#100768",
         color: "white",
         display: "flex",
         flexDirection: "column",
-        minHeight: "100vh",
+        maxHeight: "100vh",
         padding: "20px",
       }}
     >
@@ -29,7 +30,8 @@ function NavBar() {
           fontSize: "20px",
           fontWeight: "bold",
           borderBottom: "1px solid #213df1",
-          paddingBottom: "10px",
+          paddingBottom: "20px",
+          paddingTop: "5px",
         }}
       >
         CS Admin
@@ -48,15 +50,18 @@ function NavBar() {
           }}
         >
           {navItems.map((item, index) => {
-            console.log(item.path); // Debugging - logs paths to console
             return (
               <NavLink
                 key={index} // Move key here
                 to={item.path}
                 style={({ isActive }) => ({
                   textDecoration: "none",
-                  color: "white",
-                  backgroundColor: isActive ? "#4a5568" : "#1833df",
+                  color: isActive ? "#1833df" : "white",
+                  backgroundColor: isActive ? "#f9fafb" : "#1833df",
+                  cursor: "pointer",
+                  backgroundImage: isActive
+                    ? ""
+                    : "linear-gradient(to bottom, #4652FF, #170890)",
                   padding: "10px",
                   borderRadius: "5px",
                   display: "block",
@@ -74,14 +79,14 @@ function NavBar() {
       <button
         style={{
           padding: "10px",
-          backgroundColor: "#e53e3e",
+          backgroundImage: "linear-gradient(to bottom, #e53e3e, #c53030)",
           border: "none",
           color: "white",
           borderRadius: "5px",
           cursor: "pointer",
         }}
         onMouseOver={(e) => (e.target.style.backgroundColor = "#c53030")}
-        onMouseOut={(e) => (e.target.style.backgroundColor = "#e53e3e")}
+        onClick={() => logout()}
       >
         Logout
       </button>

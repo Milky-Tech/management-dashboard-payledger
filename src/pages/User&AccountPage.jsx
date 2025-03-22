@@ -1,44 +1,138 @@
 import React, { useState } from "react";
+import { useUsers } from "../context/UsersContext";
+
+// Modal component for user actions (view, suspend, reactivate)
+const ActionModal = ({ user, actionType, onClose, onConfirm }) => {
+  const actionMessages = {
+    suspend: `Are you sure you want to suspend ${user.username}?`,
+    reactivate: `Are you sure you want to reactivate ${user.username}?`,
+    view: `Details for ${user.username}`,
+  };
+
+  return (
+    <div
+      style={{
+        position: "fixed",
+        top: 0,
+        left: 0,
+        width: "100%",
+        height: "100%",
+        backgroundColor: "rgba(0, 0, 0, 0.5)",
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+      }}
+    >
+      <div
+        style={{
+          backgroundColor: "white",
+          padding: "20px",
+          borderRadius: "8px",
+          width: "80%",
+          maxWidth: "500px",
+        }}
+      >
+        <h3>{actionType === "view" ? actionMessages.view : "Confirmation"}</h3>
+
+        {actionType === "view" ? (
+          <>
+            <p>
+              <strong>User ID:</strong> {user.user_id}
+            </p>
+            <p>
+              <strong>Username:</strong> {user.username}
+            </p>
+            <p>
+              <strong>Email:</strong> {user.email}
+            </p>
+            <p>
+              <strong>Account Status:</strong> {user.account_status}
+            </p>
+            <p>
+              <strong>KYC Status:</strong> {user.kyc_status}
+            </p>
+            <p>
+              <strong>Wallet Balance:</strong> {user.wallet_balance}{" "}
+              {user.currency}
+            </p>
+            <p>
+              <strong>Last Login:</strong> {user.last_login}
+            </p>
+          </>
+        ) : (
+          <p>{actionMessages[actionType]}</p>
+        )}
+
+        <div style={{ display: "flex", gap: "10px", marginTop: "15px" }}>
+          <button
+            onClick={onClose}
+            style={{
+              backgroundColor: "#e53e3e",
+              color: "white",
+              padding: "8px 15px",
+              border: "none",
+              borderRadius: "5px",
+              cursor: "pointer",
+            }}
+          >
+            Cancel
+          </button>
+          <button
+            onClick={() => {
+              onConfirm();
+              onClose();
+            }}
+            style={{
+              backgroundColor: actionType === "view" ? "#303AF7" : "#38a169",
+              color: "white",
+              padding: "8px 15px",
+              border: "none",
+              borderRadius: "5px",
+              cursor: "pointer",
+            }}
+          >
+            {actionType === "view" ? "Close" : "Confirm"}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};
 
 const UsersPage = () => {
-  // Sample users data
-  const [users, setUsers] = useState([
-    {
-      id: 1,
-      name: "John Doe",
-      email: "john@example.com",
-      role: "Customer",
-      status: "Active",
-    },
-    {
-      id: 2,
-      name: "Jane Smith",
-      email: "jane@example.com",
-      role: "Agent",
-      status: "Inactive",
-    },
-    {
-      id: 3,
-      name: "Mike Johnson",
-      email: "mike@example.com",
-      role: "Admin",
-      status: "Active",
-    },
-    {
-      id: 4,
-      name: "Sarah Lee",
-      email: "sarah@example.com",
-      role: "Customer",
-      status: "Suspended",
-    },
-  ]);
-
+  const { users } = useUsers();
   const [filter, setFilter] = useState("All");
+  const [selectedUser, setSelectedUser] = useState(null);
+  const [actionType, setActionType] = useState(null);
 
-  // Filter users based on role
+  // Filter users based on account status (Active, Suspended)
   const filteredUsers = users.filter(
-    (user) => filter === "All" || user.role === filter
+    (user) => filter === "All" || user.account_status === filter
   );
+
+  const handleSuspend = (user) => {
+    setSelectedUser(user);
+    setActionType("suspend");
+  };
+
+  const handleReactivate = (user) => {
+    setSelectedUser(user);
+    setActionType("reactivate");
+  };
+
+  const handleView = (user) => {
+    setSelectedUser(user);
+    setActionType("view");
+  };
+
+  const handleActionConfirm = () => {
+    if (actionType === "suspend") {
+      alert(`User ${selectedUser.username} has been suspended.`);
+    } else if (actionType === "reactivate") {
+      alert(`User ${selectedUser.username} has been reactivated.`);
+      // Implement API call to reactivate user here
+    }
+  };
 
   return (
     <div
@@ -52,25 +146,25 @@ const UsersPage = () => {
 
       {/* Filters */}
       <div style={{ marginBottom: "20px", display: "flex", gap: "10px" }}>
-        {["All", "Customer", "Agent", "Admin"].map((role) => (
+        {["All", "Active", "Suspended"].map((status) => (
           <button
-            key={role}
-            onClick={() => setFilter(role)}
+            key={status}
+            onClick={() => setFilter(status)}
             style={{
               padding: "8px 15px",
               border: "none",
               borderRadius: "5px",
               cursor: "pointer",
-              backgroundColor: filter === role ? "#3182ce" : "#e2e8f0",
-              color: filter === role ? "white" : "black",
+              backgroundColor: filter === status ? "#303AF7" : "#e2e8f0",
+              color: filter === status ? "white" : "black",
             }}
-            onMouseOver={(e) => (e.target.style.backgroundColor = "#2b6cb0")}
+            onMouseOver={(e) => (e.target.style.backgroundColor = "#303AF7")}
             onMouseOut={(e) =>
               (e.target.style.backgroundColor =
-                filter === role ? "#3182ce" : "#e2e8f0")
+                filter === status ? "#303AF7" : "#e2e8f0")
             }
           >
-            {role}
+            {status}
           </button>
         ))}
       </div>
@@ -94,21 +188,30 @@ const UsersPage = () => {
               }}
             >
               <th style={{ padding: "10px" }}>User ID</th>
-              <th style={{ padding: "10px" }}>Name</th>
+              <th style={{ padding: "10px" }}>Username</th>
               <th style={{ padding: "10px" }}>Email</th>
-              <th style={{ padding: "10px" }}>Role</th>
-              <th style={{ padding: "10px" }}>Status</th>
+              <th style={{ padding: "10px" }}>Account Status</th>
+              <th style={{ padding: "10px" }}>KYC Status</th>
+              <th style={{ padding: "10px" }}>Wallet Balance</th>
               <th style={{ padding: "10px" }}>Actions</th>
             </tr>
           </thead>
           <tbody>
             {filteredUsers.length > 0 ? (
               filteredUsers.map((user) => (
-                <tr key={user.id} style={{ borderBottom: "1px solid #e2e8f0" }}>
-                  <td style={{ padding: "10px" }}>#{user.id}</td>
-                  <td style={{ padding: "10px" }}>{user.name}</td>
-                  <td style={{ padding: "10px" }}>{user.email}</td>
-                  <td style={{ padding: "10px" }}>{user.role}</td>
+                <tr
+                  key={user.user_id}
+                  style={{
+                    borderBottom: "1px solid #e2e8f0",
+                    fontSize: "0.8em",
+                  }}
+                >
+                  <td style={{ padding: "10px" }}>{user.user_id}</td>
+                  <td style={{ padding: "10px" }}>{user.username}</td>
+                  <td style={{ padding: "10px" }}>
+                    {user.email.split("").slice(0, 3).join("")}..
+                    {user.email.slice(-12)}
+                  </td>
                   <td style={{ padding: "10px" }}>
                     <span
                       style={{
@@ -116,42 +219,37 @@ const UsersPage = () => {
                         borderRadius: "5px",
                         fontWeight: "bold",
                         color:
-                          user.status === "Active"
+                          user.account_status === "Active"
                             ? "#38a169"
-                            : user.status === "Inactive"
-                            ? "#dd6b20"
                             : "#e53e3e",
                         backgroundColor:
-                          user.status === "Active"
+                          user.account_status === "Active"
                             ? "#c6f6d5"
-                            : user.status === "Inactive"
-                            ? "#fefcbf"
                             : "#fed7d7",
                       }}
                     >
-                      {user.status}
+                      {user.account_status}
                     </span>
+                  </td>
+                  <td style={{ padding: "10px" }}>{user.kyc_status}</td>
+                  <td style={{ padding: "10px" }}>
+                    {user.wallet_balance} {user.currency}
                   </td>
                   <td style={{ padding: "10px", display: "flex", gap: "10px" }}>
                     <button
                       style={{
                         padding: "5px 10px",
-                        backgroundColor: "#3182ce",
+                        backgroundColor: "#303AF7",
                         color: "white",
                         border: "none",
                         borderRadius: "5px",
                         cursor: "pointer",
                       }}
-                      onMouseOver={(e) =>
-                        (e.target.style.backgroundColor = "#2b6cb0")
-                      }
-                      onMouseOut={(e) =>
-                        (e.target.style.backgroundColor = "#3182ce")
-                      }
+                      onClick={() => handleView(user)}
                     >
                       View
                     </button>
-                    {user.status === "Active" && (
+                    {user.account_status === "Active" && (
                       <button
                         style={{
                           padding: "5px 10px",
@@ -161,17 +259,12 @@ const UsersPage = () => {
                           borderRadius: "5px",
                           cursor: "pointer",
                         }}
-                        onMouseOver={(e) =>
-                          (e.target.style.backgroundColor = "#c53030")
-                        }
-                        onMouseOut={(e) =>
-                          (e.target.style.backgroundColor = "#e53e3e")
-                        }
+                        onClick={() => handleSuspend(user)}
                       >
                         Suspend
                       </button>
                     )}
-                    {user.status === "Inactive" && (
+                    {user.account_status === "Suspended" && (
                       <button
                         style={{
                           padding: "5px 10px",
@@ -181,32 +274,7 @@ const UsersPage = () => {
                           borderRadius: "5px",
                           cursor: "pointer",
                         }}
-                        onMouseOver={(e) =>
-                          (e.target.style.backgroundColor = "#2f855a")
-                        }
-                        onMouseOut={(e) =>
-                          (e.target.style.backgroundColor = "#38a169")
-                        }
-                      >
-                        Activate
-                      </button>
-                    )}
-                    {user.status === "Suspended" && (
-                      <button
-                        style={{
-                          padding: "5px 10px",
-                          backgroundColor: "#f56565",
-                          color: "white",
-                          border: "none",
-                          borderRadius: "5px",
-                          cursor: "pointer",
-                        }}
-                        onMouseOver={(e) =>
-                          (e.target.style.backgroundColor = "#c53030")
-                        }
-                        onMouseOut={(e) =>
-                          (e.target.style.backgroundColor = "#f56565")
-                        }
+                        onClick={() => handleReactivate(user)}
                       >
                         Reactivate
                       </button>
@@ -217,7 +285,7 @@ const UsersPage = () => {
             ) : (
               <tr>
                 <td
-                  colSpan="6"
+                  colSpan="7"
                   style={{
                     textAlign: "center",
                     padding: "15px",
@@ -231,6 +299,15 @@ const UsersPage = () => {
           </tbody>
         </table>
       </div>
+
+      {selectedUser && (
+        <ActionModal
+          user={selectedUser}
+          actionType={actionType}
+          onClose={() => setSelectedUser(null)}
+          onConfirm={handleActionConfirm}
+        />
+      )}
     </div>
   );
 };

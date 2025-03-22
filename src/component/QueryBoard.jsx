@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import { CSS } from "@dnd-kit/utilities";
 import Chat from "./Chat";
-
 import {
   DndContext,
   PointerSensor,
@@ -15,8 +14,10 @@ import {
   useSortable,
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
+import { useQuery } from "../context/QueryContext";
 
-const QueryBoard = ({ columns, setColumns }) => {
+const QueryBoard = () => {
+  const { columns, setColumns } = useQuery();
   const sensors = useSensors(
     useSensor(PointerSensor, {
       activationConstraint: {
@@ -76,10 +77,11 @@ const QueryBoard = ({ columns, setColumns }) => {
       <div
         style={{
           display: "flex",
-          gap: "5px",
+          gap: "15px",
           justifyContent: "center",
-          padding: "5px",
-          backgroundColor: "#f2f3f9",
+          padding: "10px",
+          paddingBottom: "0px",
+          backgroundColor: "#F2F3F9",
           width: "95%",
           margin: "auto",
         }}
@@ -103,14 +105,18 @@ const Column = ({ title, queryInfo }) => {
       <div
         ref={setNodeRef}
         style={{
-          padding: "5px",
+          padding: "10px",
           width: title === "InProgress" ? "40%" : "30%",
-          background: "#f0f0f0",
-          minHeight: "120px",
-          color: "blue",
+          background: "#FFFFFF",
+          minHeight: "100px",
+          boxShadow: "0px 4px 8px rgba(0, 0, 0, 0.1)",
+          borderRadius: "8px",
+          backgroundColor: "#fff",
         }}
       >
-        <h3 style={{ textAlign: "center", color: "black" }}>{title}</h3>
+        <h3 style={{ textAlign: "center", color: "#100768" }}>
+          {title} <span>({queryInfo.length})</span>
+        </h3>
         <hr />
         <div style={{ overflow: "scroll", maxHeight: "80vh", height: "80vh" }}>
           {queryInfo.length > 0 ? (
@@ -123,7 +129,7 @@ const Column = ({ title, queryInfo }) => {
               />
             ))
           ) : (
-            <p style={{ textAlign: "center", color: "gray" }}>
+            <p style={{ textAlign: "center", color: "#A0A0A0" }}>
               Drop queries here
             </p>
           )}
@@ -144,36 +150,43 @@ const Query = ({ queryInfo, id, columnType }) => {
   const msgLnt = messages.length - 1;
   const lastMsg = messages[msgLnt].text;
   const shortMsg = lastMsg.split(" ").slice(0, 30).join(" ");
-  // const shorterMsg = lastMsg.split(" ").slice(0, 10).join(" ");
 
   const getCardStyle = () => {
     switch (columnType) {
       case "New":
         return {
-          backgroundColor: "#ffffff",
-          borderLeft: "5px solid #1976d2",
+          backgroundColor: "#FFFFFF",
+          borderLeft: "5px solid #4652FF", // Blue
         };
       case "InProgress":
-        return { backgroundColor: "#fff9c4", borderLeft: "5px solid #388e3c" };
+        return {
+          backgroundColor: "#fff9c4",
+          borderLeft: "5px solid #F68627", // Orange
+        };
       case "Closed":
-        return { backgroundColor: "#e0f2f1", borderLeft: "5px solid #434343" };
+        return {
+          backgroundColor: "#e0f2f1",
+          borderLeft: "5px solid #FF0000", // Red
+        };
       default:
         return { backgroundColor: "#f0f0f0" };
     }
   };
+
   const [isChatOpen, setIsChatOpen] = useState(false);
 
   const toggleChat = () => {
     setIsChatOpen(!isChatOpen);
   };
+
   return (
     <div
       ref={setNodeRef}
       style={{
         margin: "5px 0",
-        borderRadius: "2px",
-        padding: "5px",
-        backgroundColor: "white",
+        borderRadius: "8px",
+        padding: "10px",
+        backgroundColor: "#FFFFFF",
         boxShadow: "0px 2px 4px rgba(0, 0, 0, 0.1)",
         transition,
         transform: CSS.Transform.toString(transform),
@@ -186,23 +199,23 @@ const Query = ({ queryInfo, id, columnType }) => {
         style={{
           display: "flex",
           justifyContent: "space-between",
-          background: "rgba(0,0,0,.2)",
+          backgroundColor: "#F2F3F9",
           borderRadius: "5px",
-          padding: "2px 8px",
+          padding: "8px",
         }}
       >
-        <h4>
+        <h4 style={{ color: "#100768" }}>
           <strong>{queryCategory}</strong>
         </h4>
-        <p style={{ fontSize: "0.6em" }}>
-          <p style={{ marginBottom: "0px", fontSize: "0.8rem" }}>{username}</p>
-          <>{uid}</>
+        <p style={{ fontSize: "0.6em", color: "#4000FF" }}>
+          <span>{username}</span>
+          <br />
+          <span>{uid}</span>
         </p>
       </div>
 
       <div style={{ padding: "16px" }}>
         {columnType === "InProgress" ? <i>{shortMsg}</i> : ""}
-
         <div style={{ display: "flex", justifyContent: "space-between" }}>
           {columnType === "InProgress" ? (
             <p style={{ fontSize: "0.6em" }}>
@@ -212,18 +225,19 @@ const Query = ({ queryInfo, id, columnType }) => {
               <>Opened: {date}</>
             </p>
           ) : (
-            <p style={{ fontSize: "0.7rem" }}>
-              <>Opened: {date}</>
-            </p>
+            <p style={{ fontSize: "0.7rem" }}>Opened: {date}</p>
           )}
           {columnType === "InProgress" ? (
             <button
               onClick={toggleChat}
               style={{
-                padding: "12px 24px",
+                margin: "1px",
+                padding: "8px 20px",
                 fontSize: "16px",
                 cursor: "pointer",
-                backgroundColor: "#007bff",
+                backgroundImage: isChatOpen
+                  ? "linear-gradient(to bottom, #FF4F5A, #C71B31)"
+                  : "linear-gradient(to bottom, #4652FF, #170890)",
                 color: "#fff",
                 border: "none",
                 borderRadius: "8px",

@@ -1,11 +1,12 @@
 import React from "react";
 import NavBar from "../component/NavBar";
 import { Outlet } from "react-router-dom";
+import SignInOverlay from "../component/SignInOverlay";
 
 const CSAdminDashboard = () => {
   return (
     <div style={{ display: "flex", height: "100vh" }}>
-      {/* Sidebar */}
+      <SignInOverlay />
       <NavBar />
 
       {/* Main Content */}
@@ -28,14 +29,14 @@ const CSAdminDashboard = () => {
             <button
               style={{
                 padding: "8px 15px",
-                backgroundColor: "#3182ce",
+                backgroundColor: "#303AF7",
                 color: "white",
                 border: "none",
                 borderRadius: "5px",
                 cursor: "pointer",
               }}
-              onMouseOver={(e) => (e.target.style.backgroundColor = "#2b6cb0")}
-              onMouseOut={(e) => (e.target.style.backgroundColor = "#3182ce")}
+              onMouseOver={(e) => (e.target.style.backgroundColor = "#303AF7")}
+              onMouseOut={(e) => (e.target.style.backgroundColor = "#303AF7")}
             >
               New Task
             </button>
@@ -69,8 +70,14 @@ const CSAdminDashboard = () => {
           </div>
         </header>
 
-        {/* Main Drag-and-Drop Area */}
-        <Outlet />
+        <div
+          style={{
+            overflowY: "scroll",
+            scrollbarWidth: "none",
+          }}
+        >
+          <Outlet />
+        </div>
       </div>
     </div>
   );
