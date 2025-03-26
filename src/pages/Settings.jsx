@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 
-function SystemAlerts() {
+function Settings() {
   const [alerts, setAlerts] = useState([
     {
       id: 1,
@@ -87,4 +87,4 @@ function SystemAlerts() {
   );
 }
 
-export default SystemAlerts;
+export default Settings;
