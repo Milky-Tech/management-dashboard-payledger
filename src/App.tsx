@@ -14,6 +14,7 @@ import { QueryProvider } from "./context/QueryContext";
 import { UsersProvider } from "./context/UsersContext";
 import Dashboard from "./pages/Dashboard";
 import Settings from "./pages/Settings";
+import HoverDropdown from "./pages/Resolution";
 
 const App = () => {
   return (
@@ -30,7 +31,7 @@ const App = () => {
                   <Route path="support" element={<QueryBoard />} />
                   <Route path="caution" element={<FraudPrevention />} />
                   <Route path="reports" element={<Report />} />
-
+                  <Route path="resolve" element={<HoverDropdown />} />
                   <Route path="settings" element={<Settings />} />
                 </Route>
                 <Route path="*" element={<PageNotFound />} />

@@ -1,19 +1,18 @@
 import React, { useState } from "react";
 import { useAuth } from "../context/AuthContext";
 import Nav from "./Nav";
-import { FaArrowDown } from "react-icons/fa";
 
 function NavBar() {
   const [open, setOpen] = useState(false);
   const navItems = [
-    { title: "Dashboard", path: "/" },
+    { title: "Dashboard", path: "/", icon: "" },
     { title: "Transactions", path: "/transactions" },
     {
       title: "Support Tickets",
       path: "/support",
       options: [{ title: "Customer Support" }, { title: "Technical Support" }],
     },
-    { title: "Dispute Resolution", path: "/users" },
+    { title: "Dispute Resolution", path: "/resolve" },
     { title: "Users & Accounts", path: "/users" },
     { title: "Fraud Monitoring", path: "/caution" },
     { title: "Reports & Analytics", path: "/reports" },
@@ -23,7 +22,7 @@ function NavBar() {
   return (
     <aside
       style={{
-        width: "300px",
+        width: "280px",
         backgroundColor: "#100763",
         color: "white",
         display: "flex",
@@ -76,28 +75,56 @@ function NavBar() {
                 title={item.title}
                 path={item.path}
                 // onClick={item.options ? setOpen(!open) : setOpen(false)}
+                onMouseOver={() => setOpen(true)}
+                onMouseOut={() => setOpen(false)}
               >
-                {item.options ? <FaArrowDown size={15} /> : ""}
+                {item.options ? (
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    style={{ marginLeft: "10px" }}
+                  >
+                    <path
+                      d="M19.9181 8.95001L13.3981 15.47C12.6281 16.24 11.3681 16.24 10.5981 15.47L4.07812 8.95001"
+                      stroke="white"
+                      stroke-width="1.5"
+                      stroke-miterlimit="10"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                ) : (
+                  ""
+                )}
+                {/* Dropdown Content */}
                 {item.options ? (
                   open ? (
-                    <ul
+                    <div
                       style={{
-                        listStyleType: "none",
-                        padding: "10px",
-                        margin: 0,
                         position: "absolute",
                         top: "100%",
-                        left: "0",
-                        background: "#444",
-                        width: "100%",
+                        right: "0",
+                        background: "white",
+                        boxShadow: "0px 4px 6px rgb(0, 0, 0)",
+                        borderRadius: "5px",
+                        padding: "10px",
+                        height: open ? "100px" : "0px",
+                        overflow: "hidden",
+                        transition: "height 0.3s ease-in-out",
+                        minWidth: "150px",
+                        zIndex: 1000,
                       }}
+                      className="dropdown-content"
                     >
                       {item.options?.map((opt) => (
                         <li style={{ padding: "8px", cursor: "pointer" }}>
                           {opt.title}
                         </li>
                       ))}
-                    </ul>
+                    </div>
                   ) : (
                     ""
                   )
@@ -122,6 +149,9 @@ function NavBar() {
               alignItems: "normal",
               cursor: "pointer",
               fontSize: "1.2rem",
+              display: "flex",
+              gap: "10px",
+              justifyContent: "flex-start",
               textDecoration: "none",
             }}
             onMouseOver={(e) => (e.target.style.backgroundColor = "#f95656")}
@@ -130,6 +160,35 @@ function NavBar() {
             }
             onClick={() => logout()}
           >
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M8.89844 7.55999C9.20844 3.95999 11.0584 2.48999 15.1084 2.48999H15.2384C19.7084 2.48999 21.4984 4.27999 21.4984 8.74999V15.27C21.4984 19.74 19.7084 21.53 15.2384 21.53H15.1084C11.0884 21.53 9.23844 20.08 8.90844 16.54"
+                stroke="white"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M15.0011 12H3.62109"
+                stroke="white"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M5.85 8.65002L2.5 12L5.85 15.35"
+                stroke="white"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
             Logout
           </div>
         </div>
@@ -137,5 +196,4 @@ function NavBar() {
     </aside>
   );
 }
-
 export default NavBar;
