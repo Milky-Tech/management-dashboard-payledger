@@ -17,7 +17,7 @@ const Nav = ({ title, path, children }) => {
         padding: "16px",
         paddingLeft: "35px",
         display: "block",
-        fontSize: "1.2rem",
+        fontSize: "1em",
         display: "flex",
         position: "relative",
         gap: "10px",
@@ -26,8 +26,8 @@ const Nav = ({ title, path, children }) => {
     >
       {title === "Dashboard" && (
         <svg
-          width="24"
-          height="24"
+          width="20"
+          height="20"
           viewBox="0 0 24 24"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
@@ -50,8 +50,8 @@ const Nav = ({ title, path, children }) => {
       )}
       {title === "Transactions" && (
         <svg
-          width="24"
-          height="24"
+          width="20"
+          height="20"
           viewBox="0 0 24 24"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
@@ -92,8 +92,8 @@ const Nav = ({ title, path, children }) => {
       )}
       {title === "Support Tickets" && (
         <svg
-          width="24"
-          height="24"
+          width="20"
+          height="20"
           viewBox="0 0 24 24"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
@@ -117,8 +117,8 @@ const Nav = ({ title, path, children }) => {
       )}
       {title === "Dispute Resolution" && (
         <svg
-          width="24"
-          height="24"
+          width="20"
+          height="20"
           viewBox="0 0 24 24"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
@@ -141,8 +141,8 @@ const Nav = ({ title, path, children }) => {
       )}
       {title === "Users & Accounts" && (
         <svg
-          width="24"
-          height="24"
+          width="20"
+          height="20"
           viewBox="0 0 24 24"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
@@ -193,8 +193,8 @@ const Nav = ({ title, path, children }) => {
       )}
       {title === "Fraud Monitoring" && (
         <svg
-          width="24"
-          height="24"
+          width="20"
+          height="20"
           viewBox="0 0 24 24"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
@@ -217,8 +217,8 @@ const Nav = ({ title, path, children }) => {
       )}
       {title === "Reports & Analytics" && (
         <svg
-          width="24"
-          height="24"
+          width="20"
+          height="20"
           viewBox="0 0 24 24"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
@@ -255,8 +255,8 @@ const Nav = ({ title, path, children }) => {
       )}
       {title === "Settings" && (
         <svg
-          width="24"
-          height="24"
+          width="20"
+          height="20"
           viewBox="0 0 24 24"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"

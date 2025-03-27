@@ -1,4 +1,4 @@
-import { FaSearch, FaAdjust } from "react-icons/fa";
+import { SearchFavorite, SearchNormal, SearchNormal1 } from "iconsax-react";
 
 const SearchBar = () => {
   return (
@@ -11,29 +11,11 @@ const SearchBar = () => {
       }}
     >
       {/* Search Icon - Positioned Inside Input (Left) */}
-      <svg
+      <SearchNormal1
+        size={20}
         style={{ position: "absolute", left: "12px" }}
-        width="24"
-        height="24"
-        viewBox="0 0 24 24"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          d="M11.5 21C16.7467 21 21 16.7467 21 11.5C21 6.25329 16.7467 2 11.5 2C6.25329 2 2 6.25329 2 11.5C2 16.7467 6.25329 21 11.5 21Z"
-          stroke="#797979"
-          stroke-width="1.5"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        />
-        <path
-          d="M22 22L20 20"
-          stroke="#797979"
-          stroke-width="1.5"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        />
-      </svg>
+        color="#797979"
+      />
 
       {/* Search Input */}
       <input
@@ -41,13 +23,13 @@ const SearchBar = () => {
         placeholder="Search..."
         style={{
           width: "100%",
-          padding: "15px 40px", // Space for icons
+          padding: "12px 40px", // Space for icons
           paddingLeft: "35px", // Shift text right
           paddingRight: "35px", // Shift text left
           borderRadius: "50px",
           border: "1px solid gray",
           outline: "none",
-          fontSize: "20px",
+          fontSize: "15px",
           color: "#333",
           transition: "border 0.3s",
         }}
@@ -57,8 +39,8 @@ const SearchBar = () => {
 
       {/* Filter Icon - Positioned Inside Input (Right) */}
       <svg
-        width="24"
-        height="24"
+        width="20"
+        height="20"
         viewBox="0 0 24 24"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"

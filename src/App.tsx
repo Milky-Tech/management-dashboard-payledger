@@ -12,7 +12,7 @@ import { AuthProvider } from "./context/AuthContext";
 import { TransactionProvider } from "./context/TransactionContext";
 import { QueryProvider } from "./context/QueryContext";
 import { UsersProvider } from "./context/UsersContext";
-import Dashboard from "./pages/Dashboard";
+import Dashboard from "./pages/Dashboard/Dashboard";
 import Settings from "./pages/Settings";
 import HoverDropdown from "./pages/Resolution";
 

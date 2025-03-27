@@ -2,7 +2,6 @@ import React from "react";
 import NavBar from "../component/NavBar";
 import { Outlet } from "react-router-dom";
 import SignInOverlay from "../component/SignInOverlay";
-import { FaBell, FaCog } from "react-icons/fa";
 import SearchBar from "../component/SearchBar";
 // import Nav from "../component/Nav";
 
@@ -32,7 +31,7 @@ const CSAdminDashboard = () => {
               display: "flex",
               alignItems: "center",
               gap: "10px",
-              width: "20%",
+              width: "25%",
               justifyContent: "space-around",
             }}
           >

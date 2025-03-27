@@ -42,7 +42,7 @@ function NavBar() {
           alignItems: "center",
           width: "100%",
           justifyContent: "center",
-          marginBottom: "20px",
+          marginBottom: "10px",
         }}
       >
         <img
@@ -80,8 +80,8 @@ function NavBar() {
               >
                 {item.options ? (
                   <svg
-                    width="24"
-                    height="24"
+                    width="20"
+                    height="20"
                     viewBox="0 0 24 24"
                     fill="none"
                     xmlns="http://www.w3.org/2000/svg"
@@ -161,8 +161,8 @@ function NavBar() {
             onClick={() => logout()}
           >
             <svg
-              width="24"
-              height="24"
+              width="20"
+              height="20"
               viewBox="0 0 24 24"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
