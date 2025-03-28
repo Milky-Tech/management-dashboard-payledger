@@ -64,7 +64,6 @@ function FraudPrevention() {
       style={{
         padding: "30px",
         backgroundColor: "#f4f4f4",
-        minHeight: "100vh",
       }}
     >
       <h1 style={{ color: "#07114F", textAlign: "center", fontWeight: "600" }}>

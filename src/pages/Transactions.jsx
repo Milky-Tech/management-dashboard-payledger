@@ -1,352 +1,203 @@
 import React, { useState } from "react";
-import { useTransactions } from "../context/TransactionContext";
 
-const TransactionsPage = () => {
-  const { transactions, setTransactions } = useTransactions();
+import { ArrowLeft2, ArrowRight2, Filter, SearchNormal1 } from "iconsax-react";
 
-  const [filter, setFilter] = useState("All");
-  const [searchTerm, setSearchTerm] = useState("");
-  const [selectedTransaction, setSelectedTransaction] = useState(null);
-  const [alertMessage, setAlertMessage] = useState(null);
-
-  // Filter transactions based on status and search term
-  const filteredTransactions = transactions.filter((transaction) => {
-    // Status filter
-    const statusMatch = filter === "All" || transaction.status === filter;
-
-    // Search term filter (case-insensitive search on transaction_id, sender, and recipient)
-    const searchMatch =
-      transaction.transaction_id
-        .toLowerCase()
-        .includes(searchTerm.toLowerCase()) ||
-      transaction.sender.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      transaction.recipient.toLowerCase().includes(searchTerm.toLowerCase());
-
-    return statusMatch && searchMatch;
+const Transactions = () => {
+  const allTransactions = Array(10).fill({
+    id: "#TXN12345",
+    user: "Username",
+    email: "name@email.com",
+    amount: "$250.00",
+    asset: "Crypto",
+    status: "Success",
+    paymentMethod: "Visa",
+    date: "25/03/25 10:45 AM",
   });
 
-  // View Transaction - Set selected transaction for details view
-  const viewTransaction = (transaction) => {
-    setSelectedTransaction(transaction);
-  };
+  const [page, setPage] = useState(0);
+  const [search, setSearch] = useState("");
+  const [selectAll, setSelectAll] = useState(false);
+  const rowsPerPage = 5;
 
-  // Refund Transaction - Update transaction status to 'Refunded'
-  const refundTransaction = (transactionId) => {
-    setTransactions(
-      transactions.map((transaction) =>
-        transaction.transaction_id === transactionId
-          ? { ...transaction, status: "Refunded" }
-          : transaction
-      )
-    );
-    setAlertMessage("Refund processed successfully!");
-  };
+  const filteredTransactions = allTransactions.filter((txn) =>
+    txn.id.includes(search)
+  );
+  const transactions = filteredTransactions.slice(
+    page * rowsPerPage,
+    (page + 1) * rowsPerPage
+  );
 
-  // Escalate Transaction - Update status to 'Escalated'
-  const escalateTransaction = (transactionId) => {
-    setTransactions(
-      transactions.map((transaction) =>
-        transaction.transaction_id === transactionId
-          ? { ...transaction, status: "Escalated" }
-          : transaction
-      )
-    );
-    setAlertMessage("Transaction escalated for further attention.");
+  const statusColors = {
+    Success: "green",
+    Failed: "red",
+    Pending: "orange",
   };
 
   return (
     <div
-      style={{ padding: "20px", backgroundColor: "#f7fafc", height: "100vh" }}
+      style={{
+        backgroundColor: "white",
+        padding: "16px",
+        borderRadius: "8px",
+        boxShadow: "0px 2px 4px rgba(0, 0, 0, 0.1)",
+        position: "relative",
+        fontSize: "14px",
+      }}
     >
-      <h2
-        style={{ fontSize: "24px", fontWeight: "bold", marginBottom: "15px" }}
-      >
-        Transactions
-      </h2>
-
-      {/* Search Bar */}
-      <div style={{ marginBottom: "20px", display: "flex", gap: "10px" }}>
-        <input
-          type="text"
-          placeholder="Search by Transaction ID, Sender, or Recipient"
-          value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
-          style={{
-            padding: "8px 15px",
-            border: "1px solid #ccc",
-            borderRadius: "5px",
-            width: "300px",
-          }}
-        />
-      </div>
-
-      {/* Filters */}
-      <div style={{ marginBottom: "20px", display: "flex", gap: "10px" }}>
-        {["All", "Success", "Pending", "Failed"].map((status) => (
-          <button
-            key={status}
-            onClick={() => setFilter(status)}
-            style={{
-              padding: "8px 15px",
-              border: "none",
-              borderRadius: "5px",
-              cursor: "pointer",
-              backgroundColor: filter === status ? "#303AF7" : "#e2e8f0",
-              color: filter === status ? "white" : "black",
-            }}
-            onMouseOver={(e) => (e.target.style.backgroundColor = "#303AF7")}
-            onMouseOut={(e) =>
-              (e.target.style.backgroundColor =
-                filter === status ? "#303AF7" : "#e2e8f0")
-            }
-          >
-            {status}
-          </button>
-        ))}
-      </div>
-
-      {/* Alert Message */}
-      {alertMessage && (
-        <div
-          style={{ marginBottom: "20px", color: "#2f855a", fontWeight: "bold" }}
-        >
-          {alertMessage}
-        </div>
-      )}
-
-      {/* Transactions Table */}
+      <h3 style={{ fontWeight: "600", marginBottom: "8px" }}>
+        Support Ticket (ALL)
+      </h3>
       <div
         style={{
-          backgroundColor: "white",
-          padding: "15px",
-          borderRadius: "8px",
-          boxShadow: "0 2px 4px rgba(0, 0, 0, 0.1)",
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          marginBottom: "10px",
         }}
       >
-        <table style={{ width: "100%", borderCollapse: "collapse" }}>
-          <thead>
-            <tr
-              style={{
-                backgroundColor: "#2d3748",
-                color: "white",
-                textAlign: "left",
-              }}
-            >
-              <th style={{ padding: "10px" }}>Transaction ID</th>
-              <th style={{ padding: "10px" }}>Sender</th>
-              <th style={{ padding: "10px" }}>Recipient</th>
-              <th style={{ padding: "10px" }}>Amount</th>
-              <th style={{ padding: "10px" }}>Currency</th>
-              <th style={{ padding: "10px" }}>Status</th>
-              <th style={{ padding: "10px" }}>Timestamp</th>
-              <th style={{ padding: "10px" }}>Actions</th>
-            </tr>
-          </thead>
-          <tbody style={{ fontSize: "0.8em" }}>
-            {filteredTransactions.length > 0 ? (
-              filteredTransactions.map((transaction) => (
-                <tr
-                  key={transaction.transaction_id}
-                  style={{ borderBottom: "1px solid #e2e8f0" }}
-                >
-                  <td style={{ padding: "10px" }}>
-                    {transaction.transaction_id}
-                  </td>
-                  <td style={{ padding: "10px" }}>
-                    {transaction.sender.split("").slice(0, 3).join("")}..
-                    {transaction.sender
-                      .split("")
-                      .slice(
-                        transaction.sender.length - 3,
-                        transaction.sender.length
-                      )
-                      .join("")}
-                  </td>
-                  <td style={{ padding: "10px" }}>
-                    {transaction.recipient.split("").slice(0, 3).join("")}..
-                    {transaction.recipient
-                      .split("")
-                      .slice(
-                        transaction.recipient.length - 3,
-                        transaction.recipient.length
-                      )
-                      .join("")}
-                  </td>
-                  <td style={{ padding: "10px" }}>{transaction.amount}</td>
-                  <td style={{ padding: "10px" }}>{transaction.currency}</td>
-                  <td style={{ padding: "10px" }}>
-                    <span
-                      style={{
-                        padding: "5px 10px",
-                        borderRadius: "5px",
-                        fontWeight: "bold",
-                        color:
-                          transaction.status === "Success"
-                            ? "#38a169"
-                            : transaction.status === "Pending"
-                            ? "#dd6b20"
-                            : "#e53e3e",
-                        backgroundColor:
-                          transaction.status === "Success"
-                            ? "#c6f6d5"
-                            : transaction.status === "Pending"
-                            ? "#fefcbf"
-                            : "#fed7d7",
-                      }}
-                    >
-                      {transaction.status}
-                    </span>
-                  </td>
-                  <td style={{ padding: "10px" }}>{transaction.timestamp}</td>
-                  <td style={{ padding: "10px", display: "flex", gap: "10px" }}>
-                    <button
-                      style={{
-                        padding: "5px 10px",
-                        backgroundColor: "#303AF7",
-                        color: "white",
-                        border: "none",
-                        borderRadius: "5px",
-                        cursor: "pointer",
-                      }}
-                      onMouseOver={(e) =>
-                        (e.target.style.backgroundColor = "#303AF7")
-                      }
-                      onMouseOut={(e) =>
-                        (e.target.style.backgroundColor = "#303AF7")
-                      }
-                      onClick={() => viewTransaction(transaction)}
-                    >
-                      View
-                    </button>
-                    {transaction.status === "Pending" && (
-                      <button
-                        style={{
-                          padding: "5px 10px",
-                          backgroundColor: "#e53e3e",
-                          color: "white",
-                          border: "none",
-                          borderRadius: "5px",
-                          cursor: "pointer",
-                        }}
-                        onMouseOver={(e) =>
-                          (e.target.style.backgroundColor = "#c53030")
-                        }
-                        onMouseOut={(e) =>
-                          (e.target.style.backgroundColor = "#e53e3e")
-                        }
-                        onClick={() =>
-                          escalateTransaction(transaction.transaction_id)
-                        }
-                      >
-                        Escalate
-                      </button>
-                    )}
-                    {transaction.status === "Success" && (
-                      <button
-                        style={{
-                          padding: "5px 10px",
-                          backgroundColor: "#38a169",
-                          color: "white",
-                          border: "none",
-                          borderRadius: "5px",
-                          cursor: "pointer",
-                        }}
-                        onMouseOver={(e) =>
-                          (e.target.style.backgroundColor = "#2f855a")
-                        }
-                        onMouseOut={(e) =>
-                          (e.target.style.backgroundColor = "#38a169")
-                        }
-                        onClick={() =>
-                          refundTransaction(transaction.transaction_id)
-                        }
-                      >
-                        Refund
-                      </button>
-                    )}
-                  </td>
-                </tr>
-              ))
-            ) : (
-              <tr>
-                <td
-                  colSpan="8"
-                  style={{
-                    textAlign: "center",
-                    padding: "15px",
-                    color: "#718096",
-                  }}
-                >
-                  No transactions found
-                </td>
-              </tr>
-            )}
-          </tbody>
-        </table>
-      </div>
-
-      {/* Transaction Details Modal (for View action) */}
-      {selectedTransaction && (
-        <div
-          style={{
-            position: "fixed",
-            top: "0",
-            left: "0",
-            right: "0",
-            bottom: "0",
-            backgroundColor: "rgba(0, 0, 0, 0.5)",
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-          }}
-        >
+        <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
           <div
             style={{
-              backgroundColor: "white",
-              padding: "20px",
-              borderRadius: "8px",
-              width: "400px",
-              boxShadow: "0 2px 4px rgba(0, 0, 0, 0.1)",
+              display: "flex",
+              alignItems: "center",
+              border: "1px solid #ddd",
+              borderRadius: "5px",
+              padding: "5px 10px",
             }}
           >
-            <h3>Transaction Details</h3>
-            <p>
-              <strong>ID:</strong> {selectedTransaction.transaction_id}
-            </p>
-            <p>
-              <strong>Sender:</strong> {selectedTransaction.sender}
-            </p>
-            <p>
-              <strong>Recipient:</strong> {selectedTransaction.recipient}
-            </p>
-            <p>
-              <strong>Amount:</strong> {selectedTransaction.amount}{" "}
-              {selectedTransaction.currency}
-            </p>
-            <p>
-              <strong>Status:</strong> {selectedTransaction.status}
-            </p>
-            <p>
-              <strong>Timestamp:</strong> {selectedTransaction.timestamp}
-            </p>
-            <button
-              onClick={() => setSelectedTransaction(null)}
-              style={{
-                backgroundColor: "#e53e3e",
-                color: "white",
-                padding: "10px",
-                border: "none",
-                borderRadius: "5px",
-                cursor: "pointer",
-              }}
-            >
-              Close
-            </button>
+            <SearchNormal1 size={16} />
+            <input
+              type="text"
+              placeholder="Search by Transaction ID"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              style={{ border: "none", outline: "none", marginLeft: "5px" }}
+            />
           </div>
+          <button
+            style={{
+              background: "none",
+              border: "1px solid #ddd",
+              borderRadius: "5px",
+              padding: "5px 10px",
+              cursor: "pointer",
+            }}
+          >
+            <Filter size={16} /> Filter By
+          </button>
         </div>
-      )}
+      </div>
+      <table
+        style={{ width: "100%", textAlign: "left", borderCollapse: "collapse" }}
+      >
+        <thead>
+          <tr style={{ backgroundColor: "#F1F3F9" }}>
+            <th style={{ padding: "8px" }}>
+              <input
+                type="checkbox"
+                checked={selectAll}
+                onChange={() => setSelectAll(!selectAll)}
+              />
+            </th>
+            <th style={{ padding: "8px" }}>Transaction ID</th>
+            <th style={{ padding: "8px" }}>User</th>
+            <th style={{ padding: "8px" }}>Amount</th>
+            <th style={{ padding: "8px" }}>Assets</th>
+            <th style={{ padding: "8px" }}>Status</th>
+            <th style={{ padding: "8px" }}>Payment Methods</th>
+            <th style={{ padding: "8px" }}>Date/Time</th>
+            <th style={{ padding: "8px" }}>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {transactions.map((txn, index) => (
+            <tr key={index} style={{ borderBottom: "1px solid #E5E7EB" }}>
+              <td style={{ padding: "8px" }}>
+                <input type="checkbox" checked={selectAll} />
+              </td>
+              <td style={{ padding: "8px" }}>{txn.id}</td>
+              <td
+                style={{
+                  padding: "8px",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "8px",
+                }}
+              >
+                <img
+                  src="https://mypayledger.io/static/media/live-chat-avatar.65d12a788c4254c6b34e.png"
+                  alt="User"
+                  style={{ width: "32px", height: "32px", borderRadius: "50%" }}
+                />
+                <div>
+                  {txn.user}
+                  <div style={{ fontSize: "12px", color: "#6b7280" }}>
+                    {txn.email}
+                  </div>
+                </div>
+              </td>
+              <td style={{ padding: "8px" }}>{txn.amount}</td>
+              <td style={{ padding: "8px" }}>{txn.asset}</td>
+              <td
+                style={{
+                  padding: "8px",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "8px",
+                }}
+              >
+                <span
+                  style={{
+                    width: "8px",
+                    height: "8px",
+                    borderRadius: "50%",
+                    backgroundColor: statusColors[txn.status],
+                  }}
+                ></span>{" "}
+                {txn.status}
+              </td>
+              <td style={{ padding: "8px" }}>{txn.paymentMethod}</td>
+              <td style={{ padding: "8px" }}>{txn.date}</td>
+              <td style={{ padding: "8px", position: "relative" }}>
+                <button
+                  style={{
+                    background: "none",
+                    border: "none",
+                    cursor: "pointer",
+                  }}
+                >
+                  {/* <MoreVertical size={16} /> */}
+                </button>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          marginTop: "8px",
+        }}
+      >
+        <button
+          disabled={page === 0}
+          onClick={() => setPage(page - 1)}
+          style={{ background: "none", border: "none", cursor: "pointer" }}
+        >
+          <ArrowLeft2 size={16} /> Previous
+        </button>
+        <button
+          disabled={(page + 1) * rowsPerPage >= filteredTransactions.length}
+          onClick={() => setPage(page + 1)}
+          style={{ background: "none", border: "none", cursor: "pointer" }}
+        >
+          Next <ArrowRight2 size={16} />
+        </button>
+      </div>
     </div>
   );
 };
 
-export default TransactionsPage;
+export default Transactions;
