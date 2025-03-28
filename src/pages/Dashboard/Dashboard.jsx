@@ -5,6 +5,7 @@ import { TransactionsTable } from "./TransactionsTable";
 import { FraudAlertsTable } from "./FraudAlertsTable";
 import { DisputeResolutionsTable } from "./DisputeResolutionsTable";
 import { SystemHealthChart } from "./SystemHealthChart";
+import { Transmit } from "iconsax-react";
 
 const Dashboard = () => {
   return (
@@ -81,8 +82,10 @@ const DashboardOverview = () => {
               width: "35%",
               borderRadius: "5px",
               color: "gray",
+              fontSize: "12px",
               border: "0.5px gray solid",
             }}
+            onFocus={(e) => (e.target.style.borderColor = "gray")}
           >
             <option>Today</option>
             <option>1 Week</option>
@@ -93,38 +96,7 @@ const DashboardOverview = () => {
           </select>
         </p>
         <p style={{ fontSize: "12px", color: "#14BA6D" }}>
-          <svg
-            width="12"
-            height="12"
-            viewBox="0 0 18 18"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path
-              d="M2.625 16.5H15.375"
-              stroke="#14BA6D"
-              stroke-width="1.125"
-              stroke-miterlimit="10"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-            <path
-              d="M3.75 2.625L14.25 13.125"
-              stroke="#14BA6D"
-              stroke-width="1.125"
-              stroke-miterlimit="10"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-            <path
-              d="M3.75 10.3275V2.625H11.4525"
-              stroke="#14BA6D"
-              stroke-width="1.125"
-              stroke-miterlimit="10"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </svg>
+          <Transmit size={12} color="#14BA6D" />
           +2% from yesterday
         </p>
       </Card>
@@ -136,39 +108,7 @@ const DashboardOverview = () => {
           <span style={{ fontSize: "18px", fontWeight: "bold" }}>{"8%"}</span>
         </p>
         <p style={{ fontSize: "12px", color: "#14BA6D" }}>
-          <svg
-            width="12"
-            height="12"
-            viewBox="0 0 18 18"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path
-              d="M2.625 16.5H15.375"
-              stroke="#14BA6D"
-              stroke-width="1.125"
-              stroke-miterlimit="10"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-            <path
-              d="M3.75 2.625L14.25 13.125"
-              stroke="#14BA6D"
-              stroke-width="1.125"
-              stroke-miterlimit="10"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-            <path
-              d="M3.75 10.3275V2.625H11.4525"
-              stroke="#14BA6D"
-              stroke-width="1.125"
-              stroke-miterlimit="10"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </svg>
-          +2% from yesterday
+          <Transmit size={12} color="#14BA6D" /> +2% from yesterday
         </p>
       </Card>
       <Card title={"Active Users"}>
@@ -186,38 +126,7 @@ const DashboardOverview = () => {
           </span>
         </p>
         <p style={{ fontSize: "12px", color: "#14BA6D" }}>
-          <svg
-            width="12"
-            height="12"
-            viewBox="0 0 18 18"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path
-              d="M2.625 16.5H15.375"
-              stroke="#14BA6D"
-              stroke-width="1.125"
-              stroke-miterlimit="10"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-            <path
-              d="M3.75 2.625L14.25 13.125"
-              stroke="#14BA6D"
-              stroke-width="1.125"
-              stroke-miterlimit="10"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-            <path
-              d="M3.75 10.3275V2.625H11.4525"
-              stroke="#14BA6D"
-              stroke-width="1.125"
-              stroke-miterlimit="10"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </svg>
+          <Transmit size={12} color="#14BA6D" />
           +5% from yesterday
         </p>
       </Card>

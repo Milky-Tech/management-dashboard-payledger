@@ -1,6 +1,8 @@
 import React, { useState } from "react";
 import { useAuth } from "../context/AuthContext";
 import Nav from "./Nav";
+import { ArrowDown2, LogoutCurve } from "iconsax-react";
+import { NavLink } from "react-router-dom";
 
 function NavBar() {
   const [open, setOpen] = useState(false);
@@ -10,7 +12,11 @@ function NavBar() {
     {
       title: "Support Tickets",
       path: "/support",
-      options: [{ title: "Customer Support" }, { title: "Technical Support" }],
+      options: [
+        { title: "Support Ticket (All)", path: "/support" },
+        { title: "Customer Support", path: "/cs" },
+        { title: "Technical Support", path: "/ts" },
+      ],
     },
     { title: "Dispute Resolution", path: "/resolve" },
     { title: "Users & Accounts", path: "/users" },
@@ -70,67 +76,62 @@ function NavBar() {
         >
           {navItems.map((item, index) => {
             return (
-              <Nav
-                key={index}
-                title={item.title}
-                path={item.path}
-                // onClick={item.options ? setOpen(!open) : setOpen(false)}
-                onMouseOver={() => setOpen(true)}
-                onMouseOut={() => setOpen(false)}
-              >
-                {item.options ? (
-                  <svg
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                    style={{ marginLeft: "10px" }}
-                  >
-                    <path
-                      d="M19.9181 8.95001L13.3981 15.47C12.6281 16.24 11.3681 16.24 10.5981 15.47L4.07812 8.95001"
-                      stroke="white"
-                      stroke-width="1.5"
-                      stroke-miterlimit="10"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                  </svg>
-                ) : (
-                  ""
-                )}
-                {/* Dropdown Content */}
-                {item.options ? (
-                  open ? (
-                    <div
-                      style={{
-                        position: "absolute",
-                        top: "100%",
-                        right: "0",
-                        background: "white",
-                        boxShadow: "0px 4px 6px rgb(0, 0, 0)",
-                        borderRadius: "5px",
-                        padding: "10px",
-                        height: open ? "100px" : "0px",
-                        overflow: "hidden",
-                        transition: "height 0.3s ease-in-out",
-                        minWidth: "150px",
-                        zIndex: 1000,
-                      }}
-                      className="dropdown-content"
-                    >
-                      {item.options?.map((opt) => (
-                        <li style={{ padding: "8px", cursor: "pointer" }}>
-                          {opt.title}
-                        </li>
-                      ))}
-                    </div>
+              <Nav key={index} title={item.title} path={item.path}>
+                <div
+                  onMouseOver={() => setOpen(true)}
+                  onMouseOut={() => setOpen(false)}
+                >
+                  {" "}
+                  {item.options ? <ArrowDown2 size={20} /> : ""}
+                  {/* Dropdown Content */}
+                  {item.options ? (
+                    open ? (
+                      <div
+                        style={{
+                          position: "absolute",
+                          right: "0",
+                          left: "10",
+                          background: "#1F329C",
+                          boxShadow: "0px 4px 6px rgb(0, 0, 0)",
+                          height: open ? "" : "0px",
+                          overflow: "hidden",
+                          transition: "height 0.3s ease-in-out",
+                          zIndex: 1000,
+                        }}
+                        onMouseOver={() => setOpen(true)}
+                        onMouseOut={() => setOpen(false)}
+                      >
+                        {item.options?.map((opt) => (
+                          <NavLink
+                            to={opt.path}
+                            style={({ isActive }) => ({
+                              textDecoration: "none",
+                              color: "white",
+                              backgroundColor: isActive
+                                ? "rgba(81, 121, 254, 0.4)"
+                                : "#1F329C",
+                              cursor: "pointer",
+                              display: "block",
+                              width: "100%",
+                              padding: "10px 15px",
+                              display: "flex",
+                              justifyContent: "center",
+                              alignItems: "center",
+                            })}
+                            onMouseOver={() => setOpen(true)}
+                            onMouseOut={() => setOpen(false)}
+                          >
+                            {opt.title}
+                          </NavLink>
+                        ))}
+                      </div>
+                    ) : (
+                      ""
+                    )
                   ) : (
                     ""
-                  )
-                ) : (
-                  ""
-                )}
+                  )}
+                </div>
               </Nav>
             );
           })}
@@ -160,35 +161,7 @@ function NavBar() {
             }
             onClick={() => logout()}
           >
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M8.89844 7.55999C9.20844 3.95999 11.0584 2.48999 15.1084 2.48999H15.2384C19.7084 2.48999 21.4984 4.27999 21.4984 8.74999V15.27C21.4984 19.74 19.7084 21.53 15.2384 21.53H15.1084C11.0884 21.53 9.23844 20.08 8.90844 16.54"
-                stroke="white"
-                stroke-width="1.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-              <path
-                d="M15.0011 12H3.62109"
-                stroke="white"
-                stroke-width="1.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-              <path
-                d="M5.85 8.65002L2.5 12L5.85 15.35"
-                stroke="white"
-                stroke-width="1.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
+            <LogoutCurve size={20} />
             Logout
           </div>
         </div>

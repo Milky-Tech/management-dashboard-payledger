@@ -1,12 +1,6 @@
 import React, { useState } from "react";
 
-import {
-  ArrowLeft2,
-  ArrowRight2,
-  Filter,
-  TickSquare,
-  SearchNormal1,
-} from "iconsax-react";
+import { ArrowLeft2, ArrowRight2, Filter, SearchNormal1 } from "iconsax-react";
 
 const Transactions = () => {
   const allTransactions = Array(10).fill({

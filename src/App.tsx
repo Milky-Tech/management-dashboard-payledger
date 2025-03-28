@@ -15,6 +15,7 @@ import { UsersProvider } from "./context/UsersContext";
 import Dashboard from "./pages/Dashboard/Dashboard";
 import Settings from "./pages/Settings";
 import HoverDropdown from "./pages/Resolution";
+import ScrollToTop from "./component/ScrollToTop";
 
 const App = () => {
   return (
@@ -23,12 +24,15 @@ const App = () => {
         <QueryProvider>
           <TransactionProvider>
             <BrowserRouter>
+              <ScrollToTop />
               <Routes>
                 <Route path="/" element={<CSAdminDashboard />}>
                   <Route index element={<Dashboard />} />
                   <Route path="transactions" element={<TransactionsPage />} />
                   <Route path="users" element={<UsersPage />} />
                   <Route path="support" element={<QueryBoard />} />
+                  <Route path="cs" element={<TransactionsPage />} />
+                  <Route path="ts" element={""} />
                   <Route path="caution" element={<FraudPrevention />} />
                   <Route path="reports" element={<Report />} />
                   <Route path="resolve" element={<HoverDropdown />} />
