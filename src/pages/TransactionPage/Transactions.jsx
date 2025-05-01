@@ -3,8 +3,8 @@ import React, { useState } from "react";
 import {
   ArrowLeft2,
   ArrowRight2,
+  ArrowSwapVertical,
   Filter,
-  Refresh2,
   SearchNormal1,
 } from "iconsax-react";
 import TransactionSummary from "./TransactionSummary";
@@ -86,13 +86,15 @@ const Transactions = () => {
           borderRadius: "20px",
         }}
       >
+        <div>
+          <button>New ({20})</button>
+        </div>
         <div
           style={{
             display: "flex",
             alignItems: "center",
             gap: "10px",
             justifyContent: "space-between",
-            width: "100%",
             marginBottom: "10px",
           }}
         >
@@ -123,17 +125,18 @@ const Transactions = () => {
               border: "1.5px solid #ddd",
               cursor: "pointer",
               padding: "0px",
+              justifyContent: "space-between",
             }}
           >
             <div
               style={{
                 padding: "10px 12px",
-                borderLeft: "1px solid #ddd",
+                border: "1px solid #ddd",
                 display: "flex",
                 alignItems: "center",
               }}
             >
-              <Filter size={16} />
+              <Filter size={16} /> Filter
             </div>
             <div
               style={{
@@ -143,72 +146,7 @@ const Transactions = () => {
                 alignItems: "center",
               }}
             >
-              Filter By
-            </div>
-
-            <div
-              style={{
-                padding: "10px 12px",
-                borderLeft: "1px solid #ddd",
-                display: "flex",
-                alignItems: "center",
-              }}
-            >
-              <select
-                style={{ outline: "none", boxShadow: "none", border: "none" }}
-              >
-                <option>Date</option>
-              </select>
-            </div>
-            <div
-              style={{
-                padding: "10px 12px",
-                borderLeft: "1px solid #ddd",
-                display: "flex",
-                alignItems: "center",
-              }}
-            >
-              <select
-                style={{ outline: "none", boxShadow: "none", border: "none" }}
-              >
-                <option>Status</option>
-              </select>
-            </div>
-            <div
-              style={{
-                padding: "10px 12px",
-                borderLeft: "1px solid #ddd",
-                display: "flex",
-                alignItems: "center",
-              }}
-            >
-              <select
-                style={{ outline: "none", boxShadow: "none", border: "none" }}
-              >
-                <option>Payment Method</option>
-              </select>
-            </div>
-            <div
-              style={{
-                padding: "10px 12px",
-                borderLeft: "1px solid #ddd",
-
-                display: "flex",
-                alignItems: "center",
-              }}
-            >
-              <button
-                style={{
-                  border: "none",
-                  background: "none",
-                  color: "red",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                }}
-              >
-                <Refresh2 size={16} /> Reset filter
-              </button>
+              <ArrowSwapVertical size={16} /> Sort by
             </div>
           </div>
         </div>
