@@ -12,8 +12,7 @@ const Dashboard = () => {
     <div
       style={{
         padding: "0px 24px",
-
-        backgroundColor: "#f3f4f6",
+        backgroundColor: "#f7f7f7",
       }}
     >
       {/* Header */}
@@ -62,10 +61,12 @@ const DashboardOverview = () => {
   return (
     <div
       style={{
+        // display: "flex",
         display: "grid",
         gridTemplateColumns: "repeat(4, 1fr)",
-        gap: "16px",
+        gap: "10px",
         marginTop: "16px",
+        // justifyContent: "space-between",
       }}
     >
       <Card title={"Total Transactions"}>

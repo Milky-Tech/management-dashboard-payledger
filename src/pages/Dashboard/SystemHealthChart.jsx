@@ -11,7 +11,9 @@ export const SystemHealthChart = () => {
         textAlign: "center",
       }}
     >
-      <h3 style={{ fontWeight: "600" }}>System Health Status</h3>
+      <h3 style={{ fontWeight: "600", fontSize: "1.1rem" }}>
+        System Health Status
+      </h3>
       <svg
         width="120"
         height="120"
@@ -40,32 +42,43 @@ export const SystemHealthChart = () => {
         </defs>
       </svg>
 
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-          marginTop: "16px",
-        }}
-      >
+      {[
+        { name: "Operational", value: "75", color: "green" },
+        { name: "Warning", value: "18", color: "orange" },
+        { name: "Critical Issues", value: "7", color: "red" },
+      ].map((itm) => (
         <div
           style={{
-            width: "80px",
-            height: "80px",
-            backgroundColor: "#10B981",
-            borderRadius: "50%",
-            display: "flex",
-            alignItems: "center",
             justifyContent: "center",
-            color: "white",
-            fontSize: "18px",
-            fontWeight: "bold",
+            alignItems: "center",
+            marginTop: "16px",
+            marginBottom: "24px",
+            width: "75%",
           }}
         >
-          75%
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              gap: "20px",
+              fontSize: "0.8em",
+            }}
+          >
+            <span style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+              <span
+                style={{
+                  width: "6px",
+                  height: "6px",
+                  borderRadius: "50%",
+                  backgroundColor: itm.color,
+                }}
+              ></span>
+              {itm.name}
+            </span>
+            <span style={{ fontWeight: "bold" }}>{itm.value}%</span>
+          </div>
         </div>
-      </div>
-      <p style={{ color: "#6b7280", marginTop: "8px" }}>Operational</p>
+      ))}
     </div>
   );
 };

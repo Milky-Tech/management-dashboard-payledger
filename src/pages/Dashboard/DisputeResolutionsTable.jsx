@@ -79,7 +79,9 @@ export const DisputeResolutionsTable = () => {
           alignItems: "center",
         }}
       >
-        <h3 style={{ fontWeight: "600", marginBottom: "8px" }}>
+        <h3
+          style={{ fontWeight: "600", marginBottom: "8px", fontSize: "1.1em" }}
+        >
           Dispute Resolutions
         </h3>{" "}
         <span
@@ -208,17 +210,41 @@ const Body = ({ id, user, amount, reason, risk, index }) => {
             onMouseOut={() => setOpen(false)}
             onMouseOver={() => setOpen(true)}
           >
-            <p style={{ borderBottom: "1px solid gray", padding: "4px 12px" }}>
+            <p
+              style={{
+                borderBottom: "1px solid gray",
+                padding: "4px 12px",
+                cursor: "pointer",
+              }}
+            >
               View Details
             </p>
-            <p style={{ borderBottom: "1px solid gray", padding: "4px 12px" }}>
+            <p
+              style={{
+                borderBottom: "1px solid gray",
+                padding: "4px 12px",
+                cursor: "pointer",
+              }}
+            >
               Approve Refund
             </p>
-            <p style={{ borderBottom: "1px solid gray", padding: "4px 12px" }}>
+            <p
+              style={{
+                borderBottom: "1px solid gray",
+                padding: "4px 12px",
+                cursor: "pointer",
+              }}
+            >
               Reject Dispute
             </p>
-            <p style={{ borderBottom: "1px solid gray", padding: "4px 12px" }}>
-              Request More Information
+            <p
+              style={{
+                borderBottom: "1px solid gray",
+                padding: "4px 12px",
+                cursor: "pointer",
+              }}
+            >
+              Contact User
             </p>
           </div>
         ) : (

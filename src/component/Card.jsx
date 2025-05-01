@@ -4,9 +4,9 @@ import React from "react";
 const Card = ({ title, children }) => {
   const cardStyle = {
     backgroundColor: "white",
-    padding: "0px 10px",
+    padding: "0px 18px",
     borderRadius: "8px",
-    boxShadow: "0px 2px 4px rgba(0, 0, 0, 0.1)",
+    border: "#EAEEF4",
   };
 
   return (

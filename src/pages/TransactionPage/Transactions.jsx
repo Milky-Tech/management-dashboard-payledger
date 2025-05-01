@@ -1,18 +1,47 @@
 import React, { useState } from "react";
 
-import { ArrowLeft2, ArrowRight2, Filter, SearchNormal1 } from "iconsax-react";
+import {
+  ArrowLeft2,
+  ArrowRight2,
+  Filter,
+  Refresh2,
+  SearchNormal1,
+} from "iconsax-react";
+import TransactionSummary from "./TransactionSummary";
 
 const Transactions = () => {
-  const allTransactions = Array(10).fill({
-    id: "#TXN12345",
-    user: "Username",
-    email: "name@email.com",
-    amount: "$250.00",
-    asset: "Crypto",
-    status: "Success",
-    paymentMethod: "Visa",
-    date: "25/03/25 10:45 AM",
-  });
+  const allTransactions = [
+    {
+      id: "#TXN12345",
+      user: "Username",
+      email: "name@email.com",
+      amount: "$250.00",
+      asset: "Crypto",
+      status: "Success",
+      paymentMethod: "Visa",
+      date: "25/03/25 10:45 AM",
+    },
+    {
+      id: "#TXN12345",
+      user: "Username",
+      email: "name@email.com",
+      amount: "$250.00",
+      asset: "Fiat",
+      status: "Success",
+      paymentMethod: "MasterCard",
+      date: "25/03/25 10:45 AM",
+    },
+    {
+      id: "#TXN12345",
+      user: "Username",
+      email: "name@email.com",
+      amount: "$250.00",
+      asset: "Crypto",
+      status: "Failed",
+      paymentMethod: "Visa",
+      date: "25/03/25 11:45 AM",
+    },
+  ];
 
   const [page, setPage] = useState(0);
   const [search, setSearch] = useState("");
@@ -36,33 +65,45 @@ const Transactions = () => {
   return (
     <div
       style={{
-        backgroundColor: "white",
-        padding: "16px",
-        borderRadius: "8px",
-        boxShadow: "0px 2px 4px rgba(0, 0, 0, 0.1)",
-        position: "relative",
+        backgroundColor: "#f7f7f7",
+        padding: "0px 24px",
+        // backgroundColor: "#f3f4f6",
         fontSize: "14px",
       }}
     >
-      <h3 style={{ fontWeight: "600", marginBottom: "8px" }}>
-        Support Ticket (ALL)
+      <h3 style={{ fontWeight: "600", marginBottom: "8px", fontSize: "1.5em" }}>
+        Transactions
       </h3>
+
+      <TransactionSummary />
+
       <div
         style={{
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center",
-          marginBottom: "10px",
+          margin: "10px 0px",
+          borderRadius: "20px",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: "10px",
+            justifyContent: "space-between",
+            width: "100%",
+            marginBottom: "10px",
+          }}
+        >
           <div
             style={{
               display: "flex",
               alignItems: "center",
               border: "1px solid #ddd",
-              borderRadius: "5px",
-              padding: "5px 10px",
+              borderRadius: "25px",
+              padding: "8px 15px",
+              width: "30%",
             }}
           >
             <SearchNormal1 size={16} />
@@ -74,17 +115,102 @@ const Transactions = () => {
               style={{ border: "none", outline: "none", marginLeft: "5px" }}
             />
           </div>
-          <button
+          <div
             style={{
+              display: "flex",
               background: "none",
-              border: "1px solid #ddd",
               borderRadius: "5px",
-              padding: "5px 10px",
+              border: "1.5px solid #ddd",
               cursor: "pointer",
+              padding: "0px",
             }}
           >
-            <Filter size={16} /> Filter By
-          </button>
+            <div
+              style={{
+                padding: "10px 12px",
+                borderLeft: "1px solid #ddd",
+                display: "flex",
+                alignItems: "center",
+              }}
+            >
+              <Filter size={16} />
+            </div>
+            <div
+              style={{
+                padding: "10px 12px",
+                borderLeft: "1px solid #ddd",
+                display: "flex",
+                alignItems: "center",
+              }}
+            >
+              Filter By
+            </div>
+
+            <div
+              style={{
+                padding: "10px 12px",
+                borderLeft: "1px solid #ddd",
+                display: "flex",
+                alignItems: "center",
+              }}
+            >
+              <select
+                style={{ outline: "none", boxShadow: "none", border: "none" }}
+              >
+                <option>Date</option>
+              </select>
+            </div>
+            <div
+              style={{
+                padding: "10px 12px",
+                borderLeft: "1px solid #ddd",
+                display: "flex",
+                alignItems: "center",
+              }}
+            >
+              <select
+                style={{ outline: "none", boxShadow: "none", border: "none" }}
+              >
+                <option>Status</option>
+              </select>
+            </div>
+            <div
+              style={{
+                padding: "10px 12px",
+                borderLeft: "1px solid #ddd",
+                display: "flex",
+                alignItems: "center",
+              }}
+            >
+              <select
+                style={{ outline: "none", boxShadow: "none", border: "none" }}
+              >
+                <option>Payment Method</option>
+              </select>
+            </div>
+            <div
+              style={{
+                padding: "10px 12px",
+                borderLeft: "1px solid #ddd",
+
+                display: "flex",
+                alignItems: "center",
+              }}
+            >
+              <button
+                style={{
+                  border: "none",
+                  background: "none",
+                  color: "red",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                }}
+              >
+                <Refresh2 size={16} /> Reset filter
+              </button>
+            </div>
+          </div>
         </div>
       </div>
       <table
@@ -176,7 +302,7 @@ const Transactions = () => {
       <div
         style={{
           display: "flex",
-          justifyContent: "space-between",
+          justifyContent: "flex-end",
           alignItems: "center",
           marginTop: "8px",
         }}
