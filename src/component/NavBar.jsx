@@ -14,8 +14,8 @@ function NavBar() {
       path: "/support",
       options: [
         { title: "Support Ticket (All)", path: "/support" },
-        { title: "Customer Support", path: "/cs" },
-        { title: "Technical Support", path: "/ts" },
+        { title: "Customer Support", path: "/support/cs" },
+        { title: "Technical Support", path: "/support/ts" },
       ],
     },
     { title: "Dispute Resolution", path: "/resolve" },
@@ -113,14 +113,24 @@ function NavBar() {
                               cursor: "pointer",
                               display: "block",
                               width: "100%",
-                              padding: "10px 15px",
+                              padding: "12px 15px",
                               display: "flex",
-                              justifyContent: "center",
+                              justifyContent: "left",
                               alignItems: "center",
+                              borderBottom: "1px solid white",
                             })}
                             onMouseOver={() => setOpen(true)}
                             onMouseOut={() => setOpen(false)}
                           >
+                            <span
+                              style={{
+                                width: "8px",
+                                height: "8px",
+                                borderRadius: "50%",
+                                backgroundColor: "white",
+                                marginRight: "1em",
+                              }}
+                            ></span>{" "}
                             {opt.title}
                           </NavLink>
                         ))}

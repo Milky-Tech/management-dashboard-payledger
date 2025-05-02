@@ -1,5 +1,12 @@
 {
-  "admin": [{ "email": "payledger@admin.com", "password": "payledger" }],
+  "admin": [
+    {
+      "username": "Username",
+      "email": "payledger@admin.com",
+      "password": "payledger",
+      "role": "Admin"
+    }
+  ],
   "queryData": {
     "New": [
       {

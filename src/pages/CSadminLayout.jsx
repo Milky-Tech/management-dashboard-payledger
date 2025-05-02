@@ -3,9 +3,11 @@ import NavBar from "../component/NavBar";
 import { Outlet } from "react-router-dom";
 import SignInOverlay from "../component/SignInOverlay";
 import SearchBar from "../component/SearchBar";
-// import Nav from "../component/Nav";
+import { useAuth } from "../context/AuthContext";
 
 const CSAdminDashboard = () => {
+  const { admin } = useAuth();
+  console.log(admin);
   return (
     <div style={{ display: "flex", height: "982px" }}>
       <SignInOverlay />
@@ -22,7 +24,8 @@ const CSAdminDashboard = () => {
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            boxShadow: "0 2px 4px rgba(0, 0, 0, 0.1)",
+            // borderBottom: "px solid #B2ABAB",
+            boxShadow: "0 2px 4px #B2ABAB",
           }}
         >
           <SearchBar />
@@ -116,11 +119,11 @@ const CSAdminDashboard = () => {
                     color: "#333",
                   }}
                 >
-                  {"Username"}
+                  {admin?.username}
                 </span>
                 <br />
                 <span style={{ fontSize: "12px", color: "gray" }}>
-                  {"Amin"}
+                  {admin?.role}
                 </span>
               </div>
             </div>

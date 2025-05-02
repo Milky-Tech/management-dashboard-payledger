@@ -9,9 +9,9 @@ export const FraudAlertsTable = () => {
       user: "Username",
       email: "name@email.com",
       amount: "$250.00",
-      status: "Verified",
+      status: "safe",
       date: "2025-03-25 10:45 AM",
-      risk: "High",
+      risk: "Low",
     },
     {
       id: "#TXN12346",
@@ -27,9 +27,9 @@ export const FraudAlertsTable = () => {
       user: "Username",
       email: "name@email.com",
       amount: "$250.00",
-      status: "Verified",
+      status: "unsafe",
       date: "2025-03-25 10:45 AM",
-      risk: "Low",
+      risk: "High",
     },
     {
       id: "#TXN12348",
@@ -45,7 +45,7 @@ export const FraudAlertsTable = () => {
       user: "Username",
       email: "name@email.com",
       amount: "$250.00",
-      status: "Verified",
+      status: "unsafe",
       date: "2025-03-25 10:45 AM",
       risk: "High",
     },
@@ -54,15 +54,15 @@ export const FraudAlertsTable = () => {
       user: "Username",
       email: "name@email.com",
       amount: "$250.00",
-      status: "Verified",
+      status: "safe",
       date: "2025-03-25 10:45 AM",
       risk: "Low",
     },
   ];
   const statusColors = {
-    Low: "green",
-    High: "red",
-    Moderate: "orange",
+    low: "green",
+    high: "red",
+    moderate: "orange",
   };
 
   // const selectedTnx = allTransactions.map((tnx) => tnx.pop(check));
@@ -84,7 +84,23 @@ export const FraudAlertsTable = () => {
           alignItems: "center",
         }}
       >
-        <h3 style={{ fontWeight: "600", marginBottom: "8px" }}>Fraud Alerts</h3>{" "}
+        <h3
+          style={{ fontWeight: "600", marginBottom: "8px", fontSize: "1.1em" }}
+        >
+          Fraud Alerts{" "}
+          <span
+            style={{
+              color: "#FF0000",
+              background: "#FFB6BA",
+              borderRadius: "20px",
+              fontSize: "12px",
+              fontWeight: "lighter",
+              padding: "4px 8px",
+            }}
+          >
+            + {5}new
+          </span>
+        </h3>{" "}
         <span
           style={{
             textDecoration: "underline",
@@ -157,22 +173,29 @@ const Body = ({ id, user, amount, status, statusColors, risk, index }) => {
       <td
         style={{
           padding: "8px",
+        }}
+      >
+        {risk}
+      </td>
+      <td
+        style={{
+          padding: "8px",
           display: "flex",
           alignItems: "center",
           gap: "8px",
         }}
       >
+        {" "}
         <span
           style={{
             width: "8px",
             height: "8px",
             borderRadius: "50%",
-            backgroundColor: statusColors[risk],
+            backgroundColor: statusColors[risk.toLowerCase()],
           }}
         ></span>{" "}
-        {risk}
+        {status}
       </td>
-      <td style={{ padding: "8px" }}>{status}</td>
       <td style={{ padding: "8px", position: "relative" }}>
         <button
           style={{
@@ -220,11 +243,41 @@ const Body = ({ id, user, amount, status, statusColors, risk, index }) => {
             onMouseOut={() => setOpen(false)}
             onMouseOver={() => setOpen(true)}
           >
-            <p style={{ borderBottom: "1px solid gray", padding: "4px 12px" }}>
-              Mark as False Positive
+            <p
+              style={{
+                borderBottom: "1px solid gray",
+                padding: "4px 12px",
+                cursor: "pointer",
+              }}
+            >
+              View Details
             </p>
-            <p style={{ borderBottom: "1px solid gray", padding: "4px 12px" }}>
-              Escalate for Investigation
+            <p
+              style={{
+                borderBottom: "1px solid gray",
+                padding: "4px 12px",
+                cursor: "pointer",
+              }}
+            >
+              Mark as Safe
+            </p>
+            <p
+              style={{
+                borderBottom: "1px solid gray",
+                padding: "4px 12px",
+                cursor: "pointer",
+              }}
+            >
+              Flag as Fraud
+            </p>
+            <p
+              style={{
+                borderBottom: "1px solid gray",
+                padding: "4px 12px",
+                cursor: "pointer",
+              }}
+            >
+              Convert to Dispute
             </p>
           </div>
         ) : (

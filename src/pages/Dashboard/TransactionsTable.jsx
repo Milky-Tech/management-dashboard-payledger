@@ -92,7 +92,9 @@ export const TransactionsTable = () => {
           alignItems: "center",
         }}
       >
-        <h3 style={{ fontWeight: "600", marginBottom: "8px" }}>
+        <h3
+          style={{ fontWeight: "600", marginBottom: "8px", fontSize: "1.1em" }}
+        >
           Transaction ID
         </h3>{" "}
         <div style={{ display: "flex", gap: 1, borderRadius: "50px" }}>
@@ -212,21 +214,30 @@ const Body = ({
       <td style={{ padding: "8px" }}>{amount}</td>
       <td
         style={{
-          padding: "8px",
-          display: "flex",
-          alignItems: "center",
+          padding: "0px 8px 8px 8px",
           gap: "8px",
         }}
       >
         <span
           style={{
-            width: "8px",
-            height: "8px",
-            borderRadius: "50%",
-            backgroundColor: statusColors[status],
+            display: "flex",
+            alignContent: "center",
+            alignItems: "center",
+            gap: "8px",
+            justifyContent: "center",
           }}
-        ></span>{" "}
-        {status}
+        >
+          <span
+            style={{
+              width: "6px",
+              height: "6px",
+              margin: "0px",
+              borderRadius: "50%",
+              backgroundColor: statusColors[status],
+            }}
+          ></span>
+          {status}
+        </span>
       </td>
       <td style={{ padding: "8px" }}>{date}</td>
       <td style={{ padding: "8px", position: "relative" }}>
@@ -281,18 +292,47 @@ const Body = ({
                 borderBottom: "1px solid gray",
                 padding: "6px 18px",
                 gap: 2,
+                cursor: "pointer",
               }}
             >
-              {" "}
               View Details
             </p>
-            <p style={{ borderBottom: "1px solid gray", padding: "6px 18px" }}>
+            <p
+              style={{
+                borderBottom: "1px solid gray",
+                padding: "6px 18px",
+                cursor: "pointer",
+              }}
+            >
               Refund Transaction
             </p>
-            <p style={{ borderBottom: "1px solid gray", padding: "6px 18px" }}>
-              Flag for Review
+            <p
+              style={{
+                borderBottom: "1px solid gray",
+                padding: "6px 18px",
+                cursor: "pointer",
+              }}
+            >
+              Raise Dispute
             </p>
-            <p style={{ padding: "6px 18px" }}>Send to Engineer</p>
+            <p
+              style={{
+                borderBottom: "1px solid gray",
+                padding: "6px 18px",
+                cursor: "pointer",
+              }}
+            >
+              Retry Transaction
+            </p>
+            <p
+              style={{
+                borderBottom: "1px solid gray",
+                padding: "6px 18px",
+                cursor: "pointer",
+              }}
+            >
+              Flag as Suspicious
+            </p>
           </div>
         ) : (
           ""
