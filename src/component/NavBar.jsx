@@ -13,9 +13,10 @@ function NavBar() {
       title: "Support Tickets",
       path: "/support",
       options: [
-        { title: "Support Ticket (All)", path: "/support" },
-        { title: "Customer Support", path: "/support/cs" },
-        { title: "Technical Support", path: "/support/ts" },
+        { title: "All Tickets", path: "/support" },
+        { title: "Customer Issues", path: "/support/cs" },
+        { title: "Technical Issues", path: "/support/ts" },
+        { title: "Payment Disputes", path: "/support/pd" },
       ],
     },
     { title: "Dispute Resolution", path: "/resolve" },
@@ -130,7 +131,7 @@ function NavBar() {
                                 backgroundColor: "white",
                                 marginRight: "1em",
                               }}
-                            ></span>{" "}
+                            ></span>
                             {opt.title}
                           </NavLink>
                         ))}

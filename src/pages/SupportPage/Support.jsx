@@ -4,7 +4,6 @@ import { Outlet } from "react-router-dom";
 const Support = () => {
   return (
     <div>
-      <p>Yay!</p>
       <Outlet />
     </div>
   );

@@ -4,12 +4,12 @@ const QueryContext = createContext();
 const BASEURL = "http://localhost:8000";
 
 const QueryProvider = ({ children }) => {
-  const [columns, setColumns] = useState({});
+  const [queries, setQueries] = useState({});
   const fetchQueries = async () => {
     try {
       const res = await fetch("http://localhost:8000/queryData");
       const data = await res.json();
-      setColumns(data);
+      setQueries(data);
     } catch (error) {
       alert("There was an error loading queries data...");
     }
@@ -20,7 +20,7 @@ const QueryProvider = ({ children }) => {
   }, []);
 
   return (
-    <QueryContext.Provider value={{ fetchQueries, columns, setColumns }}>
+    <QueryContext.Provider value={{ fetchQueries, queries, setQueries }}>
       {children}
     </QueryContext.Provider>
   );

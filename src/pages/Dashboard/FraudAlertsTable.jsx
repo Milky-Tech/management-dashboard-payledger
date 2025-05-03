@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-export const FraudAlertsTable = () => {
+export const FraudAlertsTable = ({ setTxnDetails, setViewDetails }) => {
   const navigate = useNavigate();
   const allTransactions = [
     {
@@ -141,6 +141,9 @@ export const FraudAlertsTable = () => {
               risk={txn.risk}
               statusColors={statusColors}
               index={index}
+              setViewDetails={setViewDetails}
+              setTxnDetails={setTxnDetails}
+              txn={txn}
             />
           ))}
         </tbody>
@@ -149,7 +152,18 @@ export const FraudAlertsTable = () => {
   );
 };
 
-const Body = ({ id, user, amount, status, statusColors, risk, index }) => {
+const Body = ({
+  id,
+  user,
+  amount,
+  status,
+  statusColors,
+  risk,
+  index,
+  setViewDetails,
+  setTxnDetails,
+  txn,
+}) => {
   const [open, setOpen] = useState();
   return (
     <tr
@@ -248,6 +262,10 @@ const Body = ({ id, user, amount, status, statusColors, risk, index }) => {
                 borderBottom: "1px solid gray",
                 padding: "4px 12px",
                 cursor: "pointer",
+              }}
+              onClick={() => {
+                setViewDetails(true);
+                setTxnDetails(txn);
               }}
             >
               View Details

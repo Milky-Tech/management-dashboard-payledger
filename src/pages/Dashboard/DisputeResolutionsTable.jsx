@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-export const DisputeResolutionsTable = () => {
+export const DisputeResolutionsTable = ({ setTxnDetails, setViewDetails }) => {
   const navigate = useNavigate();
   const allTransactions = [
     {
@@ -123,6 +123,9 @@ export const DisputeResolutionsTable = () => {
               reason={txn.reason}
               risk={txn.risk}
               index={index}
+              setViewDetails={setViewDetails}
+              setTxnDetails={setTxnDetails}
+              txn={txn}
             />
           ))}
         </tbody>
@@ -131,7 +134,17 @@ export const DisputeResolutionsTable = () => {
   );
 };
 
-const Body = ({ id, user, amount, reason, risk, index }) => {
+const Body = ({
+  id,
+  user,
+  amount,
+  reason,
+  risk,
+  index,
+  setViewDetails,
+  setTxnDetails,
+  txn,
+}) => {
   const [open, setOpen] = useState();
   return (
     <tr
@@ -215,6 +228,10 @@ const Body = ({ id, user, amount, reason, risk, index }) => {
                 borderBottom: "1px solid gray",
                 padding: "4px 12px",
                 cursor: "pointer",
+              }}
+              onClick={() => {
+                setViewDetails(true);
+                setTxnDetails(txn);
               }}
             >
               View Details

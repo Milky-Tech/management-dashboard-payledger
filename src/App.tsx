@@ -1,6 +1,5 @@
 import React from "react";
 import "./index.css";
-import QueryBoard from "./component/QueryBoard";
 import CSAdminDashboard from "./pages/CSadminLayout";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import TransactionsPage from "./pages/TransactionPage/Transactions";
@@ -16,7 +15,11 @@ import Dashboard from "./pages/Dashboard/Dashboard";
 import Settings from "./pages/Settings";
 import HoverDropdown from "./pages/Resolution";
 import ScrollToTop from "./component/ScrollToTop";
-import Support from "./pages/Support";
+import Support from "./pages/SupportPage/Support";
+import SupportAll from "./pages/SupportPage/Support(ALL)";
+import CustomerSupport from "./pages/SupportPage/CustomerSupport";
+import TechnicalSupport from "./pages/SupportPage/TechnicalSupport";
+import PaymentDispute from "./pages/SupportPage/PaymentDispute";
 
 const App = () => {
   return (
@@ -32,9 +35,10 @@ const App = () => {
                   <Route path="transactions" element={<TransactionsPage />} />
                   <Route path="users" element={<UsersPage />} />
                   <Route path="support" element={<Support />}>
-                    <Route index element={<QueryBoard />} />
-                    <Route path="cs" element={<TransactionsPage />} />
-                    <Route path="ts" element={""} />
+                    <Route index element={<SupportAll />} />
+                    <Route path="cs" element={<CustomerSupport />} />
+                    <Route path="ts" element={<TechnicalSupport />} />
+                    <Route path="pd" element={<PaymentDispute />} />
                   </Route>
                   <Route path="caution" element={<FraudPrevention />} />
                   <Route path="reports" element={<Report />} />
