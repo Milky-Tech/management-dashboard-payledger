@@ -1,21 +1,18 @@
 import React, { useState } from "react";
 
 import {
-  ArrowLeft2,
-  ArrowRight2,
   ArrowSwapVertical,
   Filter,
   Import,
   SearchNormal1,
-  TickCircle,
-  CloseCircle,
-  InfoCircle,
 } from "iconsax-react";
 import TransactionSummary from "./TransactionSummary";
+import { TransactionDetailsModal } from "../../component/TransactionDetailsModal";
 
 const Transactions = () => {
   const [tnxCategory, setTxnCategory] = useState("New");
   const [viewDetails, setViewDetails] = useState(false);
+  const [txnDetails, setTxnDetails] = useState({});
   const allTransactions = [
     {
       id: "#TXN12345",
@@ -32,10 +29,240 @@ const Transactions = () => {
       user: "Username",
       email: "name@email.com",
       amount: "$250.00",
-      asset: "Fiat",
+      asset: "Crypto",
+      status: "Pending",
+      paymentMethod: "Visa",
+      date: "25/03/25 11:45 AM",
+    },
+    {
+      id: "#TXN12345",
+      user: "Username",
+      email: "name@email.com",
+      amount: "$250.00",
+      asset: "Crypto",
       status: "Success",
+      paymentMethod: "Visa",
+      date: "25/03/25 10:45 AM",
+    },
+    {
+      id: "#TXN12345",
+      user: "Username",
+      email: "name@email.com",
+      amount: "$250.00",
+      asset: "Crypto",
+      status: "Success",
+      paymentMethod: "Visa",
+      date: "25/03/25 10:45 AM",
+    },
+    {
+      id: "#TXN12345",
+      user: "Username",
+      email: "name@email.com",
+      amount: "$250.00",
+      asset: "Crypto",
+      status: "Pending",
+      paymentMethod: "Visa",
+      date: "25/03/25 10:45 AM",
+    },
+    {
+      id: "#TXN12345",
+      user: "Username",
+      email: "name@email.com",
+      amount: "$250.00",
+      asset: "Crypto",
+      status: "Success",
+      paymentMethod: "Visa",
+      date: "25/03/25 10:45 AM",
+    },
+    {
+      id: "#TXN12345",
+      user: "Username",
+      email: "name@email.com",
+      amount: "$250.00",
+      asset: "Crypto",
+      status: "Success",
+      paymentMethod: "Visa",
+      date: "25/03/25 10:45 AM",
+    },
+    {
+      id: "#TXN12345",
+      user: "Username",
+      email: "name@email.com",
+      amount: "$250.00",
+      asset: "Crypto",
+      status: "Pending",
+      paymentMethod: "Visa",
+      date: "25/03/25 10:45 AM",
+    },
+    {
+      id: "#TXN12345",
+      user: "Username",
+      email: "name@email.com",
+      amount: "$250.00",
+      asset: "Crypto",
+      status: "Failed",
+      paymentMethod: "Visa",
+      date: "25/03/25 10:45 AM",
+    },
+    {
+      id: "#TXN12345",
+      user: "Username",
+      email: "name@email.com",
+      amount: "$250.00",
+      asset: "Crypto",
+      status: "Success",
+      paymentMethod: "Visa",
+      date: "25/03/25 10:45 AM",
+    },
+    {
+      id: "#TXN12345",
+      user: "Username",
+      email: "name@email.com",
+      amount: "$250.00",
+      asset: "Crypto",
+      status: "Success",
+      paymentMethod: "Visa",
+      date: "25/03/25 10:45 AM",
+    },
+    {
+      id: "#TXN12345",
+      user: "Username",
+      email: "name@email.com",
+      amount: "$250.00",
+      asset: "Crypto",
+      status: "Success",
+      paymentMethod: "Visa",
+      date: "25/03/25 10:45 AM",
+    },
+    {
+      id: "#TXN12345",
+      user: "Username",
+      email: "name@email.com",
+      amount: "$250.00",
+      asset: "Crypto",
+      status: "Success",
+      paymentMethod: "Visa",
+      date: "25/03/25 10:45 AM",
+    },
+    {
+      id: "#TXN12345",
+      user: "Username",
+      email: "name@email.com",
+      amount: "$250.00",
+      asset: "Fiat",
+      status: "Pending",
       paymentMethod: "MasterCard",
       date: "25/03/25 10:45 AM",
+    },
+    {
+      id: "#TXN12345",
+      user: "Username",
+      email: "name@email.com",
+      amount: "$250.00",
+      asset: "Crypto",
+      status: "Failed",
+      paymentMethod: "Visa",
+      date: "25/03/25 11:45 AM",
+    },
+    {
+      id: "#TXN12345",
+      user: "Username",
+      email: "name@email.com",
+      amount: "$250.00",
+      asset: "Crypto",
+      status: "Failed",
+      paymentMethod: "Visa",
+      date: "25/03/25 11:45 AM",
+    },
+    {
+      id: "#TXN12345",
+      user: "Username",
+      email: "name@email.com",
+      amount: "$250.00",
+      asset: "Crypto",
+      status: "Success",
+      paymentMethod: "Visa",
+      date: "25/03/25 11:45 AM",
+    },
+    {
+      id: "#TXN12345",
+      user: "Username",
+      email: "name@email.com",
+      amount: "$250.00",
+      asset: "Crypto",
+      status: "Success",
+      paymentMethod: "Visa",
+      date: "25/03/25 11:45 AM",
+    },
+    {
+      id: "#TXN12345",
+      user: "Username",
+      email: "name@email.com",
+      amount: "$250.00",
+      asset: "Crypto",
+      status: "Failed",
+      paymentMethod: "Visa",
+      date: "25/03/25 11:45 AM",
+    },
+    {
+      id: "#TXN12345",
+      user: "Username",
+      email: "name@email.com",
+      amount: "$250.00",
+      asset: "Crypto",
+      status: "Failed",
+      paymentMethod: "Visa",
+      date: "25/03/25 11:45 AM",
+    },
+    {
+      id: "#TXN12345",
+      user: "Username",
+      email: "name@email.com",
+      amount: "$250.00",
+      asset: "Crypto",
+      status: "Success",
+      paymentMethod: "Visa",
+      date: "25/03/25 11:45 AM",
+    },
+    {
+      id: "#TXN12345",
+      user: "Username",
+      email: "name@email.com",
+      amount: "$250.00",
+      asset: "Crypto",
+      status: "Failed",
+      paymentMethod: "Visa",
+      date: "25/03/25 11:45 AM",
+    },
+    {
+      id: "#TXN4192",
+      user: "Username",
+      email: "name@email.com",
+      amount: "$250.00",
+      asset: "Crypto",
+      status: "Failed",
+      paymentMethod: "Visa",
+      date: "25/03/25 11:45 AM",
+    },
+    {
+      id: "#TXN12345",
+      user: "Username",
+      email: "name@email.com",
+      amount: "$250.00",
+      asset: "Crypto",
+      status: "Failed",
+      paymentMethod: "Visa",
+      date: "25/03/25 11:45 AM",
+    },
+    {
+      id: "#TXN12345",
+      user: "Username",
+      email: "name@email.com",
+      amount: "$250.00",
+      asset: "Crypto",
+      status: "Pending",
+      paymentMethod: "Visa",
+      date: "25/03/25 11:45 AM",
     },
     {
       id: "#TXN12345",
@@ -52,12 +279,16 @@ const Transactions = () => {
   const [page, setPage] = useState(0);
   const [search, setSearch] = useState("");
   const [selectAll, setSelectAll] = useState(false);
-  const rowsPerPage = 5;
+  const rowsPerPage = 10;
 
   const filteredTransactions = allTransactions.filter((txn) =>
     txn.id.includes(search)
   );
-  const transactions = filteredTransactions.slice(
+  const catFilteredTnx = filteredTransactions.filter(
+    (txn) => tnxCategory === "New" || txn.status === tnxCategory
+  );
+
+  const transactions = catFilteredTnx.slice(
     page * rowsPerPage,
     (page + 1) * rowsPerPage
   );
@@ -141,7 +372,7 @@ const Transactions = () => {
               }}
               onClick={() => setTxnCategory("New")}
             >
-              New ({10})
+              New ({allTransactions.length})
             </button>{" "}
             <button
               style={{
@@ -152,7 +383,8 @@ const Transactions = () => {
               }}
               onClick={() => setTxnCategory("Failed")}
             >
-              Failed ({20})
+              Failed (
+              {allTransactions.filter((tnx) => tnx.status === "Failed").length})
             </button>{" "}
             <button
               style={{
@@ -163,7 +395,9 @@ const Transactions = () => {
               }}
               onClick={() => setTxnCategory("Success")}
             >
-              Success ({50})
+              Success (
+              {allTransactions.filter((tnx) => tnx.status === "Success").length}
+              )
             </button>
           </div>
           <div
@@ -247,26 +481,24 @@ const Transactions = () => {
             </tr>
           </thead>
           <tbody>
-            {transactions.map((txn, index) =>
-              txn.status === tnxCategory ? (
-                <Body
-                  key={index}
-                  id={txn.id}
-                  email={txn.email}
-                  user={txn.user}
-                  amount={txn.amount}
-                  status={txn.status}
-                  date={txn.date}
-                  statusColors={statusColors}
-                  asset={txn.asset}
-                  paymentMethod={txn.paymentMethod}
-                  index={index}
-                  setViewDetails={setViewDetails}
-                />
-              ) : (
-                ""
-              )
-            )}
+            {transactions.map((txn, index) => (
+              <Body
+                key={index}
+                id={txn.id}
+                email={txn.email}
+                user={txn.user}
+                amount={txn.amount}
+                status={txn.status}
+                date={txn.date}
+                statusColors={statusColors}
+                asset={txn.asset}
+                paymentMethod={txn.paymentMethod}
+                index={index}
+                setViewDetails={setViewDetails}
+                setTxnDetails={setTxnDetails}
+                txn={txn}
+              />
+            ))}
           </tbody>
         </table>
         <div
@@ -274,27 +506,52 @@ const Transactions = () => {
             display: "flex",
             justifyContent: "flex-end",
             alignItems: "center",
-            marginTop: "8px",
+            marginTop: "2em",
           }}
         >
-          <button
-            disabled={page === 0}
-            onClick={() => setPage(page - 1)}
-            style={{ background: "none", border: "none", cursor: "pointer" }}
+          <span
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              gap: 10,
+            }}
           >
-            <ArrowLeft2 size={16} /> Previous
-          </button>
-          <button
-            disabled={(page + 1) * rowsPerPage >= filteredTransactions.length}
-            onClick={() => setPage(page + 1)}
-            style={{ background: "none", border: "none", cursor: "pointer" }}
-          >
-            Next <ArrowRight2 size={16} />
-          </button>
+            <button
+              disabled={page === 0}
+              onClick={() => setPage(page - 1)}
+              style={{
+                background: "none",
+                border: "1px #667085 solid",
+                cursor: "pointer",
+                padding: "9px 15px",
+                borderRadius: "0.3rem",
+              }}
+            >
+              Previous
+            </button>
+            <button
+              disabled={(page + 1) * rowsPerPage >= filteredTransactions.length}
+              onClick={() => setPage(page + 1)}
+              style={{
+                background: "none",
+                border: "1px #667085 solid",
+                cursor: "pointer",
+                padding: "9px 15px",
+                borderRadius: "0.3rem",
+              }}
+            >
+              Next
+            </button>
+          </span>
         </div>
       </div>
       {/* Viewing items Details */}
-      <TransactionDetailsModal open={viewDetails} setOpen={setViewDetails} />
+      <TransactionDetailsModal
+        open={viewDetails}
+        setOpen={setViewDetails}
+        txnDetails={txnDetails}
+        statusColors={statusColors}
+      />
     </div>
   );
 };
@@ -311,11 +568,19 @@ const Body = ({
   asset,
   paymentMethod,
   setViewDetails,
+  setTxnDetails,
+  txn,
 }) => {
   const [open, setOpen] = useState();
 
   return (
-    <tr key={index} style={{ borderBottom: "1px solid #E5E7EB" }}>
+    <tr
+      key={index}
+      style={{
+        borderBottom: "1px solid #E5E7EB",
+        background: index % 2 ? "#F8F9FC" : "",
+      }}
+    >
       <td style={{ padding: "8px" }}>
         <input type="checkbox" />
       </td>
@@ -427,7 +692,10 @@ const Body = ({
                 gap: 2,
                 cursor: "pointer",
               }}
-              onClick={() => setViewDetails(true)}
+              onClick={() => {
+                setViewDetails(true);
+                setTxnDetails(txn);
+              }}
             >
               View Details
             </p>
@@ -476,251 +744,5 @@ const Body = ({
     </tr>
   );
 };
-
-function TransactionDetailsModal({ open, setOpen }) {
-  return (
-    <>
-      {open && (
-        <div
-          style={{
-            position: "fixed",
-            inset: "0",
-            backgroundColor: "rgba(0, 0, 0, 0.4)",
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-            zIndex: "50",
-          }}
-        >
-          <div
-            style={{
-              backgroundColor: "white",
-              width: "400px",
-              borderRadius: "0.75rem",
-              padding: "1.5rem",
-              boxShadow:
-                "0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)",
-              position: "relative",
-            }}
-          >
-            <div
-              style={{
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
-                marginBottom: "1rem",
-              }}
-            >
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "0.5rem",
-                  fontWeight: "600",
-                  fontSize: "1.125rem",
-                }}
-              >
-                <InfoCircle size="20" color="#FFA500" variant="Bold" />
-                #12345
-              </div>
-              <CloseCircle
-                size="24"
-                style={{ cursor: "pointer" }}
-                onClick={() => setOpen(false)}
-              />
-            </div>
-
-            {/* Transaction Summary */}
-            <div style={{ marginBottom: "1.5rem" }}>
-              <h3
-                style={{
-                  fontWeight: "500",
-                  fontSize: "0.875rem",
-                  marginBottom: "0.5rem",
-                  color: "#4b5563",
-                }}
-              >
-                Transaction Summary
-              </h3>
-              <div
-                style={{
-                  display: "grid",
-                  gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
-                  gap: "0.5rem",
-                  fontSize: "0.875rem",
-                }}
-              >
-                <p>
-                  <span style={{ color: "#6b7280" }}>Date:</span> 4/14/2025
-                </p>
-                <p>
-                  <span style={{ color: "#6b7280" }}>Transaction ID:</span>{" "}
-                  #TXN12345
-                </p>
-                <p>
-                  <span style={{ color: "#6b7280" }}>Amount:</span> $50
-                </p>
-                <p>
-                  <span style={{ color: "#6b7280" }}>Assets:</span> Fiat
-                </p>
-                <p>
-                  <span style={{ color: "#6b7280" }}>Payment Method:</span>{" "}
-                  Mastercard
-                </p>
-                <p>
-                  <span style={{ color: "#6b7280" }}>Status:</span>{" "}
-                  <span style={{ color: "#dc2626", fontWeight: "500" }}>
-                    ● Failed
-                  </span>
-                </p>
-              </div>
-            </div>
-
-            {/* Customer Info */}
-            <div style={{ marginBottom: "1.5rem" }}>
-              <h3
-                style={{
-                  fontWeight: "500",
-                  fontSize: "0.875rem",
-                  marginBottom: "0.5rem",
-                  color: "#4b5563",
-                }}
-              >
-                Customer Information
-              </h3>
-              <div
-                style={{
-                  display: "grid",
-                  gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
-                  gap: "0.5rem",
-                  fontSize: "0.875rem",
-                }}
-              >
-                <p>
-                  <span style={{ color: "#6b7280" }}>User:</span> UserName
-                </p>
-                <p>
-                  <span style={{ color: "#6b7280" }}>Email:</span>{" "}
-                  name@email.com
-                </p>
-                <p>
-                  <span style={{ color: "#6b7280" }}>Country:</span> Nigeria
-                </p>
-                <p>
-                  <span style={{ color: "#6b7280" }}>Transaction Source:</span>{" "}
-                  Web
-                </p>
-              </div>
-            </div>
-
-            {/* Timeline */}
-            <div style={{ marginBottom: "1.5rem" }}>
-              <h3
-                style={{
-                  fontWeight: "500",
-                  fontSize: "0.875rem",
-                  marginBottom: "0.5rem",
-                  color: "#4b5563",
-                }}
-              >
-                Transaction Timeline
-              </h3>
-              <ul
-                style={{
-                  fontSize: "0.875rem",
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: "0.5rem",
-                }}
-              >
-                <li
-                  style={{
-                    display: "flex",
-                    alignItems: "flex-start",
-                    gap: "0.5rem",
-                    color: "#4b5563",
-                  }}
-                >
-                  <InfoCircle size="16" variant="Bulk" color="#A0AEC0" />
-                  <span>
-                    Payment of $50 was Initiated using Mastercard <br />
-                    <span style={{ fontSize: "0.75rem" }}>
-                      4/14/2025 - 11:30 AM
-                    </span>
-                  </span>
-                </li>
-                <li
-                  style={{
-                    display: "flex",
-                    alignItems: "flex-start",
-                    gap: "0.5rem",
-                    color: "#4b5563",
-                  }}
-                >
-                  <TickCircle size="16" variant="Bulk" color="#A0AEC0" />
-                  <span>
-                    Payment Processed <br />
-                    <span style={{ fontSize: "0.75rem" }}>
-                      4/14/2025 - 11:30 AM
-                    </span>
-                  </span>
-                </li>
-                <li
-                  style={{
-                    display: "flex",
-                    alignItems: "flex-start",
-                    gap: "0.5rem",
-                    color: "#dc2626",
-                  }}
-                >
-                  <CloseCircle size="16" variant="Bulk" color="#EF4444" />
-                  <span>
-                    Payment Failed <br />
-                    <span style={{ fontSize: "0.75rem", color: "#6b7280" }}>
-                      4/14/2025 - 11:30 AM
-                    </span>
-                  </span>
-                </li>
-              </ul>
-            </div>
-
-            {/* Actions */}
-            <div
-              style={{
-                display: "flex",
-                justifyContent: "flex-end",
-                gap: "0.75rem",
-              }}
-            >
-              <button
-                style={{
-                  padding: "0.5rem 1rem",
-                  border: "1px solid #d1d5db",
-                  borderRadius: "0.375rem",
-                  color: "#374151",
-                  backgroundColor: "transparent",
-                  cursor: "pointer",
-                }}
-              >
-                Reject Dispute
-              </button>
-              <button
-                style={{
-                  padding: "0.5rem 1rem",
-                  backgroundColor: "#2563eb",
-                  color: "white",
-                  borderRadius: "0.375rem",
-                  cursor: "pointer",
-                }}
-              >
-                Accept Dispute
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-    </>
-  );
-}
 
 export default Transactions;

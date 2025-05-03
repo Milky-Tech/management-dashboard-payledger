@@ -2,7 +2,7 @@ import React, { useState } from "react";
 
 import { ArrowLeft2, ArrowRight2 } from "iconsax-react";
 
-export const TransactionsTable = () => {
+export const TransactionsTable = ({ setTxnDetails, setViewDetails }) => {
   const allTransactions = [
     {
       id: "#TXN12345",
@@ -163,6 +163,9 @@ export const TransactionsTable = () => {
               date={txn.date}
               statusColors={statusColors}
               index={index}
+              setViewDetails={setViewDetails}
+              setTxnDetails={setTxnDetails}
+              txn={txn}
             />
           ))}
         </tbody>
@@ -180,6 +183,9 @@ const Body = ({
   statusColors,
   date,
   index,
+  setViewDetails,
+  setTxnDetails,
+  txn,
 }) => {
   const [open, setOpen] = useState();
   return (
@@ -293,6 +299,10 @@ const Body = ({
                 padding: "6px 18px",
                 gap: 2,
                 cursor: "pointer",
+              }}
+              onClick={() => {
+                setViewDetails(true);
+                setTxnDetails(txn);
               }}
             >
               View Details

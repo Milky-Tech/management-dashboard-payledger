@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 
 import Card from "../../component/Card";
 import { TransactionsTable } from "./TransactionsTable";
@@ -6,8 +6,16 @@ import { FraudAlertsTable } from "./FraudAlertsTable";
 import { DisputeResolutionsTable } from "./DisputeResolutionsTable";
 import { SystemHealthChart } from "./SystemHealthChart";
 import { Transmit } from "iconsax-react";
+import { TransactionDetailsModal } from "../../component/TransactionDetailsModal";
 
 const Dashboard = () => {
+  const [viewDetails, setViewDetails] = useState(false);
+  const [txnDetails, setTxnDetails] = useState({});
+  const statusColors = {
+    Success: "green",
+    Failed: "red",
+    Pending: "orange",
+  };
   return (
     <div
       style={{
@@ -38,7 +46,10 @@ const Dashboard = () => {
         <SystemHealthChart />
 
         {/* Transactions Table */}
-        <TransactionsTable />
+        <TransactionsTable
+          setTxnDetails={setTxnDetails}
+          setViewDetails={setViewDetails}
+        />
       </div>
 
       {/* Fraud Alerts & Dispute Resolutions */}
@@ -50,9 +61,21 @@ const Dashboard = () => {
           marginTop: "24px",
         }}
       >
-        <FraudAlertsTable />
-        <DisputeResolutionsTable />
+        <FraudAlertsTable
+          setTxnDetails={setTxnDetails}
+          setViewDetails={setViewDetails}
+        />
+        <DisputeResolutionsTable
+          setTxnDetails={setTxnDetails}
+          setViewDetails={setViewDetails}
+        />
       </div>
+      <TransactionDetailsModal
+        open={viewDetails}
+        setOpen={setViewDetails}
+        txnDetails={txnDetails}
+        statusColors={statusColors}
+      />
     </div>
   );
 };

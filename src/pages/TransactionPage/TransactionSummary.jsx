@@ -1,4 +1,4 @@
-import { Activity, Card, CloseSquare, ConvertCard } from "iconsax-react";
+import { Card, CardCoin, Forbidden2, StatusUp } from "iconsax-react";
 import React from "react";
 
 const TransactionSummary = () => {
@@ -17,17 +17,17 @@ const TransactionSummary = () => {
         <Card size="30" color="#889DB9" variant="Bold" />
       </Card1>
       {/* Total Volume Summary */}
-      <Card1 title={"Total volume"} value={2000}>
-        <Activity size="30" color="#889DB9" variant="Bold" />
+      <Card1 title={"Total volume"} value={"$2000"}>
+        <StatusUp size="30" color="#889DB9" variant="Bold" />
       </Card1>
       {/* Failed tnx */}
       <Card1 title={"Failed transactions"} value={"350+"}>
-        <CloseSquare size="30" color="#889DB9" variant="Bold" />
+        <Forbidden2 size="30" color="#889DB9" variant="Bold" />
       </Card1>
 
       {/* Refund issues */}
       <Card1 title={"Refund Issues"} value={"$500"}>
-        <ConvertCard size="30" color="#889DB9" variant="Bold" />
+        <CardCoin size="30" color="#889DB9" variant="Bold" />
       </Card1>
     </div>
   );
