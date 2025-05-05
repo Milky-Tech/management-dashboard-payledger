@@ -6,8 +6,9 @@ import {
   Filter,
   SearchNormal1,
 } from "iconsax-react";
-import { TransactionDetailsModal } from "../../component/TransactionDetailsModal";
 import { useQuery } from "../../context/QueryContext";
+import Actions from "./Actions";
+import { TicketDetails } from "../../component/TicketsDetails";
 
 const CustomerSupport = () => {
   const [tnxCategory, setTxnCategory] = useState("Pending");
@@ -48,6 +49,7 @@ const CustomerSupport = () => {
       style={{
         backgroundColor: "#f7f7f7",
         padding: "0px 24px",
+        margin: "5px 0px",
         // backgroundColor: "#f3f4f6",
         fontSize: "14px",
       }}
@@ -291,7 +293,7 @@ const CustomerSupport = () => {
         </div>
       </div>
       {/* Viewing items Details */}
-      <TransactionDetailsModal
+      <TicketDetails
         open={viewDetails}
         setOpen={setViewDetails}
         txnDetails={txnDetails}
@@ -419,161 +421,13 @@ const Body = ({
         {status === "Resolved" ? (
           ""
         ) : (
-          <>
-            {" "}
-            {open && txn.issueType === "Billing" && (
-              <div
-                style={{
-                  position: "absolute",
-                  right: "0",
-                  minWidth: "170px",
-                  background: "#F7F7F7",
-                  height: open ? "" : "0px",
-                  overflow: "hidden",
-                  transition: "height 0.3s ease-in-out",
-                  zIndex: 1000,
-                  fontSize: "13px",
-                }}
-                onMouseOut={() => setOpen(false)}
-                onMouseOver={() => setOpen(true)}
-              >
-                <p
-                  style={{
-                    padding: "4px 18px",
-                    gap: 2,
-                    cursor: "pointer",
-                  }}
-                  onClick={() => {
-                    setViewDetails(true);
-                    setTxnDetails(txn);
-                  }}
-                >
-                  Issue Refund
-                </p>
-              </div>
-            )}
-            {open && txn.issueType === "General" && (
-              <div
-                style={{
-                  position: "absolute",
-                  right: "0",
-                  minWidth: "170px",
-                  background: "#F7F7F7",
-                  height: open ? "" : "0px",
-                  overflow: "hidden",
-                  transition: "height 0.3s ease-in-out",
-                  zIndex: 1000,
-                  fontSize: "13px",
-                }}
-                onMouseOut={() => setOpen(false)}
-                onMouseOver={() => setOpen(true)}
-              >
-                <p
-                  style={{
-                    borderBottom: "1px solid gray",
-                    padding: "4px 18px",
-                    gap: 2,
-                    cursor: "pointer",
-                  }}
-                  onClick={() => {
-                    setViewDetails(true);
-                    setTxnDetails(txn);
-                  }}
-                >
-                  Respond
-                </p>
-
-                <p
-                  style={{
-                    borderBottom: "1px solid gray",
-                    padding: "4px 18px",
-                    cursor: "pointer",
-                  }}
-                >
-                  Add Note
-                </p>
-                <p
-                  style={{
-                    padding: "4px 18px",
-                    cursor: "pointer",
-                  }}
-                >
-                  Close /Resolve
-                </p>
-              </div>
-            )}
-            {open && txn.issueType === "Technical" && (
-              <div
-                style={{
-                  position: "absolute",
-                  right: "0",
-                  minWidth: "170px",
-                  background: "#F7F7F7",
-                  height: open ? "" : "0px",
-                  overflow: "hidden",
-                  transition: "height 0.3s ease-in-out",
-                  zIndex: 1000,
-                  fontSize: "13px",
-                }}
-                onMouseOut={() => setOpen(false)}
-                onMouseOver={() => setOpen(true)}
-              >
-                <p
-                  style={{
-                    padding: "4px 18px",
-                    gap: 2,
-                    cursor: "pointer",
-                  }}
-                  onClick={() => {
-                    setViewDetails(true);
-                    setTxnDetails(txn);
-                  }}
-                >
-                  Assign Developer
-                </p>
-              </div>
-            )}
-            {open && txn.issueType === "Dispute" && (
-              <div
-                style={{
-                  position: "absolute",
-                  right: "0",
-                  minWidth: "170px",
-                  background: "#F7F7F7",
-                  height: open ? "" : "0px",
-                  overflow: "hidden",
-                  transition: "height 0.3s ease-in-out",
-                  zIndex: 1000,
-                  fontSize: "13px",
-                }}
-                onMouseOut={() => setOpen(false)}
-                onMouseOver={() => setOpen(true)}
-              >
-                <p
-                  style={{
-                    borderBottom: "1px solid gray",
-                    padding: "4px 10px",
-                    gap: 2,
-                    cursor: "pointer",
-                  }}
-                  onClick={() => {
-                    setViewDetails(true);
-                    setTxnDetails(txn);
-                  }}
-                >
-                  Approve / Reject Dispute
-                </p>
-                <p
-                  style={{
-                    padding: "4px 10px",
-                    cursor: "pointer",
-                  }}
-                >
-                  View Linked Transaction
-                </p>
-              </div>
-            )}
-          </>
+          <Actions
+            open={open}
+            setOpen={setOpen}
+            setTxnDetails={setTxnDetails}
+            txn={txn}
+            setViewDetails={setViewDetails}
+          />
         )}
       </td>
     </tr>

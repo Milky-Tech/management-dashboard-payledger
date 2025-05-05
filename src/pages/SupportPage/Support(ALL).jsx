@@ -6,222 +6,23 @@ import {
   Filter,
   SearchNormal1,
 } from "iconsax-react";
-import { TransactionDetailsModal } from "../../component/TransactionDetailsModal";
 import SupportSummary from "./SupportSummary";
+import Actions from "./Actions";
+import { useQuery } from "../../context/QueryContext";
+import { TicketDetails } from "../../component/TicketsDetails";
 
 const SupportAll = () => {
   const [tnxCategory, setTxnCategory] = useState("Pending");
   const [viewDetails, setViewDetails] = useState(false);
   const [txnDetails, setTxnDetails] = useState({});
-  const allTransactions = [
-    {
-      id: "#12345",
-      user: "Username",
-      email: "name@email.com",
-      issueType: "Billing",
-      source: "Chatbot",
-      status: "Resolved",
-      description: "Hey, I need help with getting my account recieving details",
-      date: "25/03/25 10:45 AM",
-      priority: "High",
-    },
-    {
-      id: "#12345",
-      user: "Username",
-      email: "name@email.com",
-      issueType: "General",
-      source: "Chatbot",
-      status: "In review",
-      description: "Hey, I need help with getting my account recieving details",
-      date: "25/03/25 10:45 AM",
-      priority: "Medium",
-    },
-    {
-      id: "#12345",
-      user: "Username",
-      email: "name@email.com",
-      issueType: "General",
-      source: "Email",
-      status: "Resolved",
-      description: "Hey, I need help with getting my account recieving details",
-      date: "25/03/25 10:45 AM",
-      priority: "Normal",
-    },
-    {
-      id: "#12345",
-      user: "Username",
-      email: "name@email.com",
-      issueType: "Technical",
-      source: "Manual Entry",
-      status: "In review",
-      description: "Hey, I need help with getting my account recieving details",
-      date: "25/03/25 10:45 AM",
-      priority: "Normal",
-    },
-    {
-      id: "#12345",
-      user: "Username",
-      email: "name@email.com",
-      issueType: "Dispute",
-      source: "Manual Entry",
-      status: "Resolved",
-      description: "Hey, I need help with getting my account recieving details",
-      date: "25/03/25 10:45 AM",
-      priority: "Medium",
-    },
-    {
-      id: "#12345",
-      user: "Username",
-      email: "name@email.com",
-      issueType: "Technical",
-      source: "Email",
-      status: "Pending",
-      description: "Hey, I need help with getting my account recieving details",
-      date: "25/03/25 10:45 AM",
-      priority: "High",
-    },
-    {
-      id: "#12345",
-      user: "Username",
-      email: "name@email.com",
-      issueType: "General",
-      source: "Chatbot",
-      status: "Resolved",
-      description: "Hey, I need help with getting my account recieving details",
-      date: "25/03/25 10:45 AM",
-      priority: "High",
-    },
-    {
-      id: "#12345",
-      user: "Username",
-      email: "name@email.com",
-      issueType: "Dispute",
-      source: "Chatbot",
-      status: "Pending",
-      description: "Hey, I need help with getting my account recieving details",
-      date: "25/03/25 10:45 AM",
-      priority: "High",
-    },
-    {
-      id: "#12345",
-      user: "Username",
-      email: "name@email.com",
-      issueType: "Billing",
-      source: "Email",
-      status: "Resolved",
-      description: "Hey, I need help with getting my account recieving details",
-      date: "25/03/25 10:45 AM",
-      priority: "Medium",
-    },
-    {
-      id: "#12345",
-      user: "Username",
-      email: "name@email.com",
-      issueType: "General",
-      source: "Chatbot",
-      status: "Pending",
-      description: "Hey, I need help with getting my account recieving details",
-      date: "25/03/25 10:45 AM",
-      priority: "Normal",
-    },
-    {
-      id: "#12345",
-      user: "Username",
-      email: "name@email.com",
-      issueType: "Technical",
-      source: "Chatbot",
-      status: "Pending",
-      description: "Hey, I need help with getting my account recieving details",
-      date: "25/03/25 10:45 AM",
-      priority: "Normal",
-    },
-    {
-      id: "#12345",
-      user: "Username",
-      email: "name@email.com",
-      issueType: "Technical",
-      source: "Manual Entry",
-      status: "Resolved",
-      description: "Hey, I need help with getting my account recieving details",
-      date: "25/03/25 10:45 AM",
-      priority: "Normal",
-    },
-    {
-      id: "#12345",
-      user: "Username",
-      email: "name@email.com",
-      issueType: "Dispute",
-      source: "Chatbot",
-      status: "Resolved",
-      description: "Hey, I need help with getting my account recieving details",
-      date: "25/03/25 10:45 AM",
-      priority: "Medium",
-    },
-    {
-      id: "#12345",
-      user: "Username",
-      email: "name@email.com",
-      issueType: "Technical",
-      source: "Email",
-      status: "In review",
-      description: "Hey, I need help with getting my account recieving details",
-      date: "25/03/25 10:45 AM",
-      priority: "Normal",
-    },
-    {
-      id: "#41932",
-      user: "Username",
-      email: "name@email.com",
-      issueType: "General",
-      source: "Email",
-      status: "Resolved",
-      description: "Hey, I need help with getting my account recieving details",
-      date: "25/03/25 10:45 AM",
-      priority: "High",
-    },
-    {
-      id: "#12345",
-      user: "Username",
-      email: "name@email.com",
-      issueType: "Billing",
-      source: "Chatbot",
-      status: "Resolved",
-      description: "Hey, I need help with getting my account recieving details",
-      date: "25/03/25 10:45 AM",
-      priority: "High",
-    },
-    {
-      id: "#2835",
-      user: "Username",
-      email: "name@email.com",
-      issueType: "Dispute",
-      source: "Manual Entry",
-      status: "Resolved",
-      description: "Hey, I need help with getting my account recieving details",
-      date: "25/03/25 10:45 AM",
-      priority: "Normal",
-    },
-    {
-      id: "#45785",
-      user: "Username",
-      email: "name@email.com",
-      issueType: "General",
-      source: "Chatbot",
-      status: "Pending",
-      description: "Hey, I need help with getting my account recieving details",
-      date: "25/03/25 10:45 AM",
-      priority: "High",
-    },
-  ];
+  const { queries } = useQuery();
 
   const [page, setPage] = useState(0);
   const [search, setSearch] = useState("");
   const [selectAll, setSelectAll] = useState(false);
   const rowsPerPage = 10;
 
-  const filteredTransactions = allTransactions.filter((txn) =>
-    txn.id.includes(search)
-  );
+  const filteredTransactions = queries.filter((txn) => txn.id.includes(search));
   const catFilteredTnx = filteredTransactions.filter(
     (txn) => tnxCategory === "Pending" || txn.status === tnxCategory
   );
@@ -242,6 +43,7 @@ const SupportAll = () => {
       style={{
         backgroundColor: "#f7f7f7",
         padding: "0px 24px",
+        margin: "5px 0px",
         // backgroundColor: "#f3f4f6",
         fontSize: "14px",
       }}
@@ -312,7 +114,7 @@ const SupportAll = () => {
               }}
               onClick={() => setTxnCategory("Pending")}
             >
-              New ({allTransactions.length})
+              New ({queries.length})
             </button>{" "}
             <button
               style={{
@@ -324,11 +126,7 @@ const SupportAll = () => {
               onClick={() => setTxnCategory("In review")}
             >
               In Progress (
-              {
-                allTransactions.filter((tnx) => tnx.status === "In review")
-                  .length
-              }
-              )
+              {queries.filter((tnx) => tnx.status === "In review").length})
             </button>{" "}
             <button
               style={{
@@ -340,11 +138,7 @@ const SupportAll = () => {
               onClick={() => setTxnCategory("Resolved")}
             >
               Closed (
-              {
-                allTransactions.filter((tnx) => tnx.status === "Resolved")
-                  .length
-              }
-              )
+              {queries.filter((tnx) => tnx.status === "Resolved").length})
             </button>
           </div>
           <div
@@ -495,7 +289,7 @@ const SupportAll = () => {
         </div>
       </div>
       {/* Viewing items Details */}
-      <TransactionDetailsModal
+      <TicketDetails
         open={viewDetails}
         setOpen={setViewDetails}
         txnDetails={txnDetails}
@@ -623,161 +417,13 @@ const Body = ({
         {status === "Resolved" ? (
           ""
         ) : (
-          <>
-            {" "}
-            {open && txn.issueType === "Billing" && (
-              <div
-                style={{
-                  position: "absolute",
-                  right: "0",
-                  minWidth: "170px",
-                  background: "#F7F7F7",
-                  height: open ? "" : "0px",
-                  overflow: "hidden",
-                  transition: "height 0.3s ease-in-out",
-                  zIndex: 1000,
-                  fontSize: "13px",
-                }}
-                onMouseOut={() => setOpen(false)}
-                onMouseOver={() => setOpen(true)}
-              >
-                <p
-                  style={{
-                    padding: "4px 18px",
-                    gap: 2,
-                    cursor: "pointer",
-                  }}
-                  onClick={() => {
-                    setViewDetails(true);
-                    setTxnDetails(txn);
-                  }}
-                >
-                  Issue Refund
-                </p>
-              </div>
-            )}
-            {open && txn.issueType === "General" && (
-              <div
-                style={{
-                  position: "absolute",
-                  right: "0",
-                  minWidth: "170px",
-                  background: "#F7F7F7",
-                  height: open ? "" : "0px",
-                  overflow: "hidden",
-                  transition: "height 0.3s ease-in-out",
-                  zIndex: 1000,
-                  fontSize: "13px",
-                }}
-                onMouseOut={() => setOpen(false)}
-                onMouseOver={() => setOpen(true)}
-              >
-                <p
-                  style={{
-                    borderBottom: "1px solid gray",
-                    padding: "4px 18px",
-                    gap: 2,
-                    cursor: "pointer",
-                  }}
-                  onClick={() => {
-                    setViewDetails(true);
-                    setTxnDetails(txn);
-                  }}
-                >
-                  Respond
-                </p>
-
-                <p
-                  style={{
-                    borderBottom: "1px solid gray",
-                    padding: "4px 18px",
-                    cursor: "pointer",
-                  }}
-                >
-                  Add Note
-                </p>
-                <p
-                  style={{
-                    padding: "4px 18px",
-                    cursor: "pointer",
-                  }}
-                >
-                  Close /Resolve
-                </p>
-              </div>
-            )}
-            {open && txn.issueType === "Technical" && (
-              <div
-                style={{
-                  position: "absolute",
-                  right: "0",
-                  minWidth: "170px",
-                  background: "#F7F7F7",
-                  height: open ? "" : "0px",
-                  overflow: "hidden",
-                  transition: "height 0.3s ease-in-out",
-                  zIndex: 1000,
-                  fontSize: "13px",
-                }}
-                onMouseOut={() => setOpen(false)}
-                onMouseOver={() => setOpen(true)}
-              >
-                <p
-                  style={{
-                    padding: "4px 18px",
-                    gap: 2,
-                    cursor: "pointer",
-                  }}
-                  onClick={() => {
-                    setViewDetails(true);
-                    setTxnDetails(txn);
-                  }}
-                >
-                  Assign Developer
-                </p>
-              </div>
-            )}
-            {open && txn.issueType === "Dispute" && (
-              <div
-                style={{
-                  position: "absolute",
-                  right: "0",
-                  minWidth: "170px",
-                  background: "#F7F7F7",
-                  height: open ? "" : "0px",
-                  overflow: "hidden",
-                  transition: "height 0.3s ease-in-out",
-                  zIndex: 1000,
-                  fontSize: "13px",
-                }}
-                onMouseOut={() => setOpen(false)}
-                onMouseOver={() => setOpen(true)}
-              >
-                <p
-                  style={{
-                    borderBottom: "1px solid gray",
-                    padding: "4px 10px",
-                    gap: 2,
-                    cursor: "pointer",
-                  }}
-                  onClick={() => {
-                    setViewDetails(true);
-                    setTxnDetails(txn);
-                  }}
-                >
-                  Approve / Reject Dispute
-                </p>
-                <p
-                  style={{
-                    padding: "4px 10px",
-                    cursor: "pointer",
-                  }}
-                >
-                  View Linked Transaction
-                </p>
-              </div>
-            )}
-          </>
+          <Actions
+            open={open}
+            setOpen={setOpen}
+            setTxnDetails={setTxnDetails}
+            txn={txn}
+            setViewDetails={setViewDetails}
+          />
         )}
       </td>
     </tr>
