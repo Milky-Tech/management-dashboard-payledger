@@ -3,7 +3,12 @@ import { Outlet } from "react-router-dom";
 
 const Support = () => {
   return (
-    <div>
+    <div
+      style={{
+        padding: "0px",
+        backgroundColor: "#f7f7f7",
+      }}
+    >
       <Outlet />
     </div>
   );

@@ -1,167 +1,285 @@
-import React, { useState, useRef } from "react";
+import { MinusCirlce, Send } from "iconsax-react";
+import { useState } from "react";
 import styled from "styled-components";
 
-const ChatContainer = styled.div`
+const ChatHelpWrapper = styled.div`
   position: fixed;
-  bottom: 0;
+  bottom: 20px;
   right: 20px;
-  max-width: 350px;
-  width: 100%;
-  box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.2);
-  border-radius: 10px 10px 0 0;
-  font-family: Arial, sans-serif;
+  z-index: 9999;
 
-  .chat-header {
-    background-color: #100768;
-    color: white;
-    padding: 10px 15px;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+  .chat-popup {
+    width: ${(props) => (props.fullWidth ? "320px" : "0")};
+    height: ${(props) => (props.fullWidth ? "400px" : "0px")};
+    background-color: white;
+    border: 1px solid #000;
+    border-radius: 15px;
+    transition: all 0.4s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    position: relative;
   }
 
-  .chat-body {
-    max-height: 400px;
+  .chat-responses {
+    width: 100%;
+    height: 230px;
+    padding: 10px;
     overflow-y: auto;
-    background: #f9f9f9;
-    padding: 15px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
   }
 
-  .chat-footer {
-    padding: 10px;
-    border-top: 1px solid #ddd;
-    background: white;
+  .chat-message-user {
+    background-color: #f68627;
+    text-align: left;
+    margin-right: auto;
+    width: 80%;
+    color: #fff;
+    padding: 12px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    font-size: 15px;
+    font-weight: 400;
+  }
+
+  .chat-message-bot {
+    background-color: #0d2a75;
+    text-align: left;
+    margin-left: auto;
+    width: 80%;
+    color: #fff;
+    padding: 12px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    font-size: 15px;
+    font-weight: 400;
+  }
+
+  .chat-field-toggler {
+    height: 90px;
+    background-color: #f68627;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+  }
+
+  .chat-field-header {
+    height: 90px;
+    background-color: #0d2a75;
+    border-top-left-radius: 15px;
+    border-bottom-right-radius: 100px;
+    border-top-right-radius: 15px;
+    padding: 0 10px;
     display: flex;
     align-items: center;
-    gap: 10px;
+    justify-content: space-between;
   }
 
-  .input {
-    flex-grow: 1;
-    border: 1px solid #ddd;
-    border-radius: 20px;
-    padding: 8px 12px;
-    outline: none;
-  }
-
-  .send-button {
-    background: #100768;
-    color: white;
-    padding: 8px 12px;
+  .chat-close-btn {
+    background-color: rgba(0, 0, 0, 0.1);
+    height: 30px;
+    width: 30px;
+    border-radius: 50px;
     border: none;
-    border-radius: 20px;
+    color: white;
+    display: flex;
+    align-items: center;
     cursor: pointer;
   }
 
-  .send-button:hover {
-    background: #005983;
+  button.chat-close-btn i {
+    margin-left: -1px;
   }
 
-  .message.admin {
-    align-self: flex-start;
-    background: #ba5d0b;
-    color: #f8fcfe;
-    padding: 10px;
-    border-radius: 15px;
-    max-width: 80%;
+  .input-field-holder {
+    display: grid;
+    grid-template-columns: auto 35px;
+    width: 85%;
+    border-radius: 50px;
+    align-items: center;
+    background-color: #e8ebf0;
+    padding: 2px 5px;
+    margin-top: 5px;
+    bottom: 10px;
   }
 
-  .message.user {
-    align-self: flex-end;
-    background: #100768;
+  .input-field-textarea,
+  .input-field-textarea:focus:not([readonly]) {
+    margin: 0;
+    border-bottom: none;
     color: white;
-    padding: 10px;
-    border-radius: 15px;
-    max-width: 80%;
+    box-shadow: none;
+    padding-left: 10px;
+    background-color: transparent;
+    resize: none;
+    outline-width: 0px;
+    color: #000;
+    border: none;
+  }
+
+  .btn-send {
+    margin: 5px 0;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background-color: #f7f7f8;
+    color: #202123ab;
+    border: none;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+  }
+
+  .btn-send-icon {
+    font-size: 1rem;
+    margin-left: -2px;
+  }
+
+  @media only screen and (max-width: 600px) {
+    right: 10px;
+    bottom: 10px;
+    .chat-popup {
+      width: ${(props) => (props.fullWidth ? "95vw" : "0")};
+      height: ${(props) => (props.fullWidth ? "400px" : "0")};
+    }
   }
 `;
 
-const Chat = ({ toggleChat, messages, setMessages }) => {
-  const [chatOpen, setChatOpen] = useState(true);
-  const chatBodyRef = useRef(null);
+const ChatHelp = ({ fullWidth, toggleFullWidth }) => {
+  const [loading, toggleLoading] = useState(false);
+  const [prompt, setPrompt] = useState("");
+  const [chatLog, setChatLog] = useState([
+    {
+      msg: "Hi I’m Lisa, here to assist you with your questions on site navigation, utilities, and more!",
+      sender: "bot",
+    },
+    {
+      msg: "Hi Lisa, thank you! Can you help me find the agents?",
+      sender: "user",
+    },
+  ]);
 
-  const [newMessage, setNewMessage] = useState();
-  console.log(messages);
+  const editPrompt = (e) => setPrompt(e.target.value);
 
-  const handleSendMessage = () => {
-    if (newMessage.trim() === "") return;
-
-    //     // Add admin message
-    setMessages([
-      ...messages,
-      { sender: "admin", text: newMessage, timeStamp: "2023" },
-    ]);
-    setNewMessage("");
+  const triggerPrompt = () => {
+    if (!prompt.trim()) return;
+    toggleLoading(true);
+    setChatLog([...chatLog, { msg: prompt, sender: "user" }]);
+    setPrompt("");
+    setTimeout(() => toggleLoading(false), 1000); // mock delay
   };
+
+  const stopPrompt = () => toggleLoading(false);
+
   return (
-    <ChatContainer>
-      <div className="chat-header" onClick={() => setChatOpen(!chatOpen)}>
-        Chat with User
-        <span>{chatOpen ? "▼" : "▲"}</span>{" "}
-        <span onClick={toggleChat} style={{ color: "red" }}>
-          X
-        </span>
-      </div>
-      {chatOpen && (
-        <>
-          <div className="chat-body" ref={chatBodyRef}>
-            {messages.map((msg) =>
-              msg.sender === "user" ? (
-                <p
+    <ChatHelpWrapper fullWidth={fullWidth}>
+      <div className="chat-popup">
+        <div className="chat-field-toggler">
+          <div className="chat-field-header">
+            {fullWidth && (
+              <>
+                <div
                   style={{
-                    background: "blue",
                     color: "white",
-                    paddingLeft: "6px",
-                    padding: "4px",
-                    borderRadius: "10px",
-                    width: "80%",
-                    marginBottom: "0px",
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 5,
                   }}
                 >
-                  {msg.text}
-                </p>
-              ) : (
-                <p
-                  style={{
-                    background: "orange",
-                    color: "white",
-                    paddingLeft: "6px",
-                    padding: "6px",
-                    borderRadius: "10px",
-                    width: "80%",
-                    marginRight: "0px",
-                    margin: "auto",
-                    marginBottom: "0px",
-                  }}
+                  {" "}
+                  <img
+                    src="https://mypayledger.io/static/media/live-chat-avatar.65d12a788c4254c6b34e.png"
+                    alt="User"
+                    style={{
+                      width: "32px",
+                      height: "32px",
+                      borderRadius: "50%",
+                    }}
+                  />
+                  <div
+                    style={{ display: "flex", flexDirection: "column", gap: 0 }}
+                  >
+                    <span style={{ fontSize: "1.5em" }}>Payledger AI</span>
+                    <span
+                      style={{
+                        color: "#43EE7D",
+                        display: "flex",
+                        alignItems: "center",
+                        gap: 5,
+                      }}
+                    >
+                      <span
+                        style={{
+                          width: "6px",
+                          height: "6px",
+                          margin: "0px",
+                          borderRadius: "50%",
+                          backgroundColor: "#43EE7D",
+                        }}
+                      ></span>
+                      <span>{"online"}</span>
+                    </span>
+                  </div>
+                </div>
+                <button
+                  className="chat-close-btn"
+                  onClick={() => toggleFullWidth(false)}
                 >
-                  {msg.text}
-                </p>
-              )
+                  <MinusCirlce size={22} color="white" />
+                </button>
+              </>
             )}
           </div>
-          <div className="chat-footer">
-            <input
-              type="text"
-              className="input"
-              placeholder="Type a reply..."
-              value={newMessage}
-              onChange={(e) => setNewMessage(e.target.value)}
-              onKeyDown={(e) => e.key === "Enter" && handleSendMessage()}
-            />
-            <button className="send-button" onClick={() => handleSendMessage()}>
-              Send
-            </button>
-          </div>
-        </>
-      )}
-    </ChatContainer>
+        </div>
+
+        {fullWidth && (
+          <>
+            <div className="chat-responses">
+              {chatLog.map((msg, i) => (
+                <div
+                  key={i}
+                  className={
+                    msg.sender === "user"
+                      ? "chat-message-user"
+                      : "chat-message-bot"
+                  }
+                >
+                  {msg.msg}
+                </div>
+              ))}
+            </div>
+            <div
+              style={{
+                background: "white",
+                width: "100%",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                height: "65px",
+                boxShadow: "0 -4px 8px -2px rgba(0, 0, 0, 0.3)",
+              }}
+            >
+              <div className="input-field-holder">
+                <textarea
+                  placeholder="Type your message here..."
+                  value={prompt}
+                  onChange={editPrompt}
+                  className="materialize-textarea input-field-textarea"
+                />
+                <div className="btn-holder">
+                  {loading ? (
+                    <button onClick={stopPrompt} className="btn btn-send">
+                      <i className="fa fa-stop btn-send-icon" />
+                    </button>
+                  ) : (
+                    <button onClick={triggerPrompt} className="btn btn-send">
+                      <Send color="#4361EE" size={22} />
+                    </button>
+                  )}
+                </div>
+              </div>
+            </div>
+          </>
+        )}
+      </div>
+    </ChatHelpWrapper>
   );
 };
 
-export default Chat;
+export default ChatHelp;
