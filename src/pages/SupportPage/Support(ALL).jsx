@@ -10,11 +10,13 @@ import SupportSummary from "./SupportSummary";
 import Actions from "./Actions";
 import { useQuery } from "../../context/QueryContext";
 import { TicketDetails } from "../../component/TicketsDetails";
+import ChatHelp from "../../component/Chat";
 
 const SupportAll = () => {
   const [tnxCategory, setTxnCategory] = useState("Pending");
   const [viewDetails, setViewDetails] = useState(false);
   const [txnDetails, setTxnDetails] = useState({});
+  const [showChat, setShowChat] = useState(false);
   const { queries } = useQuery();
 
   const [page, setPage] = useState(0);
@@ -22,7 +24,9 @@ const SupportAll = () => {
   const [selectAll, setSelectAll] = useState(false);
   const rowsPerPage = 10;
 
-  const filteredTransactions = queries.filter((txn) => txn.id.includes(search));
+  const filteredTransactions = queries?.filter((txn) =>
+    txn.id.includes(search)
+  );
   const catFilteredTnx = filteredTransactions.filter(
     (txn) => tnxCategory === "Pending" || txn.status === tnxCategory
   );
@@ -294,7 +298,9 @@ const SupportAll = () => {
         setOpen={setViewDetails}
         txnDetails={txnDetails}
         statusColors={statusColors}
+        setShowChat={setShowChat}
       />
+      <ChatHelp fullWidth={showChat} toggleFullWidth={setShowChat} />
     </div>
   );
 };

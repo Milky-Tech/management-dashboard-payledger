@@ -1,7 +1,7 @@
 import { Ticket, CloseCircle, InfoCircle, TickCircle } from "iconsax-react";
 import React from "react";
 
-export function TicketDetails({ open, setOpen, txnDetails, statusColors }) {
+export function TicketDetails({ open, setOpen, txnDetails, setShowChat }) {
   return (
     <>
       {open && (
@@ -153,6 +153,10 @@ export function TicketDetails({ open, setOpen, txnDetails, statusColors }) {
                               border: "0px",
                               fontSize: "0.5rem",
                             }}
+                            onClick={() => {
+                              setShowChat(true);
+                              setOpen(false);
+                            }}
                           >
                             Open Chat
                           </button>
@@ -240,12 +244,15 @@ export function TicketDetails({ open, setOpen, txnDetails, statusColors }) {
                   </div>
                 </div>
               </div>
+
+              {/* Tickets Details */}
               <div
                 style={{
                   marginBottom: "1.2rem",
                   padding: "0em 1.5rem",
                   borderLeft: "1.5px solid #D9D9D9",
                   borderTop: "1.5px solid #D9D9D9",
+                  maxWidth: "55%",
                 }}
               >
                 <h3
@@ -302,6 +309,9 @@ export function TicketDetails({ open, setOpen, txnDetails, statusColors }) {
                         padding: "1em 0.7em",
                         maxWidth: "85%",
                         margin: "0px",
+                        whiteSpace: "normal",
+                        overflowWrap: "break-word",
+                        wordWrap: "break-word",
                       }}
                     >
                       {txnDetails.description}
@@ -462,35 +472,37 @@ export function TicketDetails({ open, setOpen, txnDetails, statusColors }) {
                     <div
                       style={{
                         display: "flex",
-                        justifyContent: "center",
+                        justifyContent: "space-between",
                         gap: "0.75rem",
                         padding: "0em 1rem",
                       }}
                     >
                       <button
                         style={{
-                          padding: "0.5rem 1rem",
-                          border: "1px solid #FF0000",
-                          borderRadius: "0.375rem",
+                          padding: "0.5rem 1.2rem",
+                          border: "1px solid #11328A",
+                          borderRadius: "20px",
                           color: "#374151",
                           backgroundColor: "transparent",
                           cursor: "pointer",
+                          fontSize: "0.8rem",
                         }}
                       >
-                        Reject Dispute
+                        Reassign
                       </button>
                       <button
                         style={{
-                          padding: "0.5rem 1rem",
+                          padding: "0.5rem 0.5rem",
                           backgroundImage:
                             "linear-gradient(to right, #0E2973, #1A4DD9)",
                           color: "white",
                           border: "none",
-                          borderRadius: "0.375rem",
+                          borderRadius: "20px",
                           cursor: "pointer",
+                          fontSize: "0.8rem",
                         }}
                       >
-                        Accept Dispute
+                        Mark as Resolved
                       </button>
                     </div>
                   </span>

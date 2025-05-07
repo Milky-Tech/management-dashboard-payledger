@@ -9,12 +9,13 @@ import {
 import { useQuery } from "../../context/QueryContext";
 import Actions from "./Actions";
 import { TicketDetails } from "../../component/TicketsDetails";
+import ChatHelp from "../../component/Chat";
 
 const PaymentDispute = () => {
   const [tnxCategory, setTxnCategory] = useState("Pending");
   const [viewDetails, setViewDetails] = useState(false);
   const [txnDetails, setTxnDetails] = useState({});
-
+  const [showChat, setShowChat] = useState(false);
   const [page, setPage] = useState(0);
   const [search, setSearch] = useState("");
   const [selectAll, setSelectAll] = useState(false);
@@ -298,7 +299,9 @@ const PaymentDispute = () => {
         setOpen={setViewDetails}
         txnDetails={txnDetails}
         statusColors={statusColors}
+        setShowChat={setShowChat}
       />
+      <ChatHelp fullWidth={showChat} toggleFullWidth={setShowChat} />
     </div>
   );
 };
