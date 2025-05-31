@@ -10,9 +10,8 @@ const ChatHelpWrapper = styled.div`
 
   .chat-popup {
     width: ${(props) => (props.fullWidth ? "320px" : "0")};
-    height: ${(props) => (props.fullWidth ? "400px" : "0px")};
+    height: ${(props) => (props.fullWidth ? "410px" : "0px")};
     background-color: white;
-    border: 1px solid #000;
     border-radius: 15px;
     transition: all 0.4s ease;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
@@ -56,7 +55,7 @@ const ChatHelpWrapper = styled.div`
     height: 90px;
     background-color: #f68627;
     border-top-left-radius: 15px;
-    border-top-right-radius: 15px;
+    border-top-right-radius: 0px;
   }
 
   .chat-field-header {
@@ -64,7 +63,7 @@ const ChatHelpWrapper = styled.div`
     background-color: #0d2a75;
     border-top-left-radius: 15px;
     border-bottom-right-radius: 100px;
-    border-top-right-radius: 15px;
+    border-top-right-radius: 0px;
     padding: 0 10px;
     display: flex;
     align-items: center;
@@ -166,7 +165,7 @@ const ChatHelp = ({ fullWidth, toggleFullWidth }) => {
   };
 
   const stopPrompt = () => toggleLoading(false);
-
+  if (!fullWidth) return null;
   return (
     <ChatHelpWrapper fullWidth={fullWidth}>
       <div className="chat-popup">
@@ -252,6 +251,7 @@ const ChatHelp = ({ fullWidth, toggleFullWidth }) => {
                 alignItems: "center",
                 justifyContent: "center",
                 height: "65px",
+                borderRadius: "0px 0px 20px 0px",
                 boxShadow: "0 -4px 8px -2px rgba(0, 0, 0, 0.3)",
               }}
             >

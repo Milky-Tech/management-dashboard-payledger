@@ -9,13 +9,14 @@ import {
 import { useQuery } from "../../context/QueryContext";
 import Actions from "./Actions";
 import { TicketDetails } from "../../component/TicketsDetails";
-import ChatHelp from "../../component/Chat";
+import { useOutletContext } from "react-router-dom";
 
 const TechnicalSupport = () => {
   const [tnxCategory, setTxnCategory] = useState("Pending");
   const [viewDetails, setViewDetails] = useState(false);
   const [txnDetails, setTxnDetails] = useState({});
-  const [showChat, setShowChat] = useState(false);
+  const { setShowChat, setShowMail, setTicketForm, setAssign } =
+    useOutletContext();
   const [page, setPage] = useState(0);
   const [search, setSearch] = useState("");
   const [selectAll, setSelectAll] = useState(false);
@@ -73,6 +74,7 @@ const TechnicalSupport = () => {
             gap: 5,
             color: "#100768",
           }}
+          onClick={() => setTicketForm(true)}
         >
           <AddSquare size={20} color="#100768" /> <span>Add Ticket</span>
         </button>
@@ -295,8 +297,9 @@ const TechnicalSupport = () => {
         txnDetails={txnDetails}
         statusColors={statusColors}
         setShowChat={setShowChat}
+        setShowMail={setShowMail}
+        setAssign={setAssign}
       />
-      <ChatHelp fullWidth={showChat} toggleFullWidth={setShowChat} />
     </div>
   );
 };

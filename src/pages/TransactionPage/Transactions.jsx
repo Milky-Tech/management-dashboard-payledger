@@ -8,11 +8,15 @@ import {
 } from "iconsax-react";
 import TransactionSummary from "./TransactionSummary";
 import { TransactionDetailsModal } from "../../component/TransactionDetailsModal";
+import IssueRefund from "../../component/IssueRefund";
+import Convert2Dispute from "../../component/Convert2Dispute";
 
 const Transactions = () => {
   const [tnxCategory, setTxnCategory] = useState("New");
   const [viewDetails, setViewDetails] = useState(false);
   const [txnDetails, setTxnDetails] = useState({});
+  const [refund, setRefund] = useState(false);
+  const [dispute, set2Dispute] = useState(false);
   const allTransactions = [
     {
       id: "#TXN12345",
@@ -498,6 +502,8 @@ const Transactions = () => {
                 setViewDetails={setViewDetails}
                 setTxnDetails={setTxnDetails}
                 txn={txn}
+                setRefund={setRefund}
+                set2Dispute={set2Dispute}
               />
             ))}
           </tbody>
@@ -553,6 +559,12 @@ const Transactions = () => {
         txnDetails={txnDetails}
         statusColors={statusColors}
       />
+      <IssueRefund refund={refund} setRefund={setRefund} txn={txnDetails} />
+      <Convert2Dispute
+        dispute={dispute}
+        set2Dispute={set2Dispute}
+        txn={txnDetails}
+      />
     </div>
   );
 };
@@ -570,7 +582,9 @@ const Body = ({
   paymentMethod,
   setViewDetails,
   setTxnDetails,
+  setRefund,
   txn,
+  set2Dispute,
 }) => {
   const [open, setOpen] = useState();
 
@@ -707,6 +721,10 @@ const Body = ({
                 padding: "6px 18px",
                 cursor: "pointer",
               }}
+              onClick={() => {
+                setRefund(true);
+                setTxnDetails(txn);
+              }}
             >
               Refund Transaction
             </p>
@@ -715,6 +733,10 @@ const Body = ({
                 borderBottom: "1px solid gray",
                 padding: "6px 18px",
                 cursor: "pointer",
+              }}
+              onClick={() => {
+                set2Dispute(true);
+                setTxnDetails(txn);
               }}
             >
               Raise Dispute
