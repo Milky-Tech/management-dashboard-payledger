@@ -1,7 +1,14 @@
 import { Ticket, CloseCircle, InfoCircle, TickCircle } from "iconsax-react";
 import React from "react";
 
-export function TicketDetails({ open, setOpen, txnDetails, setShowChat }) {
+export function TicketDetails({
+  open,
+  setOpen,
+  txnDetails,
+  setShowChat,
+  setShowMail,
+  setAssign,
+}) {
   return (
     <>
       {open && (
@@ -166,6 +173,10 @@ export function TicketDetails({ open, setOpen, txnDetails, setShowChat }) {
                               background: "white",
                               border: "0px",
                               fontSize: "0.5rem",
+                            }}
+                            onClick={() => {
+                              setShowMail(true);
+                              setOpen(false);
                             }}
                           >
                             Reply Mail
@@ -486,6 +497,10 @@ export function TicketDetails({ open, setOpen, txnDetails, setShowChat }) {
                           backgroundColor: "transparent",
                           cursor: "pointer",
                           fontSize: "0.8rem",
+                        }}
+                        onClick={() => {
+                          setAssign(true);
+                          setOpen(false);
                         }}
                       >
                         Reassign

@@ -22,6 +22,7 @@ export function TransactionDetailsModal({
           }}
         >
           <div
+            className="scrollbar-hidden scrollbar-hide"
             style={{
               backgroundColor: "white",
               width: "350px",
@@ -31,6 +32,7 @@ export function TransactionDetailsModal({
                 "0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)",
               position: "relative",
               maxHeight: "95vh",
+              overflow: "scroll",
             }}
           >
             <div
