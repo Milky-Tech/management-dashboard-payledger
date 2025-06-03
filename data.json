@@ -259,10 +259,29 @@
       "wallet_balance": 1.5,
       "currency": "ETH",
       "kyc_status": "Verified",
-      "risk_level": "Low"
+      "risk_level": "Low",
+      "country": "Nigeria",
+      "registrationSource": "Referral",
+      "createdOn": "2025-03-01",
+      "account_type": "Admin"
     },
     {
-      "user_id": "U987654",
+      "user_id": "U123456",
+      "username": "Ajayi Adeyemi",
+      "email": "johndoe@example.com",
+      "account_status": "Active",
+      "last_login": "2025-03-18T15:00:00Z",
+      "wallet_balance": 1.5,
+      "currency": "ETH",
+      "kyc_status": "Verified",
+      "risk_level": "Low",
+      "country": "Nigeria",
+      "registrationSource": "Referral",
+      "createdOn": "2025-03-01",
+      "account_type": "Customer"
+    },
+    {
+      "user_id": "U911154",
       "username": "maryjane_07",
       "email": "maryjane@example.com",
       "account_status": "Suspended",
@@ -270,18 +289,54 @@
       "wallet_balance": 0.0,
       "currency": "BTC",
       "kyc_status": "Pending",
-      "risk_level": "High"
+      "risk_level": "High",
+      "country": "Ghana",
+      "registrationSource": "Referral",
+      "createdOn": "2025-03-01",
+      "account_type": "Agent"
+    },
+    {
+      "user_id": "U98749",
+      "username": "maryjacob_07",
+      "email": "maryjacob@example.com",
+      "account_status": "Suspended",
+      "last_login": "2025-03-12T09:30:00Z",
+      "wallet_balance": 0.0,
+      "currency": "ETH",
+      "kyc_status": "Pending",
+      "country": "Nigeria",
+      "registrationSource": "Web",
+      "createdOn": "2025-03-01",
+      "account_type": "Agent"
     },
     {
       "user_id": "U111222",
-      "username": "will_smith",
+      "username": "Will Smith",
       "email": "will.smith@example.com",
       "account_status": "Active",
+      "account_type": "Customer",
       "last_login": "2025-03-18T16:45:00Z",
       "wallet_balance": 10.2,
+      "country": "Nigeria",
       "currency": "USDT",
       "kyc_status": "Verified",
-      "risk_level": "Medium"
+      "registrationSource": "Mobile",
+      "createdOn": "2025-03-01"
+    },
+    {
+      "user_id": "U9837854",
+      "username": "Vasatile Noble",
+      "email": "Nobleverse@example.com",
+      "account_status": "Active",
+      "last_login": "2025-03-12T09:30:00Z",
+      "wallet_balance": 10000.0,
+      "currency": "USDT",
+      "kyc_status": "Pending",
+      "risk_level": "High",
+      "country": "Egypt",
+      "registrationSource": "Referral",
+      "createdOn": "2024-07-09",
+      "account_type": "Agent"
     }
   ],
   "fraud": [

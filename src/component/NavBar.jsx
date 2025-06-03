@@ -19,7 +19,7 @@ function NavBar() {
         { title: "Payment Disputes", path: "/support/pd" },
       ],
     },
-    { title: "Dispute Resolution", path: "/resolve" },
+
     { title: "Users & Accounts", path: "/users" },
     { title: "Fraud Monitoring", path: "/caution" },
     { title: "Reports & Analytics", path: "/reports" },

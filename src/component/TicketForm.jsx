@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { CloseCircle, SearchNormal1, Ticket } from "iconsax-react";
 
-const TicketForm = ({ onClose }) => {
+const TicketForm = ({ onClose, setTicketCreated }) => {
   const [priority, setPriority] = useState("");
   const priorityColor =
     (priority === "High" && "#FFB6BA") ||
@@ -258,7 +258,15 @@ const TicketForm = ({ onClose }) => {
           </div>
 
           {/* Create Button */}
-          <button style={styles.createButton}>Create Ticket</button>
+          <button
+            style={styles.createButton}
+            onClick={() => {
+              onClose();
+              setTicketCreated(true);
+            }}
+          >
+            Create Ticket
+          </button>
         </div>
       </div>
     </div>
