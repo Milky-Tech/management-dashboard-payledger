@@ -7,15 +7,29 @@ import { useAuth } from "../context/AuthContext";
 
 const CSAdminDashboard = () => {
   const { admin } = useAuth();
-  console.log(admin);
-  return (
-    <div style={{ display: "flex", height: "982px" }}>
-      <SignInOverlay />
-      <NavBar />
-      {/* <Nav/> */}
 
+  return (
+    <div
+      style={{
+        display: "flex",
+        height: "982px",
+        width: "100%",
+        backgroundColor: "#f7f7f7",
+      }}
+    >
+      <SignInOverlay />
+
+      {/* <Nav/> */}
+      <NavBar />
       {/* Main Content */}
-      <div style={{ flex: 1, display: "flex", flexDirection: "column" }}>
+      <div
+        style={{
+          flex: 1,
+          display: "flex",
+          flexDirection: "column",
+          width: "calc(100vw - 280px)",
+        }}
+      >
         {/* Top Bar */}
         <header
           style={{
@@ -24,8 +38,7 @@ const CSAdminDashboard = () => {
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            // borderBottom: "px solid #B2ABAB",
-            boxShadow: "0 2px 4px #B2ABAB",
+            boxShadow: "0 1px 2px #B2ABAB",
           }}
         >
           <SearchBar />

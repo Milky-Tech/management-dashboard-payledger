@@ -49,7 +49,6 @@ const SupportAll = () => {
         backgroundColor: "#f7f7f7",
         padding: "0px 24px",
         margin: "5px 0px",
-        // backgroundColor: "#f3f4f6",
         fontSize: "14px",
       }}
     >
@@ -316,8 +315,6 @@ const Body = ({
   statusColors,
   date,
   index,
-  asset,
-  paymentMethod,
   setViewDetails,
   setTxnDetails,
   txn,

@@ -5,9 +5,9 @@ const ReAssign = ({ assign, setAssign }) => {
   const styles = {
     container: {
       position: "fixed",
-      bottom: "45vh",
-      right: "35vw",
-      width: "400px",
+      bottom: "40vh",
+      right: "25vw",
+      width: "600px",
       zIndex: 9999,
       backgroundColor: "#f9fafb",
       borderRadius: "10px",
@@ -22,7 +22,7 @@ const ReAssign = ({ assign, setAssign }) => {
       fontSize: "20px",
       width: "75%",
       margin: "auto",
-      marginBottom: "10px",
+      marginBottom: "5px",
     },
   };
 
@@ -47,21 +47,21 @@ const ReAssign = ({ assign, setAssign }) => {
             display: "flex",
             cursor: "pointer",
             right: "2px",
-            alignItems: "flex-end",
-            justifyItems: "flex-end",
             justifyContent: "flex-end",
           }}
         >
           <CloseCircle size={20} color="#272421" />
         </button>
       </div>
-      <div>
-        <p>Ticket {"#123456"} will be assigned to the Engineer</p>
+      <div style={{ display: "flex", justifyContent: "center" }}>
+        <p style={{ fontWeight: "bolder" }}>
+          Ticket {"#123456"} will be assigned to the Engineer
+        </p>
       </div>
       <div
         style={{
           display: "flex",
-          justifyContent: "space-between",
+          justifyContent: "center",
           gap: "0.75rem",
           padding: "0em 1rem",
           width: "75%",
@@ -70,7 +70,7 @@ const ReAssign = ({ assign, setAssign }) => {
       >
         <button
           style={{
-            padding: "0.5rem 1.2rem",
+            padding: "0.5rem 2.5rem",
             border: "1px solid #11328A",
             borderRadius: "20px",
             color: "#374151",
@@ -84,7 +84,7 @@ const ReAssign = ({ assign, setAssign }) => {
         </button>
         <button
           style={{
-            padding: "0.5rem 1rem",
+            padding: "0.5rem 2.5rem",
             backgroundImage: "linear-gradient(to right, #0E2973, #1A4DD9)",
             color: "white",
             border: "none",
