@@ -191,8 +191,8 @@ const UsersDetails = ({ open, setOpen, userDetails }) => {
       <div
         style={{
           display: "flex",
-          justifyContent: "space-between",
-          gap: "0.75rem",
+          justifyContent: "center",
+          gap: "2rem",
           padding: "0em 1rem",
           width: "75%",
           margin: "10px auto",
@@ -200,7 +200,7 @@ const UsersDetails = ({ open, setOpen, userDetails }) => {
       >
         <button
           style={{
-            padding: "0.5rem 1.2rem",
+            padding: "0.5rem 1.5rem",
             border: "1px solid #980202",
             borderRadius: "20px",
             color: "#374151",
@@ -213,7 +213,7 @@ const UsersDetails = ({ open, setOpen, userDetails }) => {
         </button>
         <button
           style={{
-            padding: "0.5rem 1rem",
+            padding: "0.5rem 1.5rem",
             backgroundImage: "linear-gradient(to right, #0E2973, #1A4DD9)",
             color: "white",
             border: "none",

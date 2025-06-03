@@ -4,7 +4,6 @@ import CSAdminDashboard from "./pages/CSadminLayout";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import TransactionsPage from "./pages/TransactionPage/Transactions";
 import UsersPage from "./pages/UsersAndAccountsPage/User&AccountPage";
-import FraudPrevention from "./pages/FraudPrevention";
 import Report from "./pages/Report";
 import PageNotFound from "./pages/PageNotFound";
 import { AuthProvider } from "./context/AuthContext";
@@ -20,6 +19,7 @@ import SupportAll from "./pages/SupportPage/Support(ALL)";
 import CustomerSupport from "./pages/SupportPage/CustomerSupport";
 import TechnicalSupport from "./pages/SupportPage/TechnicalSupport";
 import PaymentDispute from "./pages/SupportPage/PaymentDispute";
+import FraudMonitoring from "./pages/FraundMonitoring/FraudMonitoring";
 
 const App = () => {
   return (
@@ -40,7 +40,7 @@ const App = () => {
                     <Route path="ts" element={<TechnicalSupport />} />
                     <Route path="pd" element={<PaymentDispute />} />
                   </Route>
-                  <Route path="caution" element={<FraudPrevention />} />
+                  <Route path="caution" element={<FraudMonitoring />} />
                   <Route path="reports" element={<Report />} />
 
                   <Route path="settings" element={<Settings />} />
