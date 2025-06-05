@@ -8,35 +8,353 @@ import {
 } from "iconsax-react";
 
 import Actions from "./Actions";
-import { useUsers } from "../../context/UsersContext";
 import FraudSummary from "./FraudSummary";
 import { TransactionDetailsModal } from "../../component/TransactionDetailsModal";
+import IssueRefund from "../../component/IssueRefund";
+import Convert2Dispute from "../../component/Convert2Dispute";
 
 const FraudMonitoring = () => {
-  const [userCategory, setUserCategory] = useState("All");
+  const [txnCategory, setTxnCategory] = useState("All");
   const [viewDetails, setViewDetails] = useState(false);
-  const [userDetails, setUserDetails] = useState({});
-  const { users } = useUsers();
+  const [txnDetails, setTxnDetails] = useState({});
+  const [refund, setRefund] = useState(false);
+  const [dispute, set2Dispute] = useState(false);
+  const allTransactions = [
+    {
+      id: "#TXN12345",
+      user: "Username",
+      email: "name@email.com",
+      amount: "$250.00",
+      asset: "Crypto",
+      status: "Safe",
+      flagReason: "Multiple Entries",
+      paymentMethod: "Visa",
+      date: "25/03/25 10:45 AM",
+      riskScore: "High",
+    },
+    {
+      id: "#TXN12345",
+      user: "Username",
+      email: "name@email.com",
+      amount: "$250.00",
+      asset: "Crypto",
+      status: "Under Review",
+      riskScore: "Low",
+      flagReason: "Unsual IP",
+      paymentMethod: "Visa",
+      date: "25/03/25 11:45 AM",
+    },
+    {
+      id: "#TXN12345",
+      user: "Username",
+      email: "name@email.com",
+      amount: "$250.00",
+      asset: "Crypto",
+      status: "Safe",
+      flagReason: "Blacklisted User",
+      riskScore: "High",
+      paymentMethod: "Visa",
+      date: "25/03/25 10:45 AM",
+    },
+    {
+      id: "#TXN12345",
+      user: "Username",
+      email: "name@email.com",
+      amount: "$250.00",
+      asset: "Crypto",
+      status: "Safe",
+      riskScore: "Medium",
+      flagReason: "New device for...",
+      paymentMethod: "Visa",
+      date: "25/03/25 10:45 AM",
+    },
+    {
+      id: "#TXN12345",
+      user: "Username",
+      email: "name@email.com",
+      amount: "$250.00",
+      asset: "Crypto",
+      status: "Under Review",
+      flagReason: "Multiple Entries",
+      paymentMethod: "Visa",
+      riskScore: "Medium",
+      date: "25/03/25 10:45 AM",
+    },
+    {
+      id: "#TXN12345",
+      user: "Username",
+      email: "name@email.com",
+      amount: "$250.00",
+      asset: "Crypto",
+      status: "Safe",
+      flagReason: "Blacklisted User",
+      paymentMethod: "Visa",
+      riskScore: "Low",
+      date: "25/03/25 10:45 AM",
+    },
+    {
+      id: "#TXN12345",
+      user: "Username",
+      email: "name@email.com",
+      amount: "$250.00",
+      asset: "Crypto",
+      status: "Moved to dispute",
+      flagReason: "Unsual Ip",
+      paymentMethod: "Visa",
+      riskScore: "Medium",
+      date: "25/03/25 10:45 AM",
+    },
+    {
+      id: "#TXN12345",
+      user: "Username",
+      email: "name@email.com",
+      amount: "$250.00",
+      asset: "Crypto",
+      status: "Under Review",
+      paymentMethod: "Visa",
+      riskScore: "High",
+      flagReason: "Multiple Entries",
+      date: "25/03/25 10:45 AM",
+    },
+    {
+      id: "#TXN12345",
+      user: "Username",
+      email: "name@email.com",
+      amount: "$250.00",
+      asset: "Crypto",
+      status: "Flagged",
+      riskScore: "High",
+      flagReason: "Multiple Entries",
+      paymentMethod: "Visa",
+      date: "25/03/25 10:45 AM",
+    },
+    {
+      id: "#TXN12345",
+      user: "Username",
+      email: "name@email.com",
+      amount: "$250.00",
+      asset: "Crypto",
+      status: "Safe",
+      riskScore: "Low",
+      flagReason: "Unusual IP",
+      paymentMethod: "Visa",
+      date: "25/03/25 10:45 AM",
+    },
+    {
+      id: "#TXN12345",
+      user: "Username",
+      email: "name@email.com",
+      amount: "$250.00",
+      asset: "Crypto",
+      status: "Moved to dispute",
+      flagReason: "Multiple Entries",
+      paymentMethod: "Visa",
+      riskScore: "High",
+      date: "25/03/25 10:45 AM",
+    },
+    {
+      id: "#TXN12345",
+      user: "Username",
+      email: "name@email.com",
+      amount: "$250.00",
+      asset: "Crypto",
+      status: "Safe",
+      riskScore: "Medium",
+      flagReason: "Blacklisted User",
+      paymentMethod: "Visa",
+      date: "25/03/25 10:45 AM",
+    },
+    {
+      id: "#TXN12345",
+      user: "Username",
+      email: "name@email.com",
+      amount: "$250.00",
+      asset: "Crypto",
+      status: "Safe",
+      riskScore: "Low",
+      flagReason: "Multiple Entries",
+      paymentMethod: "Visa",
+      date: "25/03/25 10:45 AM",
+    },
+    {
+      id: "#TXN12345",
+      user: "Username",
+      email: "name@email.com",
+      amount: "$250.00",
+      asset: "Fiat",
+      status: "Under Review",
+      riskScore: "Medium",
+      flagReason: "Multiple Entries",
+      paymentMethod: "MasterCard",
+      date: "25/03/25 10:45 AM",
+    },
+    {
+      id: "#TXN12345",
+      user: "Username",
+      email: "name@email.com",
+      amount: "$250.00",
+      asset: "Crypto",
+      status: "Flagged",
+      riskScore: "Medium",
+      flagReason: "Blacklisted User",
+      paymentMethod: "Visa",
+      date: "25/03/25 11:45 AM",
+    },
+    {
+      id: "#TXN12345",
+      user: "Username",
+      email: "name@email.com",
+      amount: "$250.00",
+      asset: "Crypto",
+      status: "Flagged",
+      riskScore: "Low",
+      flagReason: "Multiple Entries",
+      paymentMethod: "Visa",
+      date: "25/03/25 11:45 AM",
+    },
+    {
+      id: "#TXN12345",
+      user: "Username",
+      email: "name@email.com",
+      amount: "$250.00",
+      asset: "Crypto",
+      status: "Safe",
+      riskScore: "Low",
+      flagReason: "Multiple Entries",
+      paymentMethod: "Visa",
+      date: "25/03/25 11:45 AM",
+    },
+    {
+      id: "#TXN12345",
+      user: "Username",
+      email: "name@email.com",
+      amount: "$250.00",
+      asset: "Crypto",
+      status: "Moved to dispute",
+      riskScore: "Medium",
+      flagReason: "Multiple Entries",
+      paymentMethod: "Visa",
+      date: "25/03/25 11:45 AM",
+    },
+    {
+      id: "#TXN12345",
+      user: "Username",
+      email: "name@email.com",
+      amount: "$250.00",
+      asset: "Crypto",
+      status: "Flagged",
+      flagReason: "Multiple Entries",
+      riskScore: "High",
+      paymentMethod: "Visa",
+      date: "25/03/25 11:45 AM",
+    },
+    {
+      id: "#TXN12345",
+      user: "Username",
+      email: "name@email.com",
+      amount: "$250.00",
+      asset: "Crypto",
+      status: "Flagged",
+      riskScore: "High",
+      flagReason: "Multiple Entries",
+      paymentMethod: "Visa",
+      date: "25/03/25 11:45 AM",
+    },
+    {
+      id: "#TXN12345",
+      user: "Username",
+      email: "name@email.com",
+      amount: "$250.00",
+      asset: "Crypto",
+      status: "Moved to dispute",
+      flagReason: "Unsual IP",
+      riskScore: "High",
+      paymentMethod: "Visa",
+      date: "25/03/25 11:45 AM",
+    },
+    {
+      id: "#TXN12345",
+      user: "Username",
+      email: "name@email.com",
+      amount: "$250.00",
+      asset: "Crypto",
+      status: "Flagged",
+      riskScore: "High",
+      flagReason: "Unsual IP",
+      paymentMethod: "Visa",
+      date: "25/03/25 11:45 AM",
+    },
+    {
+      id: "#TXN4192",
+      user: "Username",
+      email: "name@email.com",
+      amount: "$250.00",
+      asset: "Crypto",
+      status: "Flagged",
+      paymentMethod: "Visa",
+      riskScore: "Medium",
+      flagReason: "Blacklisted User",
+      date: "25/03/25 11:45 AM",
+    },
+    {
+      id: "#TXN12345",
+      user: "Username",
+      email: "name@email.com",
+      amount: "$250.00",
+      asset: "Crypto",
+      status: "Flagged",
+      riskScore: "Low",
+      flagReason: "Unusual IP",
+      paymentMethod: "Visa",
+      date: "25/03/25 11:45 AM",
+    },
+    {
+      id: "#TXN12345",
+      user: "Username",
+      email: "name@email.com",
+      amount: "$250.00",
+      asset: "Crypto",
+      status: "Under Review",
+      riskScore: "High",
+      flagReason: "Multiple Entries",
+      paymentMethod: "Visa",
+      date: "25/03/25 11:45 AM",
+    },
+    {
+      id: "#TXN12345",
+      user: "Username",
+      email: "name@email.com",
+      amount: "$250.00",
+      asset: "Crypto",
+      status: "Flagged",
+      riskScore: "High",
+      paymentMethod: "Visa",
+      date: "25/03/25 11:45 AM",
+    },
+  ];
 
   const [page, setPage] = useState(0);
   const [search, setSearch] = useState("");
   const [selectAll, setSelectAll] = useState(false);
   const rowsPerPage = 10;
 
-  const filteredUsers = users?.filter((user) => user.user_id.includes(search));
-  const catFilteredUser = filteredUsers.filter(
-    (user) => userCategory === "All" || user.account_type === userCategory
+  const filteredTransactions = allTransactions.filter((txn) =>
+    txn.id.includes(search)
+  );
+  const catFilteredTnx = filteredTransactions.filter(
+    (txn) => txnCategory === "All" || txn.status === txnCategory
   );
 
-  const allUsers = catFilteredUser.slice(
+  const transactions = catFilteredTnx.slice(
     page * rowsPerPage,
     (page + 1) * rowsPerPage
   );
 
   const statusColors = {
-    Active: "green",
-    Suspended: "red",
-    Inactive: "orange",
+    Safe: "green",
+    Flagged: "red",
+    "Under Review": "orange",
+    "Moved to dispute": "#7B61FF",
   };
 
   return (
@@ -108,35 +426,36 @@ const FraudMonitoring = () => {
                 border: "0px",
                 padding: "5px 10px",
                 borderRadius: "10px",
-                background: userCategory === "All" ? "white" : "#EAEEF4",
+                background: txnCategory === "All" ? "white" : "#EAEEF4",
               }}
-              onClick={() => setUserCategory("All")}
+              onClick={() => setTxnCategory("All")}
             >
-              All ({users.length})
+              All ({allTransactions.length})
             </button>{" "}
             <button
               style={{
                 border: "0px",
                 padding: "5px",
                 borderRadius: "10px",
-                background: userCategory === "Safe" ? "white" : "#EAEEF4",
+                background: txnCategory === "Safe" ? "white" : "#EAEEF4",
               }}
-              onClick={() => setUserCategory("Safe")}
+              onClick={() => setTxnCategory("Safe")}
             >
               Safe (
-              {users.filter((user) => user.account_type === "Safe").length})
+              {allTransactions.filter((txn) => txn.status === "Safe").length})
             </button>{" "}
             <button
               style={{
                 border: "0px",
                 padding: "5px",
                 borderRadius: "10px",
-                background: userCategory === "Flagged" ? "white" : "#EAEEF4",
+                background: txnCategory === "Flagged" ? "white" : "#EAEEF4",
               }}
-              onClick={() => setUserCategory("Flagged")}
+              onClick={() => setTxnCategory("Flagged")}
             >
               Flagged (
-              {users.filter((user) => user.account_type === "Flagged").length})
+              {allTransactions.filter((txn) => txn.status === "Flagged").length}
+              )
             </button>
             <button
               style={{
@@ -144,13 +463,13 @@ const FraudMonitoring = () => {
                 padding: "5px",
                 borderRadius: "10px",
                 background:
-                  userCategory === "Under Review" ? "white" : "#EAEEF4",
+                  txnCategory === "Under Review" ? "white" : "#EAEEF4",
               }}
-              onClick={() => setUserCategory("Under Review")}
+              onClick={() => setTxnCategory("Under Review")}
             >
               Under Review (
               {
-                users.filter((user) => user.account_type === "Under Review")
+                allTransactions.filter((txn) => txn.status === "Under Review")
                   .length
               }
               )
@@ -238,22 +557,22 @@ const FraudMonitoring = () => {
             </tr>
           </thead>
           <tbody>
-            {allUsers.map((user, index) => (
+            {transactions.map((txn, index) => (
               <Body
                 key={index}
-                id={user.user_id}
-                username={user.username}
-                email={user.email}
-                status={user.account_status}
-                accountType={user.account_type}
-                country={user.country}
-                registrationSource={user.registrationSource}
-                createdOn={user.createdOn}
+                id={txn.id}
+                username={txn.user}
+                email={txn.email}
+                status={txn.status}
+                amount={txn.amount}
+                flagReason={txn.flagReason}
+                riskScore={txn.riskScore}
+                date={txn.date}
                 statusColors={statusColors}
                 index={index}
                 setViewDetails={setViewDetails}
-                setUserDetails={setUserDetails}
-                user={user}
+                setTxnDetails={setTxnDetails}
+                txn={txn}
               />
             ))}
           </tbody>
@@ -287,7 +606,7 @@ const FraudMonitoring = () => {
               Previous
             </button>
             <button
-              disabled={(page + 1) * rowsPerPage >= filteredUsers.length}
+              disabled={(page + 1) * rowsPerPage >= filteredTransactions.length}
               onClick={() => setPage(page + 1)}
               style={{
                 background: "none",
@@ -306,7 +625,14 @@ const FraudMonitoring = () => {
       <TransactionDetailsModal
         open={viewDetails}
         setOpen={setViewDetails}
-        userDetails={userDetails}
+        txnDetails={txnDetails}
+        statusColors={statusColors}
+      />
+      <IssueRefund refund={refund} setRefund={setRefund} txn={txnDetails} />
+      <Convert2Dispute
+        dispute={dispute}
+        set2Dispute={set2Dispute}
+        txn={txnDetails}
       />
     </div>
   );
@@ -314,18 +640,18 @@ const FraudMonitoring = () => {
 
 const Body = ({
   id,
-  user,
+  txn,
   username,
   email,
   status,
-  accountType,
-  country,
-  registrationSource,
-  createdOn,
+  amount,
+  flagReason,
+  riskScore,
+  date,
   statusColors,
   index,
   setViewDetails,
-  setUserDetails,
+  setTxnDetails,
 }) => {
   const [open, setOpen] = useState();
 
@@ -362,8 +688,8 @@ const Body = ({
           <div style={{ fontSize: "12px", color: "#6b7280" }}>{email}</div>
         </div>
       </td>
-      <td style={{ padding: "8px" }}>{accountType}</td>
-      <td style={{ padding: "8px" }}>{country}</td>
+      <td style={{ padding: "8px" }}>{amount}</td>
+      <td style={{ padding: "8px" }}>{flagReason}</td>
       <td style={{ padding: "8px" }}>
         <span
           style={{
@@ -383,8 +709,8 @@ const Body = ({
           {status}
         </span>
       </td>
-      <td style={{ padding: "8px" }}>{registrationSource}</td>
-      <td style={{ padding: "8px" }}>{createdOn}</td>
+      <td style={{ padding: "8px" }}>{riskScore}</td>
+      <td style={{ padding: "8px" }}>{date}</td>
       <td style={{ padding: "8px" }}>
         <button
           style={{
@@ -420,8 +746,8 @@ const Body = ({
         <Actions
           open={open}
           setOpen={setOpen}
-          setUserDetails={setUserDetails}
-          user={user}
+          setTxnDetails={setTxnDetails}
+          txn={txn}
           setViewDetails={setViewDetails}
         />
       </td>

@@ -1,31 +1,26 @@
 import React from "react";
 
 const UserTicket = () => {
-  const transactions = [
+  const tickets = [
     {
       date: "4/14/25",
-      id: "TXN12345",
-      status: "Success",
+      id: "12345",
+      category: "Billing",
+      status: "In Progress",
       steps: [
-        {
-          action: "Payment of $50 was initiated using mastercard",
-          time: "11:30 AM",
-        },
-        { action: "Payment Processed", time: "11:30 AM" },
-        { action: "Payment Completed", time: "11:30 AM" },
+        { action: "Created by User Via Chatbot", time: "11:30 AM" },
+        { action: "Reassigned to Engineer", time: "11:30 AM" },
       ],
     },
     {
-      date: "4/13/25",
-      id: "TXN12345",
-      status: "Failed",
+      date: "4/14/25",
+      id: "12345",
+      category: "Billing",
+      status: "Resolved",
       steps: [
-        {
-          action: "Payment of $50 was initiated using mastercard",
-          time: "11:30 AM",
-        },
-        { action: "Payment Processed", time: "11:30 AM" },
-        { action: "Could not complete Transaction", time: "11:30 AM" },
+        { action: "Created by User Via Chatbot", time: "11:30 AM" },
+        { action: "Reassigned to Engineer", time: "11:30 AM" },
+        { action: "Resolved by Engineer", time: "11:30 AM" },
       ],
     },
   ];
@@ -34,12 +29,14 @@ const UserTicket = () => {
     conatiner: {
       padding: "0px",
       display: "flex",
-      height: "160px",
+      height: "180px",
     },
     column1: {
       width: "20%",
       display: "flex",
       flexDirection: "column",
+      fontSize: "0.8rem",
+      gap: 5,
     },
     column2: {
       position: "relative",
@@ -70,23 +67,19 @@ const UserTicket = () => {
       borderRadius: "50%",
       backgroundColor: "#D9D9D9",
     },
-    column3: {
-      width: "77%",
-      display: "flex",
-      flexDirection: "column",
-      gap: 20,
-    },
   };
   return (
     <div
       className="scrollbar-hidden scrollbar-hide"
       style={{ overflow: "scroll" }}
     >
-      {transactions.map((txn) => (
+      {tickets.map((ticket) => (
         <div style={styles.conatiner}>
           <div style={styles.column1}>
-            <span>{txn.date}</span>
-            <span>open ticket</span>
+            <span style={{ color: "#667085" }}>{ticket.date}</span>
+            <span style={{ fontSize: "0.65rem" }}>
+              <u>open ticket</u>
+            </span>
           </div>
           <div style={styles.column2}>
             <div
@@ -100,35 +93,48 @@ const UserTicket = () => {
               }}
             >
               <span style={styles.node}></span>
-              <span style={styles.nodeSmall}></span>
+              {Array.from({ length: ticket.steps.length - 1 }).map(
+                (_, index) => (
+                  <span key={index} style={styles.nodeSmall}></span>
+                )
+              )}
+
               <span style={styles.nodeSmall}></span>
               <span style={styles.nodeno}></span>
             </div>
           </div>
-          <div style={styles.column3}>
+          <div
+            style={{
+              gap: ticket.steps.length < 3 ? 25 : 15,
+              width: "78%",
+              display: "flex",
+              fontSize: "0.8rem",
+              flexDirection: "column",
+              paddingLeft: "3px",
+            }}
+          >
             <span style={{ display: "flex", justifyContent: "space-between" }}>
-              <span>
-                {txn.id} | {"Billing"}
+              <span style={{ color: "#667085" }}>
+                {ticket.id} | {ticket.category}
               </span>
               <span
                 style={{
-                  background: "#F9AD05",
+                  background:
+                    ticket.status === "In Progress" ? "#F9AD05" : "#14BA6D",
                   padding: "2px 4px",
                   borderRadius: "4px",
                   color: "white",
                 }}
               >
-                In Progress
+                {ticket.status}
               </span>
             </span>
-            <span style={{ display: "flex", flexDirection: "column" }}>
-              <span>Created by user via {"ChatBot"}</span>
-              <span>11:30 AM</span>
-            </span>
-            <span style={{ display: "flex", flexDirection: "column" }}>
-              <span>Reassigned to engineer</span>
-              <span>11:30 AM</span>
-            </span>
+            {ticket.steps.map((step) => (
+              <span style={{ display: "flex", flexDirection: "column" }}>
+                <span>{step.action}</span>
+                <span>{step.time}</span>
+              </span>
+            ))}
           </div>
         </div>
       ))}

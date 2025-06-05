@@ -12,7 +12,7 @@ const UsersDetails = ({ open, setOpen, userDetails }) => {
       position: "fixed",
       bottom: "10vh",
       right: "35vw",
-      width: "390px",
+      width: "400px",
       maxHeight: "90vh",
       zIndex: 9999,
       backgroundColor: "#f9fafb",
@@ -141,14 +141,16 @@ const UsersDetails = ({ open, setOpen, userDetails }) => {
           width: "75%",
           margin: "auto",
           borderBottom: "1px solid #D9D9D9",
-          padding: "10px 0px",
+          padding: "15px 0px",
         }}
       >
         <span
           onClick={() => setOpentxn(!opentxn)}
           style={{ display: "flex", justifyContent: "space-between" }}
         >
-          <span style={styles.label}>Transaction History</span>
+          <span style={{ fontSize: "1.15rem", fontWeight: "bold" }}>
+            Transaction History
+          </span>
           {opentxn ? (
             <ArrowUp2 size={18} color={"#6b7280"} />
           ) : (
@@ -169,14 +171,17 @@ const UsersDetails = ({ open, setOpen, userDetails }) => {
           maxHeight: "250px",
           margin: "auto",
           borderBottom: "1px solid #D9D9D9",
-          padding: "10px 0px",
+          padding: "15px 0px",
+          marginBottom: "10px",
         }}
       >
         <span
           onClick={() => setOpenTickets(!openTickets)}
           style={{ display: "flex", justifyContent: "space-between" }}
         >
-          <span style={styles.label}>User Tickets</span>
+          <span style={{ fontSize: "1.15rem", fontWeight: "bold" }}>
+            Tickets
+          </span>
           {openTickets ? (
             <ArrowUp2 size={18} color={"#6b7280"} />
           ) : (
@@ -200,7 +205,7 @@ const UsersDetails = ({ open, setOpen, userDetails }) => {
       >
         <button
           style={{
-            padding: "0.5rem 1.5rem",
+            padding: "0.5rem 1.8rem",
             border: "1px solid #980202",
             borderRadius: "20px",
             color: "#374151",
@@ -209,11 +214,11 @@ const UsersDetails = ({ open, setOpen, userDetails }) => {
             fontSize: "0.8rem",
           }}
         >
-          Suspend
+          Suspend User
         </button>
         <button
           style={{
-            padding: "0.5rem 1.5rem",
+            padding: "0.5rem 1.8rem",
             backgroundImage: "linear-gradient(to right, #0E2973, #1A4DD9)",
             color: "white",
             border: "none",
@@ -222,7 +227,7 @@ const UsersDetails = ({ open, setOpen, userDetails }) => {
             fontSize: "0.8rem",
           }}
         >
-          Activate
+          Activate User
         </button>
       </div>
     </div>

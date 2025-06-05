@@ -1,7 +1,6 @@
 import React from "react";
 
 const Actions = ({ open, user, setOpen, setViewDetails, setUserDetails }) => {
-  console.log(user);
   if (!open) return null;
   return (
     <>
@@ -24,7 +23,7 @@ const Actions = ({ open, user, setOpen, setViewDetails, setUserDetails }) => {
           <p
             style={{
               padding: "4px 18px",
-              gap: 2,
+              borderBottom: "1px solid gray",
               cursor: "pointer",
             }}
             onClick={() => {

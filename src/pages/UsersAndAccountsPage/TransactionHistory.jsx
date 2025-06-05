@@ -34,12 +34,14 @@ const TransactionHistory = () => {
     conatiner: {
       padding: "0px",
       display: "flex",
-      height: "160px",
+      height: "260px",
     },
     column1: {
       width: "20%",
       display: "flex",
       flexDirection: "column",
+      fontSize: "0.75rem",
+      gap: 5,
     },
     column2: {
       position: "relative",
@@ -63,6 +65,13 @@ const TransactionHistory = () => {
       borderRadius: "50%",
       backgroundColor: "#D9D9D9",
     },
+    nodeSmall2: {
+      width: "10px",
+      height: "10px",
+      margin: "0px auto",
+      borderRadius: "50%",
+      backgroundColor: "#14BA6D",
+    },
     nodeno: {
       width: "1px",
       height: "1px",
@@ -71,10 +80,12 @@ const TransactionHistory = () => {
       backgroundColor: "#D9D9D9",
     },
     column3: {
-      width: "77%",
+      width: "78%",
       display: "flex",
+      fontSize: "0.8rem",
       flexDirection: "column",
-      gap: 20,
+      gap: 15,
+      paddingLeft: "3px",
     },
   };
   return (
@@ -85,8 +96,10 @@ const TransactionHistory = () => {
       {transactions.map((txn) => (
         <div style={styles.conatiner}>
           <div style={styles.column1}>
-            <span>{txn.date}</span>
-            <span>View Details</span>
+            <span style={{ color: "#667085" }}>{txn.date}</span>
+            <span style={{ fontSize: "0.65rem" }}>
+              <u>View Details</u>
+            </span>
           </div>
           <div style={styles.column2}>
             <div
@@ -102,32 +115,47 @@ const TransactionHistory = () => {
               <span style={styles.node}></span>
               <span style={styles.nodeSmall}></span>
               <span style={styles.nodeSmall}></span>
+              <span style={styles.nodeSmall2}></span>
+              <span style={styles.nodeno}></span>
               <span style={styles.nodeno}></span>
             </div>
           </div>
           <div style={styles.column3}>
-            <span style={{ display: "flex", justifyContent: "space-between" }}>
-              <span>
-                {txn.id} | {"Billing"}
-              </span>
+            <span
+              style={{
+                display: "flex",
+                color: "#667085",
+                justifyContent: "space-between",
+              }}
+            >
+              <span>{txn.id}</span>
+            </span>
+            <span style={{ display: "flex", flexDirection: "column" }}>
+              <span>{txn.steps[0].action}</span>
+              <span>{txn.steps[0].time}</span>
+            </span>
+            <span style={{ display: "flex", flexDirection: "column" }}>
+              <span>{txn.steps[1].action}</span>
+              <span>{txn.steps[1].time}</span>
+            </span>
+            <span style={{ display: "flex", flexDirection: "column" }}>
               <span
-                style={{
-                  background: "#F9AD05",
-                  padding: "2px 4px",
-                  borderRadius: "4px",
-                  color: "white",
-                }}
+                style={{ display: "flex", justifyContent: "space-between" }}
               >
-                In Progress
+                <span>{txn.steps[2].action}</span>{" "}
+                <span
+                  style={{
+                    background:
+                      txn.status === "Success" ? "#14BA6D" : "#FF0000",
+                    padding: "2px 4px",
+                    borderRadius: "4px",
+                    color: "white",
+                  }}
+                >
+                  {txn.status}
+                </span>
               </span>
-            </span>
-            <span style={{ display: "flex", flexDirection: "column" }}>
-              <span>Created by user via {"ChatBot"}</span>
-              <span>11:30 AM</span>
-            </span>
-            <span style={{ display: "flex", flexDirection: "column" }}>
-              <span>Reassigned to engineer</span>
-              <span>11:30 AM</span>
+              <span>{txn.steps[2].time}</span>
             </span>
           </div>
         </div>
