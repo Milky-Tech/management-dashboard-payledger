@@ -67,7 +67,7 @@ const PaymentDispute = () => {
         <h3
           style={{ fontWeight: "600", marginBottom: "8px", fontSize: "1.5em" }}
         >
-          Support Tickets / Customer Support
+          Support Tickets / Payment Dispute
         </h3>{" "}
         <button
           style={{

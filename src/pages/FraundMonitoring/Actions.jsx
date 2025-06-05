@@ -1,7 +1,6 @@
 import React from "react";
 
-const Actions = ({ open, user, setOpen, setViewDetails, setUserDetails }) => {
-  console.log(user);
+const Actions = ({ open, txn, setOpen, setViewDetails, setTxnDetails }) => {
   if (!open) return null;
   return (
     <>
@@ -29,7 +28,7 @@ const Actions = ({ open, user, setOpen, setViewDetails, setUserDetails }) => {
           }}
           onClick={() => {
             setViewDetails(true);
-            setUserDetails(user);
+            setTxnDetails(txn);
           }}
         >
           View Details

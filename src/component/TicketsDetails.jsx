@@ -1,4 +1,4 @@
-import { Ticket, CloseCircle, InfoCircle, TickCircle } from "iconsax-react";
+import { Ticket, CloseCircle } from "iconsax-react";
 import React from "react";
 
 export function TicketDetails({
@@ -9,6 +9,38 @@ export function TicketDetails({
   setShowMail,
   setAssign,
 }) {
+  const styles = {
+    container: {
+      padding: "0px",
+      display: "flex",
+      height: "180px",
+    },
+    column2: {
+      position: "relative",
+      width: "1px",
+      display: "flex",
+      justifyContent: "center",
+      backgroundColor: "#D9D9D9",
+      margin: "2px 8px 2px 3px",
+    },
+    node1: {
+      width: "12px",
+      height: "12px",
+      margin: "0px",
+      borderRadius: "50%",
+      border: "1.5px solid black",
+      background: "white",
+    },
+
+    nodeno: {
+      width: "1px",
+      height: "1px",
+      margin: "0px auto",
+      borderRadius: "50%",
+      backgroundColor: "#D9D9D9",
+    },
+  };
+
   return (
     <>
       {open && (
@@ -24,14 +56,16 @@ export function TicketDetails({
           }}
         >
           <div
+            className="scrollbar-hidden scrollbar-hide"
             style={{
               backgroundColor: "white",
-              width: "480px",
+              width: "500px",
               padding: "1rem 0em",
               boxShadow:
                 "0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)",
               position: "relative",
               maxHeight: "95vh",
+              overflow: "scroll",
             }}
           >
             <div
@@ -199,58 +233,89 @@ export function TicketDetails({
                     Ticket History
                   </h3>
 
-                  <div
-                    style={{
-                      fontSize: "0.7rem",
-                      display: "flex",
-                      flexDirection: "column",
-                      gap: "0.7rem",
-                    }}
-                  >
-                    <div
-                      style={{
-                        display: "flex",
-                        alignItems: "flex-start",
-                        gap: "0.7rem",
-                        color: "#4b5563",
-                      }}
-                    >
-                      <InfoCircle size="16" variant="Bulk" color="#A0AEC0" />
-                      <span
+                  <div style={styles.container}>
+                    <div style={styles.column2}>
+                      <div
                         style={{
-                          gap: 5,
                           display: "flex",
                           flexDirection: "column",
+                          justifyContent: "space-between",
+                          height: "100%",
+                          position: "absolute",
+                          zIndex: 999,
                         }}
                       >
-                        Reassigned To Engineer <br />
-                        <span style={{ fontSize: "0.7rem" }}>
-                          4/14/2025 - 11:30 AM
-                        </span>
-                      </span>
+                        <span style={styles.node1}></span>
+
+                        <span
+                          style={{
+                            width: "12px",
+                            height: "12px",
+                            margin: "0px auto",
+                            borderRadius: "50%",
+                            border: "1px solid black",
+                            background: "white",
+                          }}
+                        ></span>
+                        <span style={styles.nodeno}></span>
+                      </div>
                     </div>
+
                     <div
                       style={{
+                        fontSize: "0.7rem",
                         display: "flex",
-                        alignItems: "flex-start",
-                        gap: "0.7rem",
-                        color: "#4b5563",
+                        flexDirection: "column",
+                        paddingLeft: "5px",
+                        gap: 26,
                       }}
                     >
-                      <TickCircle size="16" variant="Bulk" color="#A0AEC0" />
-                      <span
+                      <div
                         style={{
-                          gap: 5,
                           display: "flex",
-                          flexDirection: "column",
+                          alignItems: "flex-start",
+                          gap: "0.7rem",
+                          color: "#4b5563",
                         }}
                       >
-                        Created by Username Via {txnDetails.source}
-                        <br />
-                        <span style={{ fontSize: "0.7rem" }}>
-                          4/14/2025 - 11:30 AM
+                        <span
+                          style={{
+                            gap: 5,
+                            display: "flex",
+                            flexDirection: "column",
+                          }}
+                        >
+                          <span style={{ color: "black", fontWeight: "550" }}>
+                            Reassigned To Engineer <br />
+                          </span>
+                          <span style={{ fontSize: "0.7rem" }}>
+                            4/14/2025 - 11:30 AM
+                          </span>
                         </span>
-                      </span>
+                      </div>
+                      <div
+                        style={{
+                          display: "flex",
+                          alignItems: "flex-start",
+                          gap: "0.7rem",
+                          color: "#4b5563",
+                        }}
+                      >
+                        <span
+                          style={{
+                            gap: 5,
+                            display: "flex",
+                            flexDirection: "column",
+                          }}
+                        >
+                          <span style={{ color: "black", fontWeight: "550" }}>
+                            Created by Username Via {txnDetails.source}
+                          </span>
+                          <span style={{ fontSize: "0.7rem" }}>
+                            4/14/2025 - 11:30 AM
+                          </span>
+                        </span>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -478,7 +543,9 @@ export function TicketDetails({
                     }}
                   >
                     <span style={{ color: "#6b7280" }}>Add Note</span>
-                    <textarea />
+                    <textarea
+                      style={{ borderRadius: "10px", marginBottom: "1rem" }}
+                    />
                     {/* {Actions } */}
                     <div
                       style={{
@@ -490,7 +557,7 @@ export function TicketDetails({
                     >
                       <button
                         style={{
-                          padding: "0.5rem 1.2rem",
+                          padding: "0.5rem 1.6rem",
                           border: "1px solid #11328A",
                           borderRadius: "20px",
                           color: "#374151",
@@ -507,7 +574,7 @@ export function TicketDetails({
                       </button>
                       <button
                         style={{
-                          padding: "0.5rem 0.5rem",
+                          padding: "0.5rem 0.6rem",
                           backgroundImage:
                             "linear-gradient(to right, #0E2973, #1A4DD9)",
                           color: "white",

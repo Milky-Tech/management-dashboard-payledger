@@ -1,4 +1,4 @@
-import { Ticket, CloseCircle, InfoCircle, TickCircle } from "iconsax-react";
+import { Ticket, CloseCircle } from "iconsax-react";
 import React from "react";
 
 export function TransactionDetailsModal({
@@ -7,6 +7,42 @@ export function TransactionDetailsModal({
   txnDetails,
   statusColors,
 }) {
+  const styles = {
+    container: {
+      padding: "0px",
+      display: "flex",
+      height: "180px",
+    },
+    column2: {
+      position: "relative",
+      width: "1px",
+      display: "flex",
+      justifyContent: "center",
+      backgroundColor: "#D9D9D9",
+      margin: "2px 8px 2px 3px",
+    },
+    node1: {
+      width: "15px",
+      height: "15px",
+      margin: "0px",
+      borderRadius: "50%",
+      backgroundColor: "#D9D9D9",
+    },
+    node2: {
+      width: "15px",
+      height: "15px",
+      margin: "0px auto",
+      borderRadius: "50%",
+      backgroundColor: "#D9D9D9",
+    },
+    nodeno: {
+      width: "1px",
+      height: "1px",
+      margin: "0px auto",
+      borderRadius: "50%",
+      backgroundColor: "#D9D9D9",
+    },
+  };
   return (
     <>
       {open && (
@@ -208,106 +244,151 @@ export function TransactionDetailsModal({
               >
                 Transaction Timeline
               </h3>
+              <div style={styles.container}>
+                <div style={styles.column2}>
+                  <div
+                    style={{
+                      display: "flex",
+                      flexDirection: "column",
+                      justifyContent: "space-between",
+                      height: "100%",
+                      position: "absolute",
+                      zIndex: 999,
+                    }}
+                  >
+                    <span style={styles.node1}></span>
 
-              <div
-                style={{
-                  fontSize: "0.7rem",
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: "0.7rem",
-                }}
-              >
-                <div
-                  style={{
-                    display: "flex",
-                    alignItems: "flex-start",
-                    gap: "0.7rem",
-                    color: "#4b5563",
-                  }}
-                >
-                  <InfoCircle size="16" variant="Bulk" color="#A0AEC0" />
-                  <span
-                    style={{ gap: 5, display: "flex", flexDirection: "column" }}
-                  >
-                    Payment of $50 was Initiated using Mastercard <br />
-                    <span style={{ fontSize: "0.7rem" }}>
-                      4/14/2025 - 11:30 AM
-                    </span>
-                  </span>
+                    <span style={styles.node2}></span>
+                    <span
+                      style={{
+                        width: "15px",
+                        height: "15px",
+                        margin: "0px auto",
+                        borderRadius: "50%",
+                        backgroundColor:
+                          txnDetails.status === "failed" ? "red" : "green",
+                      }}
+                    ></span>
+                    <span style={styles.nodeno}></span>
+                  </div>
                 </div>
                 <div
                   style={{
+                    fontSize: "0.7rem",
                     display: "flex",
-                    alignItems: "flex-start",
-                    gap: "0.7rem",
-                    color: "#4b5563",
+                    width: "96%",
+                    flexDirection: "column",
+                    gap: 25,
+                    paddingLeft: "10px",
                   }}
                 >
-                  <TickCircle size="16" variant="Bulk" color="#A0AEC0" />
-                  <span
-                    style={{ gap: 5, display: "flex", flexDirection: "column" }}
+                  <div
+                    style={{
+                      display: "flex",
+                      alignItems: "flex-start",
+                      gap: "0.7rem",
+                      color: "#4b5563",
+                    }}
                   >
-                    Payment Processed <br />
-                    <span style={{ fontSize: "0.7rem" }}>
-                      4/14/2025 - 11:30 AM
+                    <span
+                      style={{
+                        gap: 5,
+                        display: "flex",
+                        flexDirection: "column",
+                      }}
+                    >
+                      <span style={{ color: "black", fontWeight: "550" }}>
+                        Payment of $50 was Initiated using Mastercard
+                      </span>
+                      <span style={{ fontSize: "0.7rem" }}>
+                        4/14/2025 - 11:30 AM
+                      </span>
                     </span>
-                  </span>
-                </div>
-                <div
-                  style={{
-                    display: "flex",
-                    alignItems: "flex-start",
-                    gap: "0.7rem",
-                    color: "#dc2626",
-                  }}
-                >
-                  <CloseCircle size="16" variant="Bulk" color="#EF4444" />
-                  <span
-                    style={{ gap: 5, display: "flex", flexDirection: "column" }}
+                  </div>
+                  <div
+                    style={{
+                      display: "flex",
+                      alignItems: "flex-start",
+                      gap: "0.7rem",
+                      color: "#4b5563",
+                    }}
                   >
-                    Payment Failed <br />
-                    <span style={{ fontSize: "0.7rem", color: "#6b7280" }}>
-                      4/14/2025 - 11:30 AM
+                    <span
+                      style={{
+                        gap: 5,
+                        display: "flex",
+                        flexDirection: "column",
+                      }}
+                    >
+                      <span style={{ color: "black", fontWeight: "550" }}>
+                        {" "}
+                        Payment Processed
+                      </span>
+                      <span style={{ fontSize: "0.7rem" }}>
+                        4/14/2025 - 11:30 AM
+                      </span>
                     </span>
-                  </span>
+                  </div>
+                  <div
+                    style={{
+                      display: "flex",
+                      alignItems: "flex-start",
+                      gap: "0.7rem",
+                    }}
+                  >
+                    <span
+                      style={{
+                        gap: 5,
+                        display: "flex",
+                        flexDirection: "column",
+                      }}
+                    >
+                      <span style={{ color: "black", fontWeight: "550" }}>
+                        Payment {txnDetails.status}{" "}
+                      </span>
+                      <span style={{ fontSize: "0.7rem", color: "#6b7280" }}>
+                        4/14/2025 - 11:30 AM
+                      </span>
+                    </span>
+                  </div>
                 </div>
               </div>
-            </div>
 
-            {/* Actions */}
-            <div
-              style={{
-                display: "flex",
-                justifyContent: "center",
-                gap: "0.75rem",
-                padding: "0em 1.5rem",
-              }}
-            >
-              <button
+              {/* Actions */}
+              <div
                 style={{
-                  padding: "0.5rem 1rem",
-                  border: "1px solid #FF0000",
-                  borderRadius: "0.375rem",
-                  color: "#374151",
-                  backgroundColor: "transparent",
-                  cursor: "pointer",
+                  display: "flex",
+                  justifyContent: "center",
+                  gap: "0.75rem",
+                  padding: "0em 1.5rem",
                 }}
               >
-                Reject Dispute
-              </button>
-              <button
-                style={{
-                  padding: "0.5rem 1rem",
-                  backgroundImage:
-                    "linear-gradient(to right, #0E2973, #1A4DD9)",
-                  color: "white",
-                  border: "none",
-                  borderRadius: "0.375rem",
-                  cursor: "pointer",
-                }}
-              >
-                Accept Dispute
-              </button>
+                <button
+                  style={{
+                    padding: "0.5rem 1rem",
+                    border: "1px solid #FF0000",
+                    borderRadius: "0.375rem",
+                    color: "#374151",
+                    backgroundColor: "transparent",
+                    cursor: "pointer",
+                  }}
+                >
+                  Reject Dispute
+                </button>
+                <button
+                  style={{
+                    padding: "0.5rem 1rem",
+                    backgroundImage:
+                      "linear-gradient(to right, #0E2973, #1A4DD9)",
+                    color: "white",
+                    border: "none",
+                    borderRadius: "0.375rem",
+                    cursor: "pointer",
+                  }}
+                >
+                  Accept Dispute
+                </button>
+              </div>
             </div>
           </div>
         </div>
